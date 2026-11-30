@@ -251,6 +251,49 @@
     outline-offset: 2px;
   }
 
+  /* Need cards in the consultation: a tone glow in the corner, a lift on hover, and the need's own color when picked. */
+  .need-choice {
+    --choice-tone: var(--tone, var(--accent));
+    isolation: isolate;
+    overflow: hidden;
+    border-color: var(--line-strong);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 26px -22px rgb(36 59 83 / 0.5);
+  }
+  .need-choice::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -30%;
+    top: -45%;
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--choice-tone) 26%, transparent), transparent);
+    transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms;
+    opacity: 0.7;
+  }
+  .need-choice:hover {
+    background: var(--surface);
+    border-color: color-mix(in srgb, var(--choice-tone) 50%, var(--line-strong));
+    transform: translateY(-3px);
+    box-shadow: 0 22px 38px -26px color-mix(in srgb, var(--choice-tone) 75%, transparent);
+  }
+  .need-choice:hover::before {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  .choice-input:checked + .need-choice {
+    border-color: var(--choice-tone);
+    background: linear-gradient(160deg, #ffffff 30%, color-mix(in srgb, var(--choice-tone) 14%, #ffffff));
+    box-shadow:
+      inset 0 0 0 1px var(--choice-tone),
+      0 22px 38px -26px color-mix(in srgb, var(--choice-tone) 80%, transparent);
+  }
+  .choice-input:checked + .need-choice .choice-mark {
+    color: var(--choice-tone);
+  }
+
   /* Small labels ----------------------------------------------------- */
   .tag {
     @apply inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-ink-2;
@@ -398,9 +441,34 @@
   }
   /* Icons sit on a plain pale disc in the ink color. The tone is kept for the few places that still need to tell
      things apart by color, but never paints an icon: no tinted boxes, no colored outlines. */
+  /* Icon tiles: a small glassy "jewel" in the tone of what it stands for. A soft gradient body, a light top edge and a
+     tinted shadow give it depth; the two-tone icon inside (spek-icons.tsx) takes the same tone. Without a .tone-*
+     parent it falls back to the site's blue. */
   .tone-chip {
-    background: var(--surface-2);
-    color: var(--ink);
+    --tone-local: var(--tone, var(--blue));
+    position: relative;
+    color: color-mix(in srgb, var(--tone-local) 55%, var(--ink));
+    background:
+      radial-gradient(120% 100% at 25% 15%, #ffffff 0%, transparent 55%),
+      linear-gradient(150deg, color-mix(in srgb, var(--tone-local) 16%, #ffffff), color-mix(in srgb, var(--tone-local) 30%, #ffffff));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      inset 0 0 0 1px color-mix(in srgb, var(--tone-local) 22%, transparent),
+      0 10px 22px -14px color-mix(in srgb, var(--tone-local) 75%, transparent);
+  }
+
+  /* The two-tone icons. Outline in the text color, body as a wash of the tone, one detail in the solid tone. */
+  .spek-icon .duo {
+    fill: var(--tone, var(--blue));
+    fill-opacity: 0.22;
+    stroke: none;
+  }
+  .spek-icon .spark {
+    fill: var(--tone, var(--blue));
+    stroke: none;
+  }
+  .spek-icon .spark-line {
+    stroke: var(--tone, var(--blue));
   }
   .card-tone {
     border-top: 4px solid var(--tone);
@@ -554,23 +622,33 @@
  * Choice chips (the need picker on the home page)
  * ------------------------------------------------------------------ */
 @layer components {
+  /* Need chips take the color of their need (from the .tone-* wrapper): at rest a light pill with a soft shadow,
+     on hover they lift and their edge picks up the tone, when picked they fill with a wash of it. */
   .chip {
-    @apply relative inline-flex min-h-12 cursor-pointer select-none items-center gap-2.5 rounded-full border border-control bg-surface py-1.5 pl-1.5 pr-5 font-medium text-ink;
+    --chip-tone: var(--tone, var(--accent));
+    @apply relative inline-flex min-h-12 cursor-pointer select-none items-center gap-2.5 rounded-full bg-surface py-1.5 pl-1.5 pr-5 font-medium text-ink;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 6px 16px -12px rgb(36 59 83 / 0.35);
     transition:
-      border-color 160ms,
-      background-color 160ms,
-      transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      border-color 180ms,
+      background-color 180ms,
+      box-shadow 220ms,
+      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .chip:hover {
-    background: var(--surface-2);
+    border-color: color-mix(in srgb, var(--chip-tone) 55%, var(--line-strong));
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--chip-tone) 70%, transparent);
   }
   .chip:active {
     transform: scale(0.98);
   }
   .chip-input:checked + .chip {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    box-shadow: inset 0 0 0 1px var(--accent);
+    border-color: var(--chip-tone);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--chip-tone) 14%, #ffffff), color-mix(in srgb, var(--chip-tone) 24%, #ffffff));
+    box-shadow:
+      inset 0 0 0 1px var(--chip-tone),
+      0 14px 26px -18px color-mix(in srgb, var(--chip-tone) 80%, transparent);
   }
   .chip-input:focus-visible + .chip {
     outline: 2px solid var(--focus);
@@ -587,7 +665,7 @@
     width: 1.05rem;
     height: 1.05rem;
     border-radius: 9999px;
-    background: var(--accent);
+    background: var(--chip-tone, var(--accent));
     color: var(--on-accent);
     box-shadow: 0 0 0 2px var(--surface);
     opacity: 0;
