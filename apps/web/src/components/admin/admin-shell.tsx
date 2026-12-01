@@ -17,11 +17,11 @@ interface NavItem {
 
 export const ADMIN_NAV: readonly NavItem[] = [
   { href: "/admin", label: "Dashboard", Icon: LayoutDashboard, match: "exact" },
-  { href: "/admin/laptop", label: "Kelola Laptop", Icon: Laptop, match: "section" },
-  { href: "/admin/tambah", label: "Tambah Laptop", Icon: PlusCircle, match: "exact" },
-  { href: "/admin/gambar", label: "Kelola Gambar", Icon: Images, match: "section" },
+  { href: "/admin/laptop", label: "Kelola laptop", Icon: Laptop, match: "section" },
+  { href: "/admin/tambah", label: "Tambah laptop", Icon: PlusCircle, match: "exact" },
+  { href: "/admin/gambar", label: "Kelola gambar", Icon: Images, match: "section" },
   { href: "/admin/chip", label: "Prosesor dan GPU", Icon: Cpu, match: "exact" },
-  { href: "/admin/akun", label: "Pengaturan Akun", Icon: UserCog, match: "exact" },
+  { href: "/admin/akun", label: "Pengaturan akun", Icon: UserCog, match: "exact" },
 ];
 
 export function isActive(item: Pick<NavItem, "href" | "match">, pathname: string): boolean {

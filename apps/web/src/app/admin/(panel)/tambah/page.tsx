@@ -5,7 +5,7 @@ import * as adminApi from "@/lib/admin/api";
 import { emptyModel } from "@/lib/admin/form-state";
 import { requireAdmin } from "@/lib/admin/session";
 
-export const metadata: Metadata = { title: "Tambah Laptop" };
+export const metadata: Metadata = { title: "Tambah laptop" };
 
 export default async function AddLaptopPage() {
   const { token } = await requireAdmin("/admin/tambah");

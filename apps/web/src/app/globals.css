@@ -457,6 +457,67 @@
       0 10px 22px -14px color-mix(in srgb, var(--tone-local) 75%, transparent);
   }
 
+  /* Cards that carry a tone: white with a faint wash of their color in one corner and a lift on hover. */
+  .principle-card,
+  .stat-tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--tone) 14%, transparent), transparent 70%),
+      var(--surface);
+    border: 1px solid color-mix(in srgb, var(--tone) 14%, var(--line));
+    transition:
+      transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 300ms ease;
+  }
+  .principle-card:hover,
+  .stat-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 44px -30px color-mix(in srgb, var(--tone) 70%, transparent);
+  }
+  .principle-card .principle-icon {
+    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .principle-card:hover .principle-icon {
+    transform: rotate(-6deg) scale(1.08);
+  }
+
+  /* The need tiles on the home page. */
+  .need-tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--tone) 16%, transparent), transparent 65%),
+      var(--surface);
+    border: 1px solid color-mix(in srgb, var(--tone) 18%, var(--line));
+    transition:
+      transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 300ms ease,
+      border-color 300ms ease;
+  }
+  .need-tile:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--tone) 45%, var(--line));
+    box-shadow: 0 28px 48px -30px color-mix(in srgb, var(--tone) 80%, transparent);
+  }
+  .need-tile-cta {
+    color: color-mix(in srgb, var(--tone) 70%, var(--ink));
+  }
+  .need-ring {
+    transition: stroke-dasharray 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .principle-card,
+    .stat-tile,
+    .need-tile,
+    .principle-card .principle-icon {
+      transition: none;
+      transform: none !important;
+    }
+  }
+
   /* The two-tone icons. Outline in the text color, body as a wash of the tone, one detail in the solid tone. */
   .spek-icon .duo {
     fill: var(--tone, var(--blue));

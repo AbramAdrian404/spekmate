@@ -1,4 +1,5 @@
-import { HardDrive, MemoryStick, ShieldAlert, ShieldCheck, ShieldQuestion } from "lucide-react";
+import { ShieldAlert, ShieldCheck, ShieldQuestion } from "lucide-react";
+import { RamIcon as MemoryStick, StorageIcon as HardDrive } from "./icons/spek-icons";
 import { sentenceCase, upgradeTrust } from "@/lib/labels";
 import { ramFacts, storageFacts } from "@/lib/specs";
 import type { Variant } from "@/lib/types";

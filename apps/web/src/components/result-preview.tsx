@@ -1,4 +1,5 @@
-import { ArrowRight, HardDrive, MemoryStick, Store, CircleCheck } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
+import { RamIcon as MemoryStick, StorageIcon as HardDrive, StoreIcon as Store } from "./icons/spek-icons";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { formatDate, formatRupiah, formatRupiahCompact, formatRupiahRange } from "@/lib/format";

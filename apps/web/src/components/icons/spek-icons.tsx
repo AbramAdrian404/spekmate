@@ -356,3 +356,42 @@ export const SearchIcon = icon(
     <path className="spark-line" d="m15.5 15.5 5 5" />
   </>,
 );
+
+export const PortIcon = icon(
+  "PortIcon",
+  <>
+    <path className="duo" d="M7 3.5h10v6a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2Z" />
+    <path d="M7 3.5h10v6a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2Z" />
+    <path className="spark-line" d="M10 6.5v2M14 6.5v2" />
+    <path d="M12 11.5v4a3 3 0 0 1-3 3H6.5M6.5 16v5" />
+  </>,
+);
+
+export const ShieldIcon = icon(
+  "ShieldIcon",
+  <>
+    <path className="duo" d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6Z" />
+    <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6Z" />
+    <path className="spark-line" d="m8.8 12 2.2 2.2 4.4-4.4" />
+  </>,
+);
+
+export const NoteIcon = icon(
+  "NoteIcon",
+  <>
+    <path className="duo" d="M6.5 3h8l4 4v12.5A1.5 1.5 0 0 1 17 21H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3Z" />
+    <path d="M6.5 3h8l4 4v12.5A1.5 1.5 0 0 1 17 21H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3Z" />
+    <path d="M14.5 3v4h4M8.5 12h7M8.5 15.5h5" />
+    <circle className="spark" cx="9" cy="8.2" r="1.2" />
+  </>,
+);
+
+export const StoreIcon = icon(
+  "StoreIcon",
+  <>
+    <path className="duo" d="M4 9.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19Z" />
+    <path d="M4 9.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V9.5" />
+    <path d="M3 9.5 4.8 4h14.4L21 9.5a2.4 2.4 0 0 1-4.5 1.1 2.4 2.4 0 0 1-4.5 0 2.4 2.4 0 0 1-4.5 0A2.4 2.4 0 0 1 3 9.5Z" />
+    <path className="spark" d="M10 20.5v-4.3a2 2 0 0 1 4 0v4.3Z" />
+  </>,
+);

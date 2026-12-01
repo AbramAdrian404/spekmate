@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { isOptimisablePhoto } from "@/lib/photo-hosts";
 import type { ModelImage } from "@/lib/types";
+import { LaptopArt } from "./laptop-art";
 
 interface Props {
   image: ModelImage | null | undefined;
@@ -15,6 +16,8 @@ interface Props {
   sizes?: string;
   /** Draw the photo's own plate. Off when the photo sits on a plate its parent already draws. */
   plate?: boolean;
+  /** Shown when the photo cannot be loaded at all (the maker's server is down or blocks it). Defaults to the drawn laptop. */
+  fallback?: ReactNode;
 }
 
 /**
@@ -24,9 +27,18 @@ interface Props {
  * that fails (the maker's server refused the optimiser, say), the original file is shown instead. Renders nothing
  * when there is no photo: a missing picture is simply absent, not a grey stand-in that looks like an error.
  */
-export function ModelPhoto({ image, fallbackAlt, className = "", priority = false, sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw", plate = true }: Props) {
+export function ModelPhoto({ image, fallbackAlt, className = "", priority = false, sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw", plate = true, fallback }: Props) {
   const [optimiserFailed, setOptimiserFailed] = useState(false);
+  const [failed, setFailed] = useState(false);
   if (!image) return null;
+  if (failed) {
+    // A broken photo would show its alt text over the card. The drawn laptop keeps the card whole instead.
+    return (
+      <div className={`${plate ? "photo-plate rounded-xl" : ""} relative grid place-items-center overflow-hidden ${className}`}>
+        {fallback ?? <LaptopArt className="w-3/4 max-w-[15rem]" />}
+      </div>
+    );
+  }
   const alt = image.alt?.trim() || fallbackAlt;
   const optimise = isOptimisablePhoto(image.url) && !optimiserFailed;
 
@@ -51,6 +63,7 @@ export function ModelPhoto({ image, fallbackAlt, className = "", priority = fals
           className="photo-img absolute inset-0 size-full object-contain"
           loading={priority ? "eager" : "lazy"}
           decoding="async"
+          onError={() => setFailed(true)}
           {...(priority ? { fetchPriority: "high" as const } : {})}
         />
       )}

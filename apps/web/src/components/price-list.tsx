@@ -1,4 +1,4 @@
-import { Store } from "lucide-react";
+import { StoreIcon as Store } from "./icons/spek-icons";
 import { formatDate, formatRupiah, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL, sourceTypeLabel } from "@/lib/labels";
 import type { PriceObservation, PriceSummary } from "@/lib/types";

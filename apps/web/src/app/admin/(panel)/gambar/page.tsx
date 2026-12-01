@@ -7,7 +7,7 @@ import * as adminApi from "@/lib/admin/api";
 import { hrefFor, parseListParams, toApiQuery } from "@/lib/admin/list-query";
 import { requireAdmin } from "@/lib/admin/session";
 
-export const metadata: Metadata = { title: "Kelola Gambar" };
+export const metadata: Metadata = { title: "Kelola gambar" };
 
 export default async function ImagesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const raw = await searchParams;
@@ -19,7 +19,7 @@ export default async function ImagesPage({ searchParams }: { searchParams: Promi
     if (result.kind === "auth") await requireAdmin("/admin/gambar");
     return (
       <>
-        <PageHeading title="Kelola Gambar" />
+        <PageHeading title="Kelola gambar" />
         <AdminProblem failure={result} retryHref="/admin/gambar" />
       </>
     );
@@ -27,13 +27,13 @@ export default async function ImagesPage({ searchParams }: { searchParams: Promi
   const items = result.data.items;
   return (
     <>
-      <PageHeading title="Kelola Gambar" description="Pilih laptop untuk mengunggah, mengganti, atau menghapus gambarnya." />
+      <PageHeading title="Kelola gambar" description="Pilih laptop untuk mengunggah, mengganti, atau menghapus gambarnya." />
       <nav aria-label="Saring" className="mb-4 flex gap-1">
         <Link href="/admin/gambar" className="admin-tab" aria-current={only ? undefined : "true"}>Semua laptop</Link>
         <Link href="/admin/gambar?tanpa=1" className="admin-tab" aria-current={only ? "true" : undefined}>Belum ada gambar</Link>
       </nav>
       {items.length === 0 ? (
-        <EmptyState title={only ? "Semua laptop sudah punya gambar" : "Belum ada laptop"} action={<Link href={hrefFor("/admin/laptop", params)} className="btn btn-secondary btn-sm">Ke Kelola Laptop</Link>}>
+        <EmptyState title={only ? "Semua laptop sudah punya gambar" : "Belum ada laptop"} action={<Link href={hrefFor("/admin/laptop", params)} className="btn btn-secondary btn-sm">Ke Kelola laptop</Link>}>
           {only ? "Tidak ada yang perlu dilengkapi." : "Tambahkan laptop dulu, lalu unggah gambarnya."}
         </EmptyState>
       ) : (

@@ -1,4 +1,4 @@
-import { HardDrive, MemoryStick } from "lucide-react";
+import { RamIcon as MemoryStick, StorageIcon as HardDrive } from "./icons/spek-icons";
 import { sentenceCase } from "@/lib/labels";
 import type { Recommendation } from "@/lib/types";
 

@@ -3,7 +3,7 @@ import { PasswordForm } from "@/components/admin/password-form";
 import { PageHeading } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/admin/session";
 
-export const metadata: Metadata = { title: "Pengaturan Akun" };
+export const metadata: Metadata = { title: "Pengaturan akun" };
 
 export default async function AccountPage() {
   const { user } = await requireAdmin("/admin/akun");

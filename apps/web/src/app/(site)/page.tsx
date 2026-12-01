@@ -1,4 +1,5 @@
-import { CalendarCheck, Cpu, Laptop, ListChecks, MessagesSquare, ScanSearch, Store, Tags, Wrench, type LucideIcon } from "lucide-react";
+import { BrandsIcon as Store, CalendarIcon as CalendarCheck, ChatIcon as MessagesSquare, ChecklistIcon as ListChecks, CpuIcon as Cpu, InspectIcon as ScanSearch, LaptopIcon as Laptop, TagIcon as Tags, UpgradeIcon as Wrench } from "@/components/icons/spek-icons";
+import type { IconComponent } from "@/lib/need-visuals";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BrandGrid } from "@/components/brand-grid";
@@ -20,36 +21,41 @@ import { cn } from "@/lib/cn";
  * The five principles. Copy is plain standard Indonesian with no pronouns for the reader: full stops instead of long
  * dashes, straight punctuation, and "belum tersedia" for what is not done yet.
  */
-const PRINCIPLES: ReadonlyArray<{ title: string; text: string; ready: boolean; Icon: LucideIcon }> = [
+const PRINCIPLES: ReadonlyArray<{ title: string; text: string; ready: boolean; Icon: IconComponent; tone: string }> = [
   {
     title: "Jujur soal upgrade",
     text: "Untuk setiap konfigurasi dijelaskan apakah RAM menempel di papan utama atau lewat slot, apakah penyimpanan dapat diganti, dan apakah informasinya sudah diverifikasi.",
     ready: true,
     Icon: Wrench,
+    tone: "mint",
   },
   {
     title: "Rekomendasi sesuai aktivitas",
     text: "Jawaban atas pertanyaan seperti cukup atau tidaknya untuk kuliah, desain, atau pemrograman, dalam bahasa sehari-hari. Cukup sebutkan aktivitasnya, bukan nama komponen.",
     ready: true,
     Icon: MessagesSquare,
+    tone: "blue",
   },
   {
     title: "Cara menilai yang terbuka",
     text: "Semua batas dan aturan dapat dibaca di halaman Cara menilai. Tidak ada skor yang disembunyikan, dan data yang sama selalu menghasilkan penilaian yang sama.",
     ready: true,
     Icon: ListChecks,
+    tone: "violet",
   },
   {
     title: "Data bertanggal",
     text: "Setiap harga mencantumkan tanggal dan sumbernya. Bila datanya belum ada, ditulis belum ada, bukan ditebak.",
     ready: true,
     Icon: CalendarCheck,
+    tone: "amber",
   },
   {
     title: "Panduan laptop bekas per model",
     text: "Harga bekas sudah ikut dihitung. Panduan memeriksa unit bekas untuk setiap model belum tersedia.",
     ready: false,
     Icon: ScanSearch,
+    tone: "coral",
   },
 ];
 
@@ -173,20 +179,22 @@ export default async function HomePage() {
             Lima prinsip yang dipegang. Yang belum selesai ditandai belum selesai.
           </p>
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-            {PRINCIPLES.map(({ title, text, ready, Icon }, index) => (
+            {PRINCIPLES.map(({ title, text, ready, Icon, tone }, index) => (
               <li
                 key={title}
                 className={cn(
-                  "reveal flex flex-col rounded-3xl bg-surface p-8 sm:p-10",
+                  `tone-${tone} reveal principle-card flex flex-col rounded-3xl p-8 sm:p-10`,
                   index < 3 ? "lg:col-span-2" : "lg:col-span-3",
                   index === 4 && "sm:col-span-2",
                 )}
                 style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}
               >
-                <Icon aria-hidden="true" strokeWidth={1.5} className="size-9 text-ink" />
-                <h3 className="mt-8 text-2xl">{title}</h3>
+                <span className="tone-chip principle-icon grid size-16 place-items-center rounded-[1.15rem]">
+                  <Icon aria-hidden="true" className="size-9" />
+                </span>
+                <h3 className="mt-7 text-2xl">{title}</h3>
                 <p className="mt-3 text-lg text-ink-2">{text}</p>
-                {ready ? null : <p className="mt-5 text-sm font-medium text-ink-3">Belum tersedia</p>}
+                {ready ? null : <p className="mt-5 inline-flex w-fit rounded-full bg-surface-2 px-3 py-1 text-sm font-medium text-ink-2">Belum tersedia</p>}
               </li>
             ))}
           </ul>
