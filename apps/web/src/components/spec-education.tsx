@@ -1,4 +1,6 @@
-import { AppWindow, ChevronDown, Cpu, HardDrive, Info, MemoryStick, Microchip, TriangleAlert, type LucideIcon } from "lucide-react";
+import { ChevronDown, Info, TriangleAlert } from "lucide-react";
+import type { IconComponent } from "@/lib/need-visuals";
+import { CpuIcon as Cpu, GpuIcon as Microchip, RamIcon as MemoryStick, StorageIcon as HardDrive, SystemIcon as AppWindow } from "./icons/spek-icons";
 import type { ReactNode } from "react";
 import { ComparisonScale } from "./comparison-scale";
 import type { NeedTone } from "@/lib/need-visuals";
@@ -172,7 +174,7 @@ function Topic({
 }: {
   id: string;
   tone: NeedTone;
-  Icon: LucideIcon;
+  Icon: IconComponent;
   title: string;
   teaser: string;
   children: ReactNode;
@@ -180,8 +182,8 @@ function Topic({
   return (
     <details id={`edukasi-${id}`} className="group scroll-mt-24 rounded-xl border border-line bg-surface">
       <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-surface-2">
-        <span className={`tone-${tone} tone-chip flex size-10 shrink-0 items-center justify-center rounded-full`}>
-          <Icon aria-hidden="true" className="size-5" />
+        <span className={`tone-${tone} tone-chip flex size-12 shrink-0 items-center justify-center rounded-2xl transition-transform group-open:rotate-[-6deg]`}>
+          <Icon aria-hidden="true" className="size-7" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-ink">{title}</span>

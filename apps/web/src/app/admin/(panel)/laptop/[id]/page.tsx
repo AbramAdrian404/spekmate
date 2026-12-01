@@ -9,7 +9,7 @@ import { formatMoment } from "@/lib/admin/dates";
 import { draftFromModel } from "@/lib/admin/form-state";
 import { requireAdmin } from "@/lib/admin/session";
 
-export const metadata: Metadata = { title: "Ubah Laptop" };
+export const metadata: Metadata = { title: "Ubah laptop" };
 
 export default async function EditLaptopPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

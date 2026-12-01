@@ -35,6 +35,13 @@
     "source_url": "https://www.asus.com/laptops/for-home/zenbook/asus-zenbook-14-oled-ux3405/techspec/"
   },
   {
+    "model_id": "acer-aspire-3-a314-23m",
+    "url": "https://global-download.acer.com/Image/ModelPictures/Notebook/Aspire%20A314-23M.png",
+    "alt": "Acer Aspire 3 Slim A314-23M",
+    "source_name": "Dukungan resmi Acer Indonesia",
+    "source_url": "https://www.acer.com/id-id/support/product-support/A314-23M"
+  },
+  {
     "model_id": "lenovo-ideapad-slim-3-14iah8",
     "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_Slim_3_14IAH8/Compressedimage/IdeaPad_Slim_3_14IAH8_CT1_01.png",
     "alt": "Lenovo IdeaPad Slim 3 14IAH8",
@@ -75,6 +82,13 @@
     "alt": "Lenovo ThinkBook 14 Gen 9",
     "source_name": "Lenovo PSREF (situs resmi Lenovo)",
     "source_url": "https://psref.lenovo.com/Product/ThinkBook/ThinkBook_14_G9_IPL"
+  },
+  {
+    "model_id": "acer-swift-go-14-ai-sfg14-64",
+    "url": "https://images.acer.com/is/image/acer/Swift-Go-14-AI_SFG14-64_SA-01?wid=1000&fmt=png-alpha",
+    "alt": "Acer Swift Go 14 AI SFG14-64",
+    "source_name": "Situs resmi Acer Indonesia",
+    "source_url": "https://www.acer.com/id-id/laptops/swift/swift-go-14-ai-amd/pdp/NX.JCHSN.002"
   },
   {
     "model_id": "apple-macbook-air-13-m5",
@@ -119,6 +133,13 @@
     "source_url": "https://www.dell.com/support/product-details/en-id/product/latitude-14-7490-laptop/overview"
   },
   {
+    "model_id": "hp-elitebook-840-g6",
+    "url": "https://hp.widen.net/content/yacpnxmsos/png/yacpnxmsos.png?w=1000&h=1000&dpi=72&color=ffffff00",
+    "alt": "HP EliteBook 840 G6",
+    "source_name": "Dukungan resmi HP",
+    "source_url": "https://support.hp.com/us-en/product/hp-elitebook-840-g6-notebook-pc/26609796"
+  },
+  {
     "model_id": "hp-victus-15-fa2666tx",
     "url": "https://id-media.apjonlinecdn.com/catalog/product/cache/b3b166914d87ce343d4dc5ec5117b502/B/6/B6NR1PA-1_T1776827421.png",
     "alt": "HP Victus 15 fa2666TX",
@@ -161,11 +182,25 @@
     "source_url": "https://axiooworld.com/product/hype-5-gen-12-v2/specifications"
   },
   {
+    "model_id": "advan-workplus-ai",
+    "url": "https://advandigital.com/wp-content/uploads/2026/10/Wokrplus-AI.png",
+    "alt": "Advan Workplus AI",
+    "source_name": "Situs resmi Advan",
+    "source_url": "https://advandigital.com/landing-page-product/workplus-ai/"
+  },
+  {
     "model_id": "infinix-xbook-14-neo",
     "url": "https://global.pro.infinixmobility.com/media/wysiwyg/20260916-173303.png",
     "alt": "Infinix XBOOK 14 NEO",
     "source_name": "Situs resmi Infinix Indonesia",
     "source_url": "https://id.infinixmobility.com/specs/xbook-14-neo"
+  },
+  {
+    "model_id": "acer-chromebook-311-c733t",
+    "url": "https://images.acer.com/is/image/acer/chromebook-311-c733-c733t-wpchromeplaystore-1-1?wid=1000&fmt=png-alpha",
+    "alt": "Acer Chromebook 311 C733T",
+    "source_name": "Situs resmi Acer (seri C733/C733U/C733T)",
+    "source_url": "https://www.acer.com/za-en/chromebooks/acer-chromebook-311-c733-c733u-c733t/pdp/NX.ATSEA.002"
   },
   {
     "model_id": "apple-macbook-air-13-m1",
@@ -180,6 +215,13 @@
     "alt": "Lenovo ThinkPad X1 Carbon Gen 8",
     "source_name": "Lenovo PSREF (situs resmi Lenovo)",
     "source_url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_X1_Carbon_Gen_8"
+  },
+  {
+    "model_id": "dell-xps-13-9360",
+    "url": "https://i.dell.com/das/dih.ashx/500x500/das/xa_____/global-site-design%20WEB/6d71891e-e972-c1d5-f388-b8b9078e5125/1/OriginalPng?id=Dell/Product_Images/Dell_Client_Products/Notebooks/XPS_Notebooks/13_9360_Non_Touch/global_spi/notebook-xps-13-9360-non-touch-front-windows-relativesize-500-ng.psd",
+    "alt": "Dell XPS 13 9360",
+    "source_name": "Dukungan resmi Dell",
+    "source_url": "https://www.dell.com/support/product-details/en-id/product/xps-13-9360-laptop/overview"
   },
   {
     "model_id": "lenovo-thinkpad-e14-gen-7",

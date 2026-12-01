@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ModelPhoto } from "./model-photo";
 
@@ -27,5 +27,12 @@ describe("ModelPhoto", () => {
   it("falls back to the model name when the alt text is blank", () => {
     render(<ModelPhoto image={{ url: "/x.png", alt: "  ", is_primary: false }} fallbackAlt="ASUS Vivobook" />);
     expect(screen.getByRole("img", { name: "ASUS Vivobook" })).toBeInTheDocument();
+  });
+
+  it("swaps a photo that fails to load for the drawn laptop, so no broken image or alt text shows", () => {
+    const { container } = render(<ModelPhoto image={{ url: "/api/media/x.webp", alt: "Foto", is_primary: true }} fallbackAlt="x" />);
+    fireEvent.error(screen.getByRole("img", { name: "Foto" }));
+    expect(screen.queryByRole("img", { name: "Foto" })).toBeNull();
+    expect(container.querySelector("svg")).not.toBeNull();
   });
 });

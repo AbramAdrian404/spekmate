@@ -7,7 +7,7 @@ import { PageHeading } from "@/components/admin/ui";
 import * as adminApi from "@/lib/admin/api";
 import { requireAdmin } from "@/lib/admin/session";
 
-export const metadata: Metadata = { title: "Gambar Laptop" };
+export const metadata: Metadata = { title: "Gambar laptop" };
 
 export default async function ModelImagesPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

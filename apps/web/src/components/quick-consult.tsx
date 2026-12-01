@@ -60,7 +60,7 @@ export function QuickConsult({ needs }: { needs: NeedInfo[] }) {
           {needs.map((need) => {
             const { tone, Icon } = needVisual(need.id);
             return (
-              <div key={need.id} className="relative">
+              <div key={need.id} className={`tone-${tone} relative`}>
                 <input
                   id={`quick-need-${need.id}`}
                   className="chip-input sr-only"
@@ -70,8 +70,8 @@ export function QuickConsult({ needs }: { needs: NeedInfo[] }) {
                   onChange={sync}
                 />
                 <label htmlFor={`quick-need-${need.id}`} className="chip">
-                  <span className={`tone-${tone} tone-chip chip-icon relative flex size-9 shrink-0 items-center justify-center rounded-full`}>
-                    <Icon aria-hidden="true" className="size-[1.15rem]" />
+                  <span className="tone-chip chip-icon relative flex size-9 shrink-0 items-center justify-center rounded-full">
+                    <Icon aria-hidden="true" className="size-5" />
                     <span aria-hidden="true" className="chip-badge">
                       <Check className="size-3" strokeWidth={4} />
                     </span>

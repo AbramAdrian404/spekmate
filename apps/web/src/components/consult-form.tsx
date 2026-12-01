@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, CircleAlert, CircleCheck, Search, SlidersHorizontal, Target, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, CircleAlert, CircleCheck, Search } from "lucide-react";
+import { SearchIcon, SlidersIcon, TargetIcon, WalletIcon } from "./icons/spek-icons";
 import Form from "next/form";
 import { useId, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
@@ -22,10 +23,10 @@ interface ConsultFormProps {
 }
 
 const STEPS = [
-  { id: "kebutuhan", label: "Kebutuhan", Icon: Target },
-  { id: "anggaran", label: "Anggaran", Icon: Wallet },
-  { id: "preferensi", label: "Preferensi", Icon: SlidersHorizontal },
-  { id: "cari", label: "Cari", Icon: Search },
+  { id: "kebutuhan", label: "Kebutuhan", Icon: TargetIcon },
+  { id: "anggaran", label: "Anggaran", Icon: WalletIcon },
+  { id: "preferensi", label: "Preferensi", Icon: SlidersIcon },
+  { id: "cari", label: "Cari", Icon: SearchIcon },
 ] as const;
 
 const LAST = STEPS.length - 1;
@@ -149,9 +150,9 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {needs.map((need) => {
-                const { Icon } = needVisual(need.id);
+                const { Icon, tone } = needVisual(need.id);
                 return (
-                  <div key={need.id} className="relative">
+                  <div key={need.id} className={`tone-${tone} relative`}>
                     <input
                       id={`need-${need.id}`}
                       className="choice-input sr-only"
@@ -164,10 +165,10 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                         setPicked((current) => (event.target.checked ? [...current, need.id] : current.filter((id) => id !== need.id)));
                       }}
                     />
-                    <label htmlFor={`need-${need.id}`} className="choice flex h-full flex-col gap-4 p-5">
+                    <label htmlFor={`need-${need.id}`} className="choice need-choice flex h-full flex-col gap-4 p-5">
                       <span className="flex items-start justify-between gap-2">
-                        <span className="tone-chip flex size-12 shrink-0 items-center justify-center rounded-2xl">
-                          <Icon aria-hidden="true" className="size-6" />
+                        <span className="tone-chip flex size-14 shrink-0 items-center justify-center rounded-2xl">
+                          <Icon aria-hidden="true" className="size-8" />
                         </span>
                         <CircleCheck aria-hidden="true" className="choice-mark size-6 shrink-0 text-accent" />
                       </span>

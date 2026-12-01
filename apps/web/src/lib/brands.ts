@@ -1,3 +1,4 @@
+import { REMOTE_BRAND_LOGOS } from "./brand-logos";
 import type { ModelSummary } from "./types";
 
 export interface BrandEntry {
@@ -18,7 +19,8 @@ export function brandSlug(name: string): string {
 
 /** Where a brand's official logo is expected. Nothing is drawn here: the file comes from the brand's own press kit. */
 export function brandLogoSrc(name: string): string {
-  return `/brands/${brandSlug(name)}.svg`;
+  const slug = brandSlug(name);
+  return REMOTE_BRAND_LOGOS[slug]?.src ?? `/brands/${slug}.svg`;
 }
 
 /** The brands present in a list of models, most models first, then by name. Models without a brand are skipped. */

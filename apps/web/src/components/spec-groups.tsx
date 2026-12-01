@@ -1,18 +1,19 @@
-import { BatteryMedium, Cable, Cpu, Fingerprint, HardDrive, MemoryStick, Microchip, Monitor, ScrollText, type LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/lib/need-visuals";
+import { BatteryIcon, CpuIcon, DisplayIcon, GpuIcon, NoteIcon, PortIcon, RamIcon, ShieldIcon, StorageIcon } from "./icons/spek-icons";
 import { cn } from "@/lib/cn";
 import type { SpecGroup, SpecIcon } from "@/lib/specs";
 import { TierMeter } from "./tier-meter";
 
-const ICONS: Record<SpecIcon, LucideIcon> = {
-  cpu: Cpu,
-  gpu: Microchip,
-  ram: MemoryStick,
-  storage: HardDrive,
-  display: Monitor,
-  battery: BatteryMedium,
-  connect: Cable,
-  system: ScrollText,
-  identity: Fingerprint,
+const ICONS: Record<SpecIcon, IconComponent> = {
+  cpu: CpuIcon,
+  gpu: GpuIcon,
+  ram: RamIcon,
+  storage: StorageIcon,
+  display: DisplayIcon,
+  battery: BatteryIcon,
+  connect: PortIcon,
+  system: NoteIcon,
+  identity: ShieldIcon,
 };
 
 /**
@@ -31,7 +32,9 @@ export function SpecGroups({ groups, idPrefix }: { groups: SpecGroup[]; idPrefix
           return (
             <section key={group.id} aria-labelledby={headingId} className="@container space-y-2.5">
               <h4 id={headingId} className="flex items-center gap-2 font-display text-base font-semibold">
-                <Icon aria-hidden="true" className="size-4.5 text-accent" />
+                <span className="tone-chip grid size-8 place-items-center rounded-xl">
+                  <Icon className="size-5" />
+                </span>
                 {group.title}
               </h4>
               <dl className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
