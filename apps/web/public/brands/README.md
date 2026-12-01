@@ -16,10 +16,11 @@ dagang pemiliknya. Logo di sini hanya dipakai untuk menunjuk merek yang modelnya
 | `infinix.svg` | https://commons.wikimedia.org/wiki/File:Infinix_logo.svg |
 | `lenovo.svg` | https://commons.wikimedia.org/wiki/File:Lenovo_logo_2015.svg |
 | `msi.svg` | https://commons.wikimedia.org/wiki/File:Micro-Star_International_logo2020.svg |
+| Advan (tidak disimpan di sini) | https://commons.wikimedia.org/wiki/File:Advan_(2024).png, ditampilkan langsung dari Wikimedia (domain publik) |
+| Axioo (tidak disimpan di sini) | https://axiooworld.com/img/logo.png, logo di situs resmi Axioo, ditampilkan langsung dari sana |
 
-Axioo dan Advan belum punya logo di sini: situs resminya hanya menyediakan logo beresolusi rendah (Axioo, 149×34 piksel)
-atau tidak menampilkannya sebagai berkas terpisah (Advan). Keduanya tampil sebagai nama merek sampai berkas resmi
-beresolusi tinggi tersedia.
+Logo Advan dan Axioo belum berupa SVG. Advan memakai PNG 2818×375 dari Wikimedia Commons. Axioo memakai satu-satunya
+berkas resmi di situsnya, berukuran 149×34 piksel, jadi ditampilkan seukuran aslinya. Ganti dengan SVG resmi bila ada.
 
 ## Cara menambah logo
 

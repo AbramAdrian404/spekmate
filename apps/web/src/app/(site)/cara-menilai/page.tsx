@@ -1,8 +1,10 @@
 import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { AssessmentFlow } from "@/components/assessment-flow";
+import { ComponentGuide } from "@/components/component-guide";
+import { CpuIcon, DisplayIcon, GpuIcon, RamIcon, StorageIcon } from "@/components/icons/spek-icons";
 import { NeedLimits } from "@/components/need-limits";
 import { PageHeader } from "@/components/page-header";
 import { StatusRadar } from "@/components/status-radar";
@@ -13,7 +15,7 @@ import { cn } from "@/lib/cn";
 import { formatDateLong, formatRupiah } from "@/lib/format";
 import { contrastingResult, methodSampleRequest } from "@/lib/home-sample";
 import { STATUS_LEVEL, STATUS_TONE_CLASS } from "@/lib/status-level";
-import type { Recommendation, Status, Verdict } from "@/lib/types";
+import type { Methodology, Recommendation, Status, Verdict } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Cara menilai",
@@ -26,14 +28,114 @@ const isVerdict = (code: string): code is Verdict => VERDICT_CODES.includes(code
 const isStatus = (code: string): code is Status => STATUS_CODES.includes(code);
 
 const SECTIONS = [
-  { id: "alur", label: "Alur" },
-  { id: "batas", label: "Batas kebutuhan" },
-  { id: "contoh", label: "Contoh" },
-  { id: "arti-penilaian", label: "Arti penilaian" },
-  { id: "tingkat", label: "Tingkat" },
-  { id: "urutan", label: "Urutan" },
-  { id: "lainnya", label: "Selengkapnya" },
+  { id: "ringkas", label: "Singkatnya" },
+  { id: "komponen", label: "Kenali komponennya" },
+  { id: "contoh", label: "Contoh nyata" },
+  { id: "arti-penilaian", label: "Arti hasilnya" },
+  { id: "detail", label: "Detail teknis" },
 ] as const;
+
+/** The parts a criterion key stands for, as icons, for the first summary card. */
+const CRITERION_ICONS: Record<string, typeof CpuIcon> = {
+  cpu: CpuIcon,
+  gpu: GpuIcon,
+  ram: RamIcon,
+  storage: StorageIcon,
+  display: DisplayIcon,
+  refresh: DisplayIcon,
+};
+
+/** The whole method in three cards: what is checked, how each is marked, and what comes out. */
+function Summary({
+  criteria,
+  statuses,
+  verdicts,
+}: {
+  criteria: { key: string; label: string }[];
+  statuses: Methodology["statuses"];
+  verdicts: Methodology["verdicts"];
+}) {
+  const marks = statuses.filter((status) => ["kurang", "cukup", "nyaman"].includes(status.code));
+  const results = verdicts.filter((verdict) => verdict.code !== "tidak_dinilai");
+  return (
+    <ol className="steps-podium grid gap-6 lg:grid-cols-3 lg:gap-5">
+      <li className="tone-blue reveal step-card relative" data-step="1" style={{ "--float-delay": "0s" } as CSSProperties}>
+        <span aria-hidden="true" className="step-number">
+          1
+        </span>
+        <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
+          <h3 className="text-xl font-semibold">Cek {criteria.length} hal penting</h3>
+          <p className="mt-1 text-ink-2">Spesifikasi tiap laptop dibandingkan dengan kebutuhanmu.</p>
+          <ul className="mt-5 grid grid-cols-3 gap-2">
+            {criteria.map(({ key, label }) => {
+              const Icon = CRITERION_ICONS[key] ?? CpuIcon;
+              return (
+                <li key={key} className="flex flex-col items-center gap-1.5 rounded-2xl bg-surface-2 p-2.5 text-center">
+                  <span className="tone-chip grid size-10 place-items-center rounded-xl">
+                    <Icon className="size-6" />
+                  </span>
+                  <span className="text-xs font-medium leading-tight text-ink-2">{label}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </li>
+      <li
+        className="tone-violet reveal step-card relative"
+        data-step="2"
+        style={
+          {
+            "--reveal-delay": "110ms",
+            "--float-delay": "-1.3s",
+          } as CSSProperties
+        }
+      >
+        <span aria-hidden="true" className="step-number">
+          2
+        </span>
+        <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
+          <h3 className="text-xl font-semibold">Beri tiap hal status</h3>
+          <p className="mt-1 text-ink-2">Seperti rapor: di bawah batas minimal, sudah cukup, atau sudah nyaman.</p>
+          <ul className="mt-5 space-y-2.5">
+            {[...marks].reverse().map((status) => (
+              <li key={status.code} className="flex items-center gap-3 rounded-2xl bg-surface-2 px-3 py-2.5">
+                {isStatus(status.code) ? <Meter status={status.code} /> : null}
+                {isStatus(status.code) ? <StatusBadge status={status.code} label={status.label} size="sm" /> : <span className="tag">{status.label}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </li>
+      <li
+        className="tone-mint reveal step-card relative"
+        data-step="3"
+        style={
+          {
+            "--reveal-delay": "220ms",
+            "--float-delay": "-2.6s",
+          } as CSSProperties
+        }
+      >
+        <span aria-hidden="true" className="step-number">
+          3
+        </span>
+        <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
+          <h3 className="text-xl font-semibold">Simpulkan hasilnya</h3>
+          <p className="mt-1 text-ink-2">Dari semua status itu keluar satu kesimpulan untuk kebutuhanmu.</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {[...results].reverse().map((verdict) => (
+              <li key={verdict.code}>
+                {isVerdict(verdict.code) ? <VerdictBadge verdict={verdict.code} label={verdict.label} /> : <span className="tag">{verdict.label}</span>}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-ink-3">Tanpa skor angka atau bobot persen: aturannya tetap dan terbuka.</p>
+        </div>
+      </li>
+    </ol>
+  );
+}
 
 function Section({ id, title, lead, children }: { id: string; title: string; lead?: string; children: ReactNode }) {
   return (
@@ -70,7 +172,10 @@ function Meter({ status }: { status: Status }) {
   return (
     <span aria-hidden="true" className="flex w-16 gap-0.5">
       {[1, 2, 3].map((segment) => (
-        <span key={segment} className={cn("h-2.5 flex-1 rounded-sm", segment <= STATUS_LEVEL[status] ? STATUS_TONE_CLASS[status] : "bg-surface-2 ring-1 ring-inset ring-line")} />
+        <span
+          key={segment}
+          className={cn("h-2.5 flex-1 rounded-sm", segment <= STATUS_LEVEL[status] ? STATUS_TONE_CLASS[status] : "bg-surface-2 ring-1 ring-inset ring-line")}
+        />
       ))}
     </span>
   );
@@ -126,11 +231,15 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
         <h3 className="text-xl font-semibold">Dua laptop berdampingan</h3>
         {second ? (
           <>
-            <p className="mt-1 text-sm text-ink-2">Peringkat pertama dan laptop yang statusnya paling berbeda darinya. Makin jauh ke tepi, makin nyaman untuk kriteria itu.</p>
+            <p className="mt-1 text-sm text-ink-2">
+              Peringkat pertama dan laptop yang statusnya paling berbeda darinya. Makin jauh ke tepi, makin nyaman untuk kriteria itu.
+            </p>
             <div className="mt-4">
               <StatusRadar labels={labels} series={series} />
             </div>
-            <p className="mt-4 text-xs text-ink-3">Garis luar berarti Nyaman, tengah berarti Cukup, dekat pusat berarti Kurang. Ini status dari mesin penilaian, bukan skor.</p>
+            <p className="mt-4 text-xs text-ink-3">
+              Garis luar berarti Nyaman, tengah berarti Cukup, dekat pusat berarti Kurang. Ini status dari mesin penilaian, bukan skor.
+            </p>
           </>
         ) : (
           <p className="mt-2 text-ink-2">Semua hasil teratas punya status yang sama untuk kebutuhan ini, jadi tidak ada perbedaan yang bisa digambar.</p>
@@ -151,49 +260,61 @@ export default async function MethodologyPage() {
   const sampleNeed = sampleRequest && needs.ok ? needs.data.find((need) => need.id === sampleRequest.needs[0]) : null;
   const items = sample?.ok ? sample.data.results : [];
   const criteriaCount = new Set(rules.needs.flatMap(({ criteria }) => criteria.map((criterion) => criterion.key))).size;
+  const summaryCriteria = [
+    ...new Map(
+      rules.needs.flatMap(({ criteria }) => criteria.map((criterion) => [criterion.key, { key: criterion.key, label: criterion.label }] as const)),
+    ).values(),
+  ];
 
   return (
     <>
-      <PageHeader eyebrow="Transparansi" title="Cara kami menilai laptop">
+      <PageHeader eyebrow="Cara menilai" title="Cara kami menilai laptop">
         <p>
-          Aturannya tetap dan terbuka, jadi data yang sama selalu memberi hasil yang sama.
-          {checked ? <> Terakhir dicek {checked}.</> : null}
+          Singkatnya: kami cek {criteriaCount} hal penting, beri tiap hal status Kurang, Cukup, atau Nyaman, lalu simpulkan cocok atau tidak untuk kebutuhanmu.
+          {checked ? <> Data terakhir dicek {checked}.</> : null}
         </p>
       </PageHeader>
 
       <div className="container-page space-y-16 py-10 sm:space-y-20 sm:py-14">
         <nav aria-label="Isi halaman" className="-mx-1 flex flex-wrap gap-2">
           {SECTIONS.map((section) => (
-            <a key={section.id} href={`#${section.id}`} className="inline-flex min-h-10 items-center rounded-full border border-line-strong bg-surface px-4 text-sm font-medium text-ink-2 no-underline hover:border-ink-3 hover:text-ink">
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              className="inline-flex min-h-10 items-center rounded-full border border-line-strong bg-surface px-4 text-sm font-medium text-ink-2 no-underline hover:border-ink-3 hover:text-ink"
+            >
               {section.label}
             </a>
           ))}
         </nav>
 
-        <Section id="alur" title="Dari data sampai urutan" lead="Lima tahap, selalu dengan urutan yang sama.">
-          <AssessmentFlow criteria={criteriaCount} statuses={rules.statuses.length} verdicts={rules.verdicts.length} />
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Arti status kriteria">
-            {rules.statuses.map((status) => (
-              <li key={status.code} className="reveal flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
-                {isStatus(status.code) ? <StatusBadge status={status.code} label={status.label} size="md" className="self-start" /> : <span className="tag self-start">{status.label}</span>}
-                <span className="text-sm text-ink-2">{status.meaning}</span>
-              </li>
-            ))}
-          </ul>
+        <Section
+          id="ringkas"
+          title="Singkatnya, tiga langkah"
+          lead="Setiap laptop melewati tiga langkah yang sama, jadi data yang sama selalu memberi hasil yang sama."
+        >
+          <Summary criteria={summaryCriteria} statuses={rules.statuses} verdicts={rules.verdicts} />
         </Section>
 
-        <Section id="batas" title="Batas tiap kebutuhan" lead="Pilih kebutuhan untuk melihat di mana sebuah kriteria terasa kurang, cukup, dan nyaman.">
-          <NeedLimits needs={rules.needs} />
-          <p className="measure text-sm text-ink-3">{rules.multi_need_note}</p>
+        <Section
+          id="komponen"
+          title="Kenali komponennya"
+          lead="Apa fungsi tiap bagian laptop, dengan perumpamaan sehari-hari, dan batas yang kami pakai untuk tiap kebutuhan."
+        >
+          <ComponentGuide needs={rules.needs} />
         </Section>
 
         {items.length > 0 && sampleNeed && sampleRequest ? (
-          <Section id="contoh" title="Contoh satu penilaian" lead="Diambil dari database hari ini, bukan dibuat untuk halaman ini.">
+          <Section
+            id="contoh"
+            title="Contoh nyata: dua laptop, hasil berbeda"
+            lead="Diambil dari database hari ini. Lihat bagaimana status tiap hal menghasilkan kesimpulan, dan kenapa laptop lain mendapat hasil berbeda."
+          >
             <WorkedExample items={items} needName={sampleNeed.name} budget={sampleRequest.budget_max} />
           </Section>
         ) : null}
 
-        <Section id="arti-penilaian" title="Arti penilaian akhir" lead="Dicek dari atas ke bawah. Aturan pertama yang cocok yang dipakai.">
+        <Section id="arti-penilaian" title="Arti hasil akhirnya" lead="Dicek dari atas ke bawah. Aturan pertama yang cocok yang dipakai.">
           <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {rules.verdicts.map((verdict, index) => (
               <li key={verdict.code} className="reveal flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
@@ -209,65 +330,90 @@ export default async function MethodologyPage() {
           </ol>
         </Section>
 
-        <Section id="tingkat" title="Tingkat prosesor dan grafis" lead="Dikelompokkan ke lima tingkat supaya mudah dibandingkan. Ini penilaian kami sendiri berdasarkan data pabrikan, bukan skor resmi.">
-          <ol className="grid gap-3 md:grid-cols-5">
-            {rules.tiers.map((tier) => (
-              <li key={tier.tier} className="reveal flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
-                <TierMeter tier={tier.tier} />
-                <p className="text-sm text-ink-2">
-                  <span className="font-semibold text-ink">Prosesor. </span>
-                  {tier.cpu ?? "-"}
-                </p>
-                <p className="text-sm text-ink-2">
-                  <span className="font-semibold text-ink">Grafis. </span>
-                  {tier.gpu ?? "-"}
-                </p>
-              </li>
-            ))}
-          </ol>
-          <div>
-            <h3 className="mb-3 text-lg font-semibold">Peringkat jenis layar</h3>
-            <ol className="flex flex-wrap items-stretch gap-2" aria-label="Peringkat jenis layar, dari dasar ke terbaik">
-              {[...rules.panels]
-                .sort((a, b) => a.rank - b.rank)
-                .map((panel) => (
-                  <li key={panel.name} className="flex min-w-36 flex-1 flex-col gap-1 rounded-2xl border border-line bg-surface p-4">
-                    <span className="flex items-center gap-2">
-                      <span aria-hidden="true" className="grid size-6 place-items-center rounded-full bg-accent-soft text-xs font-semibold tabular text-accent-strong">
-                        {panel.rank}
-                      </span>
-                      <span className="font-semibold text-ink">{panel.name}</span>
-                    </span>
-                    {panel.note ? <span className="text-xs text-ink-2">{panel.note}</span> : null}
+        <Section id="detail" title="Detail teknis" lead="Untuk yang ingin tahu lebih dalam. Buka bagian yang ingin dibaca.">
+          <div className="space-y-3">
+            <Fold id="alur" title="Alur lengkap, dari data sampai urutan" hint="Lima tahap dan arti tiap status.">
+              <AssessmentFlow criteria={criteriaCount} statuses={rules.statuses.length} verdicts={rules.verdicts.length} />
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Arti status kriteria">
+                {rules.statuses.map((status) => (
+                  <li key={status.code} className="reveal flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
+                    {isStatus(status.code) ? (
+                      <StatusBadge status={status.code} label={status.label} size="md" className="self-start" />
+                    ) : (
+                      <span className="tag self-start">{status.label}</span>
+                    )}
+                    <span className="text-sm text-ink-2">{status.meaning}</span>
                   </li>
                 ))}
-            </ol>
-          </div>
-        </Section>
-
-        <Section id="urutan" title="Cara mengurutkan rekomendasi" lead="Setelah yang kurang cocok, di atas anggaran, atau tidak memenuhi syarat penyimpananmu disisihkan, sisanya diurutkan dengan langkah ini, dari yang paling menentukan.">
-          <ol className="space-y-2.5">
-            {rules.ranking_steps.map((step, index) => (
-              <li key={step} className="reveal flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
-                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold tabular text-on-accent">
-                  {index + 1}
-                </span>
-                <span className="text-ink-2">{step}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="text-sm text-ink-3">
-            Mau mencobanya? <Link href="/konsultasi">Temukan laptop</Link>. Setiap hasil juga menjelaskan kenapa ia ada di urutannya.
-          </p>
-        </Section>
-
-        <Section id="lainnya" title="Selengkapnya" lead="Penjelasan yang lebih panjang, dilipat supaya halaman tetap ringan.">
-          <div className="space-y-3">
+              </ul>
+            </Fold>
+            <Fold id="batas" title="Batas tiap kebutuhan, lengkap dengan alasannya" hint="Di mana sebuah kriteria terasa kurang, cukup, dan nyaman.">
+              <NeedLimits needs={rules.needs} />
+              <p className="measure text-sm text-ink-3">{rules.multi_need_note}</p>
+            </Fold>
+            <Fold id="tingkat" title="Tingkat prosesor dan grafis" hint="Lima tingkat, penilaian kami sendiri dari data pabrikan.">
+              <ol className="grid gap-3 md:grid-cols-5">
+                {rules.tiers.map((tier) => (
+                  <li key={tier.tier} className="reveal flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+                    <TierMeter tier={tier.tier} />
+                    <p className="text-sm text-ink-2">
+                      <span className="font-semibold text-ink">Prosesor. </span>
+                      {tier.cpu ?? "-"}
+                    </p>
+                    <p className="text-sm text-ink-2">
+                      <span className="font-semibold text-ink">Grafis. </span>
+                      {tier.gpu ?? "-"}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </Fold>
+            <Fold id="layar" title="Peringkat jenis layar" hint="Dari panel dasar ke yang terbaik.">
+              <div>
+                <h3 className="mb-3 text-lg font-semibold">Peringkat jenis layar</h3>
+                <ol className="flex flex-wrap items-stretch gap-2" aria-label="Peringkat jenis layar, dari dasar ke terbaik">
+                  {[...rules.panels]
+                    .sort((a, b) => a.rank - b.rank)
+                    .map((panel) => (
+                      <li key={panel.name} className="flex min-w-36 flex-1 flex-col gap-1 rounded-2xl border border-line bg-surface p-4">
+                        <span className="flex items-center gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="grid size-6 place-items-center rounded-full bg-accent-soft text-xs font-semibold tabular text-accent-strong"
+                          >
+                            {panel.rank}
+                          </span>
+                          <span className="font-semibold text-ink">{panel.name}</span>
+                        </span>
+                        {panel.note ? <span className="text-xs text-ink-2">{panel.note}</span> : null}
+                      </li>
+                    ))}
+                </ol>
+              </div>
+            </Fold>
+            <Fold id="urutan" title="Cara mengurutkan rekomendasi" hint="Langkah pengurutan, dari yang paling menentukan.">
+              <p>Setelah yang kurang cocok, di atas anggaran, atau tidak memenuhi syarat penyimpanan disisihkan, sisanya diurutkan dengan langkah ini.</p>
+              <ol className="space-y-2.5">
+                {rules.ranking_steps.map((step, index) => (
+                  <li key={step} className="reveal flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold tabular text-on-accent"
+                    >
+                      {index + 1}
+                    </span>
+                    <span className="text-ink-2">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </Fold>
             <Fold id="peringatan" title="Peringatan umum" hint="Tampil sebagai catatan, tidak pernah mengubah penilaian.">
               <ul className="space-y-3">
                 {rules.warnings.map((warning) => (
                   <li key={warning.code} className="flex gap-3">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface-2 text-sm font-semibold tabular text-ink-2">{warning.code}</span>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface-2 text-sm font-semibold tabular text-ink-2">
+                      {warning.code}
+                    </span>
                     <span>
                       {warning.when ? <span className="block text-sm font-semibold text-ink">Muncul kalau: {warning.when}</span> : null}
                       {warning.text}
@@ -289,10 +435,14 @@ export default async function MethodologyPage() {
             <Fold id="gabungan" title="Memilih lebih dari satu kebutuhan">
               <p>{rules.multi_need_note}</p>
               <p className="text-sm text-ink-3">
-                Contoh: bila Kuliah dan kantor serta Desain grafis dipilih sekaligus, RAM memakai batas yang lebih tinggi di antara keduanya, bukan dirata-rata dan bukan salah satunya saja.
+                Contoh: bila Kuliah dan kantor serta Desain grafis dipilih sekaligus, RAM memakai batas yang lebih tinggi di antara keduanya, bukan dirata-rata
+                dan bukan salah satunya saja.
               </p>
             </Fold>
           </div>
+          <p className="text-sm text-ink-3">
+            Mau mencobanya? <Link href="/konsultasi">Temukan laptop</Link>. Setiap hasil juga menjelaskan kenapa ia ada di urutannya.
+          </p>
         </Section>
       </div>
     </>

@@ -1,4 +1,4 @@
-import { CalendarCheck, HardDrive, ListChecks, MemoryStick, Tag } from "lucide-react";
+import { CalendarIcon as CalendarCheck, ChecklistIcon as ListChecks, RamIcon as MemoryStick, StorageIcon as HardDrive, TagIcon as Tag } from "./icons/spek-icons";
 import type { CSSProperties } from "react";
 import { formatDate, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL } from "@/lib/labels";
@@ -11,16 +11,18 @@ interface HeroStageProps {
   /** The first real result of the sample question. When there is none, the cards say what the site checks instead of quoting numbers. */
   featured: Recommendation | null;
   needName: string | null;
+  /** Shorten the entrance: when a carousel swaps slides the cards should arrive at once, not after a second. */
+  quick?: boolean;
 }
 
-const at = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties;
 
 /**
  * The hero picture: an illustrated laptop with three cards floating around it. The cards quote a real
  * recommendation from the database (name, price with its date, verdict, what can be upgraded) -- never
  * invented numbers. It is a duplicate of the sample result lower on the page, so it is hidden from screen readers.
  */
-export function HeroStage({ featured, needName }: HeroStageProps) {
+export function HeroStage({ featured, needName, quick = false }: HeroStageProps) {
+  const at = (ms: number) => ({ "--rise-delay": `${quick ? Math.round(ms / 6) : ms}ms` }) as CSSProperties;
   const price = featured?.price;
   const checked = formatDate(price?.last_checked);
 
@@ -31,7 +33,7 @@ export function HeroStage({ featured, needName }: HeroStageProps) {
           // The real product photo of the featured result, lit like a studio shot. The drawn laptop is only the
           // stand-in for a database whose first result has no photo yet.
           <div className="hero-spotlight relative aspect-[16/11] w-full">
-            <ModelPhoto image={featured.image} fallbackAlt={featured.model_name} plate={false} priority className="size-full" sizes="(min-width: 640px) 40rem, 92vw" />
+            <ModelPhoto image={featured.image} fallbackAlt={featured.model_name} plate={false} priority className="size-full" sizes="(min-width: 640px) 40rem, 92vw" fallback={<HeroLaptop className="h-auto w-full" />} />
           </div>
         ) : (
           <HeroLaptop className="h-auto w-full drop-shadow-[0_30px_40px_rgb(36_59_83/0.14)]" />

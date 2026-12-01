@@ -1,9 +1,10 @@
-import { Database, Gauge, ListOrdered, Ruler, Scale, type LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/lib/need-visuals";
+import { DataIcon as Database, GaugeIcon as Gauge, PodiumIcon as ListOrdered, RulerIcon as Ruler, ScaleIcon as Scale } from "./icons/spek-icons";
 
 interface Step {
   title: string;
   detail: string;
-  Icon: LucideIcon;
+  Icon: IconComponent;
 }
 
 /** The scoring pipeline as five connected steps. The counts come from the rules themselves, not from copy. */

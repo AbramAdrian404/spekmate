@@ -46,29 +46,32 @@ export function StatusRadar({ labels, series }: { labels: string[]; series: Rada
           </span>
         ))}
       </figcaption>
-      <table className="sr-only">
-        <caption>Status tiap kriteria</caption>
-        <thead>
-          <tr>
-            <th scope="col">Kriteria</th>
-            {series.map((entry) => (
-              <th key={entry.name} scope="col">
-                {entry.name}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {labels.map((label, index) => (
-            <tr key={label}>
-              <th scope="row">{label}</th>
+      {/* Wrapped: a table ignores the 1px width of .sr-only and would widen the page. */}
+      <div className="sr-only">
+        <table>
+          <caption>Status tiap kriteria</caption>
+          <thead>
+            <tr>
+              <th scope="col">Kriteria</th>
               {series.map((entry) => (
-                <td key={entry.name}>{levelName[entry.values[index] ?? 0]}</td>
+                <th key={entry.name} scope="col">
+                  {entry.name}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {labels.map((label, index) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {series.map((entry) => (
+                  <td key={entry.name}>{levelName[entry.values[index] ?? 0]}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

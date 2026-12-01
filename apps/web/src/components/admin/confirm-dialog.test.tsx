@@ -71,7 +71,7 @@ describe("ConfirmDialog", () => {
 describe("admin navigation matching", () => {
   const list = { href: "/admin/laptop", match: "section" } as const;
   const add = { href: "/admin/tambah", match: "exact" } as const;
-  it("keeps Kelola Laptop active on its sub-pages but not on a look-alike path", () => {
+  it("keeps Kelola laptop active on its sub-pages but not on a look-alike path", () => {
     expect(isActive(list, "/admin/laptop")).toBe(true);
     expect(isActive(list, "/admin/laptop/asus-m1405ya")).toBe(true);
     expect(isActive(list, "/admin/laptopku")).toBe(false);

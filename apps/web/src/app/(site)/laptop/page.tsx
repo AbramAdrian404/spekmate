@@ -21,18 +21,20 @@ export default async function LaptopListPage({ searchParams }: { searchParams: P
         <p>Saring menurut harga, RAM, prosesor, dan kebutuhan. Hasilnya berubah langsung, tanpa memuat ulang halaman.</p>
       </PageHeader>
 
-      <div className="container-page py-8 sm:py-10">
-        {!needs.ok ? (
-          <ApiProblem error={needs.error} retryHref="/laptop" />
-        ) : !models.ok ? (
-          <ApiProblem error={models.error} retryHref="/laptop" />
-        ) : models.data.items.length === 0 ? (
-          <div className="callout" data-tone="info" role="status">
-            <p>Database belum berisi laptop.</p>
-          </div>
-        ) : (
-          <CatalogBrowser models={models.data.items} needs={needs.data} initial={parseBrowse(params, needs.data.map((need) => need.id))} />
-        )}
+      <div className="catalog-backdrop">
+        <div className="container-page py-8 sm:py-10">
+          {!needs.ok ? (
+            <ApiProblem error={needs.error} retryHref="/laptop" />
+          ) : !models.ok ? (
+            <ApiProblem error={models.error} retryHref="/laptop" />
+          ) : models.data.items.length === 0 ? (
+            <div className="callout" data-tone="info" role="status">
+              <p>Database belum berisi laptop.</p>
+            </div>
+          ) : (
+            <CatalogBrowser models={models.data.items} needs={needs.data} initial={parseBrowse(params, needs.data.map((need) => need.id))} />
+          )}
+        </div>
       </div>
     </>
   );

@@ -18,7 +18,7 @@ import {
 import { formatRupiah } from "@/lib/admin/rupiah";
 import { requireAdmin } from "@/lib/admin/session";
 
-export const metadata: Metadata = { title: "Kelola Laptop" };
+export const metadata: Metadata = { title: "Kelola laptop" };
 
 const BASE = "/admin/laptop";
 
@@ -53,7 +53,7 @@ export default async function LaptopListPage({ searchParams }: { searchParams: P
     if (result.kind === "auth") await requireAdmin(BASE);
     return (
       <>
-        <PageHeading title="Kelola Laptop" />
+        <PageHeading title="Kelola laptop" />
         <AdminProblem failure={result} retryHref={hrefFor(BASE, params, { page: params.page })} />
       </>
     );
@@ -68,7 +68,7 @@ export default async function LaptopListPage({ searchParams }: { searchParams: P
   return (
     <>
       <PageHeading
-        title="Kelola Laptop"
+        title="Kelola laptop"
         description="Cari, saring, dan ubah laptop yang tampil di situs. Perubahan langsung terlihat di situs publik."
         actions={
           <Link href="/admin/tambah" className="btn btn-primary btn-sm">

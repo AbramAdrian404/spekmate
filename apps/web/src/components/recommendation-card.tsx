@@ -1,4 +1,5 @@
-import { ArrowRight, CircleCheck, Store } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
+import { StoreIcon as Store } from "./icons/spek-icons";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { formatDate, formatRupiahCompact, formatRupiahRange } from "@/lib/format";

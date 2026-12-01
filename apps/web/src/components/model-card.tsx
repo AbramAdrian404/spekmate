@@ -1,4 +1,5 @@
-import { ArrowRight, Cpu, HardDrive, MemoryStick, MonitorPlay } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { CpuIcon as Cpu, GpuIcon as MonitorPlay, RamIcon as MemoryStick, StorageIcon as HardDrive } from "./icons/spek-icons";
 import Link from "next/link";
 import { highlightsOf, modelLowPrice } from "@/lib/catalog-browse";
 import { formatRupiahCompact, formatStorage } from "@/lib/format";

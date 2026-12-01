@@ -7,24 +7,28 @@
  * (a new need added to the catalog later, or the synthetic "combined" id a multi-need recommendation
  * sometimes carries) falls back to a neutral laptop icon instead of breaking.
  */
-import { Code2, Flame, Gamepad2, GraduationCap, Laptop, type LucideIcon, Palette } from "lucide-react";
+import type { ComponentType, SVGProps } from "react";
+import { CodeIcon, DesignIcon, FlameIcon, GamepadIcon, LaptopIcon, StudyIcon } from "@/components/icons/spek-icons";
+
+/** Any icon component the site draws: its own two-tone set, or a Lucide icon where a plain glyph is right. */
+export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
 export type NeedTone = "blue" | "violet" | "mint" | "amber" | "coral";
 
 export interface NeedVisual {
   tone: NeedTone;
-  Icon: LucideIcon;
+  Icon: IconComponent;
 }
 
 const NEED_VISUALS: Record<string, NeedVisual> = {
-  "kuliah-dan-kantor": { tone: "blue", Icon: GraduationCap },
-  "desain-grafis": { tone: "violet", Icon: Palette },
-  pemrograman: { tone: "mint", Icon: Code2 },
-  "game-ringan": { tone: "amber", Icon: Gamepad2 },
-  "game-berat": { tone: "coral", Icon: Flame },
+  "kuliah-dan-kantor": { tone: "blue", Icon: StudyIcon },
+  "desain-grafis": { tone: "violet", Icon: DesignIcon },
+  pemrograman: { tone: "mint", Icon: CodeIcon },
+  "game-ringan": { tone: "amber", Icon: GamepadIcon },
+  "game-berat": { tone: "coral", Icon: FlameIcon },
 };
 
-const FALLBACK: NeedVisual = { tone: "blue", Icon: Laptop };
+const FALLBACK: NeedVisual = { tone: "blue", Icon: LaptopIcon };
 
 export function needVisual(needId: string): NeedVisual {
   return NEED_VISUALS[needId] ?? FALLBACK;
