@@ -29,19 +29,12 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section
-      id="cara-kerja"
-      aria-labelledby="cara-kerja-judul"
-      className="steps-section relative overflow-hidden py-20 sm:py-28"
-    >
+    <section id="cara-kerja" aria-labelledby="cara-kerja-judul" className="steps-section relative overflow-hidden py-20 sm:py-28">
       <div className="container-page relative">
         <h2 id="cara-kerja-judul" className="reveal section-title">
           Cara kerjanya.
         </h2>
-        <p
-          className="reveal section-lead"
-          style={{ "--reveal-delay": "80ms" } as CSSProperties}
-        >
+        <p className="reveal section-lead" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
           Tiga langkah, tanpa mendaftar akun.
         </p>
 
