@@ -75,7 +75,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="overflow-hidden">
+      <section className="ambient hero-backdrop overflow-hidden">
         <div className="container-page pt-14 text-center sm:pt-20">
           <h1
             className="rise-in mx-auto max-w-4xl text-5xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl"
