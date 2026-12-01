@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BrandGrid } from "@/components/brand-grid";
 import { HeroSearch } from "@/components/hero-search";
-import { HeroStage } from "@/components/hero-stage";
+import { HeroCarousel } from "@/components/hero-carousel";
 import { HowItWorks } from "@/components/how-it-works";
 import { NeedTiles } from "@/components/need-tiles";
 import { QuickConsult } from "@/components/quick-consult";
@@ -14,7 +14,7 @@ import { getMeta, getModels, getNeeds, getRecommendationsCached } from "@/lib/ap
 import { brandsFrom } from "@/lib/brands";
 import { needCoverage } from "@/lib/catalog-browse";
 import { formatDate, formatDateLong } from "@/lib/format";
-import { homeSampleRequest } from "@/lib/home-sample";
+import { heroSampleRequests, homeSampleRequest, pickHeroSlides } from "@/lib/home-sample";
 import { cn } from "@/lib/cn";
 
 /**
@@ -71,6 +71,10 @@ export default async function HomePage() {
   const sample = sampleRequest ? await getRecommendationsCached(sampleRequest) : null;
   const sampleResults = sample?.results ?? [];
   const sampleNeed = sampleRequest ? (needs.find((need) => need.id === sampleRequest.needs[0]) ?? null) : null;
+  // The hero carousel: one real recommendation per need, each a different laptop.
+  const heroAsks = heroSampleRequests(needs);
+  const heroAnswers = await Promise.all(heroAsks.map(({ request }) => getRecommendationsCached(request).catch(() => null)));
+  const heroSlides = pickHeroSlides(heroAsks.map(({ need }, i) => ({ need, results: heroAnswers[i]?.results ?? [] })));
   const rise = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties;
 
   return (
@@ -103,7 +107,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <HeroStage featured={sampleResults[0] ?? null} needName={sampleNeed?.name ?? null} />
+          <HeroCarousel slides={heroSlides} />
         </div>
       </section>
 

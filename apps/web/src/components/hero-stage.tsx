@@ -11,16 +11,18 @@ interface HeroStageProps {
   /** The first real result of the sample question. When there is none, the cards say what the site checks instead of quoting numbers. */
   featured: Recommendation | null;
   needName: string | null;
+  /** Shorten the entrance: when a carousel swaps slides the cards should arrive at once, not after a second. */
+  quick?: boolean;
 }
 
-const at = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties;
 
 /**
  * The hero picture: an illustrated laptop with three cards floating around it. The cards quote a real
  * recommendation from the database (name, price with its date, verdict, what can be upgraded) -- never
  * invented numbers. It is a duplicate of the sample result lower on the page, so it is hidden from screen readers.
  */
-export function HeroStage({ featured, needName }: HeroStageProps) {
+export function HeroStage({ featured, needName, quick = false }: HeroStageProps) {
+  const at = (ms: number) => ({ "--rise-delay": `${quick ? Math.round(ms / 6) : ms}ms` }) as CSSProperties;
   const price = featured?.price;
   const checked = formatDate(price?.last_checked);
 

@@ -46,3 +46,32 @@ export function contrastingResult<T extends { criteria: ReadonlyArray<{ status: 
   }
   return null;
 }
+
+/**
+ * The hero carousel asks the database once per need: new laptops up to Rp20 juta, best few each. Like the sample
+ * above these are real consultations, so every slide quotes a real recommendation for a named need.
+ */
+export const HERO_SAMPLE = { budget: 20_000_000, condition: "baru", limit: 4 } as const;
+
+export function heroSampleRequests(needs: readonly NeedInfo[]): { need: NeedInfo; request: RecommendationRequest }[] {
+  return needs.map((need) => ({
+    need,
+    request: { needs: [need.id], budget_max: HERO_SAMPLE.budget, condition: HERO_SAMPLE.condition, limit: HERO_SAMPLE.limit },
+  }));
+}
+
+/**
+ * One slide per need, each a different laptop: the best result for that need that an earlier slide has not shown
+ * already. A need whose results are all taken (or that returned nothing) is left out, so no laptop repeats.
+ */
+export function pickHeroSlides<R extends { model_id: string }>(perNeed: ReadonlyArray<{ need: NeedInfo; results: readonly R[] }>): { need: NeedInfo; item: R }[] {
+  const used = new Set<string>();
+  const slides: { need: NeedInfo; item: R }[] = [];
+  for (const { need, results } of perNeed) {
+    const item = results.find((result) => !used.has(result.model_id));
+    if (!item) continue;
+    used.add(item.model_id);
+    slides.push({ need, item });
+  }
+  return slides;
+}
