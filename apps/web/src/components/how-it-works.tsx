@@ -65,10 +65,7 @@ export function HowItWorks() {
                 <span className="tone-chip grid size-14 place-items-center rounded-2xl">
                   <Icon className="size-8" />
                 </span>
-                <h3 className="mt-5 text-2xl">
-                  <span className="sr-only">Langkah {index + 1}: </span>
-                  {title}
-                </h3>
+                <h3 className="mt-5 text-2xl">{title}</h3>
                 <p className="mt-2 text-lg text-ink-2">{text}</p>
               </div>
             </li>
