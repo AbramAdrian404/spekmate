@@ -1,10 +1,11 @@
-import { ExternalLink, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { groupVerdicts } from "@/components/model-card";
 import { ModelPhoto } from "@/components/model-photo";
 import { PhotoCredit } from "@/components/photo-credit";
+import { ShopLinks } from "@/components/shop-links";
 import { VariantSection } from "@/components/variant-section";
 import { VerdictBadge } from "@/components/verdict-badge";
 import { ApiError, getModel, getModels } from "@/lib/api";
@@ -87,6 +88,7 @@ export default async function ModelPage({ params }: Props) {
               ) : null}
             </section>
           ) : null}
+          <ShopLinks model={model} className="lg:hidden" />
           {model.watch_out ? (
             <aside className="callout" data-tone="warn" aria-label="Yang perlu diperhatikan">
               <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
@@ -103,7 +105,7 @@ export default async function ModelPage({ params }: Props) {
           ))}
         </div>
 
-        <aside aria-label="Ringkasan" className="space-y-5 lg:sticky lg:top-24">
+        <aside aria-label="Ringkasan" className="space-y-5">
           <section className="card space-y-3 p-5">
             <h2 className="font-display text-lg font-semibold">Ringkasan</h2>
             <dl className="space-y-2">
@@ -131,6 +133,8 @@ export default async function ModelPage({ params }: Props) {
             </section>
           ) : null}
 
+          <ShopLinks model={model} className="hidden lg:block" />
+
           {model.variants.length > 1 ? (
             <nav aria-label="Konfigurasi" className="card p-5">
               <h2 className="mb-2 font-display text-lg font-semibold">Konfigurasi</h2>
@@ -146,15 +150,6 @@ export default async function ModelPage({ params }: Props) {
 
           <section className="space-y-2 text-sm text-ink-3">
             {checked ? <p>Data model ini dicek {checked}.</p> : null}
-            {model.spec_url ? (
-              <p>
-                <a href={model.spec_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5">
-                  Lembar spesifikasi resmi
-                  <ExternalLink aria-hidden="true" className="size-3.5" />
-                  <span className="sr-only">(buka di tab baru)</span>
-                </a>
-              </p>
-            ) : null}
           </section>
         </aside>
       </div>
