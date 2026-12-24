@@ -17,11 +17,11 @@ export default async function LaptopListPage({ searchParams }: { searchParams: P
 
   return (
     <>
-      <PageHeader eyebrow="Daftar laptop" title="Pilih laptop dari database kami">
-        <p>Saring menurut harga, RAM, prosesor, dan kebutuhan. Hasilnya berubah langsung, tanpa memuat ulang halaman.</p>
+      <PageHeader title="Daftar laptop">
+        <p>Saring menurut harga, RAM, prosesor, atau kebutuhan.</p>
       </PageHeader>
 
-      <div className="catalog-backdrop">
+      <div className="bg-surface-2">
         <div className="container-page py-8 sm:py-10">
           {!needs.ok ? (
             <ApiProblem error={needs.error} retryHref="/laptop" />

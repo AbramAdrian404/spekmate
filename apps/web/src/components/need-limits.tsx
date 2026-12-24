@@ -40,7 +40,7 @@ export function NeedLimits({ needs }: { needs: Methodology["needs"] }) {
                 if (event.key === "ArrowLeft") setActive((active - 1 + needs.length) % needs.length);
               }}
               className={cn(
-                "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
+                "inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold transition-colors",
                 on ? "border-accent bg-accent text-on-accent" : "border-line-strong bg-surface text-ink-2 hover:border-ink-3",
               )}
             >

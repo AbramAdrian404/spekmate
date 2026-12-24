@@ -18,7 +18,6 @@ export function SiteHeader() {
           <NavLinks className="ml-auto hidden md:block" />
           <HeaderSearch className="hidden md:block" />
           <MobileMenu />
-          <span aria-hidden="true" className="nav-led" />
         </div>
       </div>
     </HeaderShell>

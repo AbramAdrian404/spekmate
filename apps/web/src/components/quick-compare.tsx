@@ -15,7 +15,7 @@ export function QuickCompare({ results }: { results: Recommendation[] }) {
   const rows = results[0].criteria.filter((criterion) => criterion.status !== "tidak_dinilai");
 
   return (
-    <section aria-labelledby="banding-cepat" className="reveal card space-y-6 p-5 sm:p-7">
+    <section aria-labelledby="banding-cepat" className="card space-y-6 p-5 sm:p-7">
       <div>
         <h2 id="banding-cepat" className="text-xl font-semibold sm:text-2xl">
           Perbandingan sekilas
@@ -28,7 +28,7 @@ export function QuickCompare({ results }: { results: Recommendation[] }) {
         <ul className="space-y-2.5">
           {results.map((item) => (
             <li key={`${item.variant_id}-${item.condition}`} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 sm:grid-cols-[1.75rem_minmax(0,14rem)_minmax(0,1fr)_6rem]">
-              <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-accent text-xs font-semibold text-on-accent tabular">
+              <span aria-hidden="true" className="grid size-7 place-items-center rounded-md bg-accent text-xs font-semibold text-on-accent tabular">
                 {item.rank}
               </span>
               <span className="min-w-0 truncate text-sm font-medium text-ink">
@@ -55,7 +55,7 @@ export function QuickCompare({ results }: { results: Recommendation[] }) {
                 </th>
                 {results.map((item) => (
                   <th key={`${item.variant_id}-${item.condition}`} scope="col" className="px-1 text-center">
-                    <span aria-hidden="true" className="mx-auto grid size-7 place-items-center rounded-full bg-accent text-xs font-semibold text-on-accent tabular">
+                    <span aria-hidden="true" className="mx-auto grid size-7 place-items-center rounded-md bg-accent text-xs font-semibold text-on-accent tabular">
                       {item.rank}
                     </span>
                     <span className="sr-only">{item.model_name}</span>

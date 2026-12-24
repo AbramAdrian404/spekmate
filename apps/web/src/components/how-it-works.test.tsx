@@ -20,11 +20,6 @@ describe("HowItWorks", () => {
     numerals.forEach((span) => expect(span).toHaveAttribute("aria-hidden", "true"));
   });
 
-  it("marks every step for the scroll observer, so each fades in when it comes into view", () => {
-    const { container } = render(<HowItWorks />);
-    expect(container.querySelectorAll("li.reveal")).toHaveLength(3);
-  });
-
   it("writes in plain standard Indonesian: no long dashes and no curly quotes", () => {
     const { container } = render(<HowItWorks />);
     expect(container.textContent).not.toMatch(/[—“”]| -- /);

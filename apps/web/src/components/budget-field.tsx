@@ -79,7 +79,7 @@ export function BudgetField({ defaultValue = "", error, id: fixedId, name = "ang
               type="button"
               onClick={() => setValue(groupDigits(String(amount)))}
               aria-label={`Isi anggaran ${formatRupiah(amount)}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-surface px-3.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+              className="inline-flex min-h-11 items-center rounded-md border border-line-strong bg-surface px-3.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
             >
               {formatRupiah(amount)}
             </button>

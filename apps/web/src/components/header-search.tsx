@@ -39,7 +39,7 @@ export function HeaderSearch({ className, variant = "bar" }: { className?: strin
         </label>
         <input id={`${id}-bar`} name="q" type="search" maxLength={80} autoComplete="off" enterKeyHint="search" placeholder="Cari laptop" className="text-sm" />
       </Form>
-      <Link href="/laptop#cari" aria-label="Cari laptop" className="hidden size-11 place-items-center rounded-full text-ink-2 hover:bg-surface-2 md:grid lg:hidden">
+      <Link href="/laptop#cari" aria-label="Cari laptop" className="hidden size-11 place-items-center rounded-md text-ink-2 hover:bg-surface-2 md:grid lg:hidden">
         <Search aria-hidden="true" className="size-5" />
       </Link>
     </div>

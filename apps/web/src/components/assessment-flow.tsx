@@ -19,9 +19,9 @@ export function AssessmentFlow({ criteria, statuses, verdicts }: { criteria: num
   return (
     <ol className="grid gap-3 md:grid-cols-5">
       {steps.map(({ title, detail, Icon }, index) => (
-        <li key={title} className="reveal relative flex gap-4 rounded-3xl border border-line bg-surface p-5 md:flex-col md:gap-3" style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}>
+        <li key={title} className="relative flex gap-4 rounded-3xl border border-line bg-surface p-5 md:flex-col md:gap-3">
           <span className="flex items-center gap-3 md:justify-between">
-            <span className="tone-chip grid size-12 shrink-0 place-items-center rounded-2xl">
+            <span className="tone-chip shrink-0">
               <Icon aria-hidden="true" className="size-6" />
             </span>
             <span aria-hidden="true" className="hidden text-sm font-semibold text-ink-3 tabular md:block">

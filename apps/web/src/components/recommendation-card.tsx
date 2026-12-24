@@ -1,7 +1,6 @@
 import { ArrowRight, CircleCheck } from "lucide-react";
 import { StoreIcon as Store } from "./icons/spek-icons";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { formatDate, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL, priceFitLabel } from "@/lib/labels";
 import type { Recommendation } from "@/lib/types";
@@ -13,18 +12,18 @@ import { UpgradeFacts } from "./upgrade-facts";
 import { VerdictBadge } from "./verdict-badge";
 import { WarningList } from "./warning-list";
 
-export function RecommendationCard({ item, index = 0 }: { item: Recommendation; index?: number }) {
+export function RecommendationCard({ item }: { item: Recommendation }) {
   const { price } = item;
   const checked = formatDate(price.last_checked);
   const href = `/laptop/${encodeURIComponent(item.model_id)}#${encodeURIComponent(item.variant_id)}`;
   const headingId = `hasil-${item.rank}`;
 
   return (
-    <li className="reveal" style={{ "--reveal-delay": `${Math.min(index, 4) * 90}ms` } as CSSProperties}>
+    <li>
       <article
         aria-labelledby={headingId}
         data-verdict={item.verdict}
-        className="card card-edge card-hover grid gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_16rem]"
+        className="card card-hover grid gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_16rem]"
       >
         <div className="min-w-0 space-y-4">
           {item.image ? (
@@ -36,7 +35,7 @@ export function RecommendationCard({ item, index = 0 }: { item: Recommendation; 
           )}
           <header>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-on-accent tabular">
+              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-md bg-ink text-sm font-semibold text-on-accent tabular">
                 {item.rank}
               </span>
               <h3 id={headingId} className="text-xl font-semibold sm:text-2xl">
@@ -88,7 +87,7 @@ export function RecommendationCard({ item, index = 0 }: { item: Recommendation; 
             Bandingkan laptop ini
           </label>
           <div className="rounded-xl bg-surface-2 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink-3">Harga acuan</p>
+            <p className="text-sm font-semibold text-ink-2">Harga acuan</p>
             <p className="font-display text-3xl font-semibold tabular text-ink">{formatRupiahCompact(price.reference)}</p>
             <p className="mt-0.5 text-sm text-ink-2">
               Kisaran <span className="tabular">{formatRupiahRange(price.low, price.high)}</span>

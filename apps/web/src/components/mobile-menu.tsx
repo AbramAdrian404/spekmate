@@ -53,7 +53,7 @@ export function MobileMenu() {
         aria-controls={sheetId}
         aria-label={open ? "Tutup menu" : "Buka menu"}
         onClick={() => setOpen((value) => !value)}
-        className="grid size-11 place-items-center rounded-full text-ink hover:bg-surface-2"
+        className="grid size-11 place-items-center rounded-md text-ink hover:bg-surface-2"
       >
         {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
       </button>

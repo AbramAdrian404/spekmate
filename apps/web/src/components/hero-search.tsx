@@ -4,7 +4,7 @@ import Form from "next/form";
 /** The search bar on the home page. It opens the catalog with the words typed, which the API matches against model names. */
 export function HeroSearch() {
   return (
-    <Form action="/laptop" role="search" className="search-field mx-auto h-14 max-w-2xl py-1.5 pl-5 pr-1.5">
+    <Form action="/laptop" role="search" className="search-field h-14 max-w-lg py-1.5 pl-4 pr-1.5">
       <Search aria-hidden="true" className="size-5 shrink-0 text-ink-3" />
       <label htmlFor="cari-beranda" className="sr-only">
         Cari laptop

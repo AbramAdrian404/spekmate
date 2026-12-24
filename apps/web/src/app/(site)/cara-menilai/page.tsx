@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { AssessmentFlow } from "@/components/assessment-flow";
 import { ComponentGuide } from "@/components/component-guide";
 import { CpuIcon, DisplayIcon, GpuIcon, RamIcon, StorageIcon } from "@/components/icons/spek-icons";
@@ -59,11 +59,11 @@ function Summary({
   const results = verdicts.filter((verdict) => verdict.code !== "tidak_dinilai");
   return (
     <ol className="steps-podium grid gap-6 lg:grid-cols-3 lg:gap-5">
-      <li className="tone-blue reveal step-card relative" data-step="1" style={{ "--float-delay": "0s" } as CSSProperties}>
+      <li className="step-card" data-step="1">
         <span aria-hidden="true" className="step-number">
           1
         </span>
-        <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
+        <div className="step-body">
           <h3 className="text-xl font-semibold">Cek {criteria.length} hal penting</h3>
           <p className="mt-1 text-ink-2">Spesifikasi tiap laptop dibandingkan dengan kebutuhanmu.</p>
           <ul className="mt-5 grid grid-cols-3 gap-2">
@@ -71,7 +71,7 @@ function Summary({
               const Icon = CRITERION_ICONS[key] ?? CpuIcon;
               return (
                 <li key={key} className="flex flex-col items-center gap-1.5 rounded-2xl bg-surface-2 p-2.5 text-center">
-                  <span className="tone-chip grid size-10 place-items-center rounded-xl">
+                  <span className="tone-chip">
                     <Icon className="size-6" />
                   </span>
                   <span className="text-xs font-medium leading-tight text-ink-2">{label}</span>
@@ -82,19 +82,13 @@ function Summary({
         </div>
       </li>
       <li
-        className="tone-violet reveal step-card relative"
+        className="step-card"
         data-step="2"
-        style={
-          {
-            "--reveal-delay": "110ms",
-            "--float-delay": "-1.3s",
-          } as CSSProperties
-        }
       >
         <span aria-hidden="true" className="step-number">
           2
         </span>
-        <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
+        <div className="step-body">
           <h3 className="text-xl font-semibold">Beri tiap hal status</h3>
           <p className="mt-1 text-ink-2">Seperti rapor: di bawah batas minimal, sudah cukup, atau sudah nyaman.</p>
           <ul className="mt-5 space-y-2.5">
@@ -108,19 +102,13 @@ function Summary({
         </div>
       </li>
       <li
-        className="tone-mint reveal step-card relative"
+        className="step-card"
         data-step="3"
-        style={
-          {
-            "--reveal-delay": "220ms",
-            "--float-delay": "-2.6s",
-          } as CSSProperties
-        }
       >
         <span aria-hidden="true" className="step-number">
           3
         </span>
-        <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
+        <div className="step-body">
           <h3 className="text-xl font-semibold">Simpulkan hasilnya</h3>
           <p className="mt-1 text-ink-2">Dari semua status itu keluar satu kesimpulan untuk kebutuhanmu.</p>
           <ul className="mt-5 flex flex-wrap gap-2">
@@ -141,10 +129,10 @@ function Section({ id, title, lead, children }: { id: string; title: string; lea
   return (
     <section id={id} aria-labelledby={`${id}-judul`} className="scroll-mt-24 space-y-6">
       <div className="space-y-1.5">
-        <h2 id={`${id}-judul`} className="reveal text-2xl font-semibold sm:text-3xl">
+        <h2 id={`${id}-judul`} className="text-2xl font-semibold sm:text-3xl">
           {title}
         </h2>
-        {lead ? <p className="reveal measure text-ink-2">{lead}</p> : null}
+        {lead ? <p className="measure text-ink-2">{lead}</p> : null}
       </div>
       {children}
     </section>
@@ -197,7 +185,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-      <article className="reveal rounded-3xl border border-line bg-surface p-5 sm:p-7">
+      <article className="rounded-3xl border border-line bg-surface p-5 sm:p-7">
         <p className="text-sm text-ink-3">
           Contoh nyata: kebutuhan {needName.toLowerCase()}, anggaran {formatRupiah(budget)}, baru
         </p>
@@ -227,7 +215,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
         </div>
       </article>
 
-      <div className="reveal rounded-3xl border border-line bg-surface p-5 sm:p-7">
+      <div className="rounded-3xl border border-line bg-surface p-5 sm:p-7">
         <h3 className="text-xl font-semibold">Dua laptop berdampingan</h3>
         {second ? (
           <>
@@ -268,7 +256,7 @@ export default async function MethodologyPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Cara menilai" title="Cara kami menilai laptop">
+      <PageHeader title="Cara kami menilai laptop">
         <p>
           Singkatnya: kami cek {criteriaCount} hal penting, beri tiap hal status Kurang, Cukup, atau Nyaman, lalu simpulkan cocok atau tidak untuk kebutuhanmu.
           {checked ? <> Data terakhir dicek {checked}.</> : null}
@@ -281,7 +269,7 @@ export default async function MethodologyPage() {
             <a
               key={section.id}
               href={`#${section.id}`}
-              className="inline-flex min-h-10 items-center rounded-full border border-line-strong bg-surface px-4 text-sm font-medium text-ink-2 no-underline hover:border-ink-3 hover:text-ink"
+              className="inline-flex min-h-10 items-center rounded-md border border-line-strong bg-surface px-4 text-sm font-medium text-ink-2 no-underline hover:border-ink-3 hover:text-ink"
             >
               {section.label}
             </a>
@@ -317,9 +305,9 @@ export default async function MethodologyPage() {
         <Section id="arti-penilaian" title="Arti hasil akhirnya" lead="Dicek dari atas ke bawah. Aturan pertama yang cocok yang dipakai.">
           <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {rules.verdicts.map((verdict, index) => (
-              <li key={verdict.code} className="reveal flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
+              <li key={verdict.code} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
                 <span className="flex items-center gap-3">
-                  <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-surface-2 text-xs font-semibold tabular text-ink-2">
+                  <span aria-hidden="true" className="grid size-7 place-items-center rounded-md bg-surface-2 text-xs font-semibold tabular text-ink-2">
                     {index + 1}
                   </span>
                   {isVerdict(verdict.code) ? <VerdictBadge verdict={verdict.code} label={verdict.label} /> : <span className="tag">{verdict.label}</span>}
@@ -336,7 +324,7 @@ export default async function MethodologyPage() {
               <AssessmentFlow criteria={criteriaCount} statuses={rules.statuses.length} verdicts={rules.verdicts.length} />
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Arti status kriteria">
                 {rules.statuses.map((status) => (
-                  <li key={status.code} className="reveal flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
+                  <li key={status.code} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
                     {isStatus(status.code) ? (
                       <StatusBadge status={status.code} label={status.label} size="md" className="self-start" />
                     ) : (
@@ -354,7 +342,7 @@ export default async function MethodologyPage() {
             <Fold id="tingkat" title="Tingkat prosesor dan grafis" hint="Lima tingkat, penilaian kami sendiri dari data pabrikan.">
               <ol className="grid gap-3 md:grid-cols-5">
                 {rules.tiers.map((tier) => (
-                  <li key={tier.tier} className="reveal flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+                  <li key={tier.tier} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
                     <TierMeter tier={tier.tier} />
                     <p className="text-sm text-ink-2">
                       <span className="font-semibold text-ink">Prosesor. </span>
@@ -379,7 +367,7 @@ export default async function MethodologyPage() {
                         <span className="flex items-center gap-2">
                           <span
                             aria-hidden="true"
-                            className="grid size-6 place-items-center rounded-full bg-accent-soft text-xs font-semibold tabular text-accent-strong"
+                            className="grid size-6 place-items-center rounded-md bg-accent-soft text-xs font-semibold tabular text-accent-strong"
                           >
                             {panel.rank}
                           </span>
@@ -395,10 +383,10 @@ export default async function MethodologyPage() {
               <p>Setelah yang kurang cocok, di atas anggaran, atau tidak memenuhi syarat penyimpanan disisihkan, sisanya diurutkan dengan langkah ini.</p>
               <ol className="space-y-2.5">
                 {rules.ranking_steps.map((step, index) => (
-                  <li key={step} className="reveal flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
+                  <li key={step} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
                     <span
                       aria-hidden="true"
-                      className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold tabular text-on-accent"
+                      className="grid size-8 shrink-0 place-items-center rounded-md bg-accent text-sm font-semibold tabular text-on-accent"
                     >
                       {index + 1}
                     </span>

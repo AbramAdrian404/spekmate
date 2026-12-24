@@ -19,8 +19,8 @@ const SWIPE_PX = 48;
  * right arrows while the carousel has focus) and a swipe or drag all move between them. It never moves on its own, so
  * nothing changes under someone who is reading.
  *
- * The picture and its floating cards are decoration (each laptop is listed in full elsewhere), so only the controls
- * and the live caption are read out.
+ * The picture and its shelf label are decoration (each laptop has its own page), so only the controls and the live
+ * caption are read out.
  */
 export function HeroCarousel({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
@@ -44,7 +44,7 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Contoh laptop yang direkomendasikan"
-      className="hero-carousel mx-auto w-full max-w-[44rem] outline-none"
+      className={`tone-${needVisual(current.need.id).tone} w-full outline-none`}
       tabIndex={-1}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft") prev();
@@ -52,29 +52,17 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
       }}
     >
       {count > 1 ? (
-        <div role="group" aria-label="Pilih kebutuhan" className="mt-12 flex flex-wrap justify-center gap-2">
-          {slides.map((slide, i) => {
-            const { Icon, tone } = needVisual(slide.need.id);
-            const selected = i === index;
-            return (
-              <button
-                key={slide.need.id}
-                type="button"
-                aria-pressed={selected}
-                className={`tone-${tone} hero-tab`}
-                data-selected={selected}
-                onClick={() => go(i, i >= index ? 1 : -1)}
-              >
-                <Icon aria-hidden="true" className="size-5" />
-                {slide.need.short_name}
-              </button>
-            );
-          })}
+        <div role="group" aria-label="Pilih kebutuhan" className="mb-3 flex flex-wrap gap-x-5">
+          {slides.map((slide, i) => (
+            <button key={slide.need.id} type="button" aria-pressed={i === index} className="hero-tab" data-selected={i === index} onClick={() => go(i, i >= index ? 1 : -1)}>
+              {slide.need.short_name}
+            </button>
+          ))}
         </div>
       ) : null}
 
       <div
-        className="relative touch-pan-y select-none"
+        className="touch-pan-y select-none overflow-hidden"
         onPointerDown={(event) => {
           start.current = event.clientX;
         }}
@@ -90,40 +78,27 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
         }}
       >
         <div key={index} className={moved ? "hero-slide" : undefined} data-direction={direction}>
-          <HeroStage featured={current.item} needName={current.need.name} quick={moved} />
+          <HeroStage featured={current.item} needName={current.need.name} />
         </div>
+      </div>
 
+      <p aria-live="polite" className="sr-only">
+        {current.item.model_name}, untuk {current.need.name.toLowerCase()}. Laptop {index + 1} dari {count}.
+      </p>
+      <div className="mt-3 flex items-center gap-2">
         {count > 1 ? (
           <>
-            <button type="button" onClick={prev} aria-label="Laptop sebelumnya" className="hero-arrow left-0 sm:-left-6">
+            <button type="button" onClick={prev} aria-label="Laptop sebelumnya" className="hero-arrow">
               <ArrowLeft aria-hidden="true" className="size-5" />
             </button>
-            <button type="button" onClick={next} aria-label="Laptop berikutnya" className="hero-arrow right-0 sm:-right-6">
+            <button type="button" onClick={next} aria-label="Laptop berikutnya" className="hero-arrow">
               <ArrowRight aria-hidden="true" className="size-5" />
             </button>
           </>
         ) : null}
-      </div>
-
-      <div className="flex flex-col items-center gap-3">
-        <p aria-live="polite" className="text-sm text-ink-2">
-          <span className="font-semibold text-ink">{current.item.model_name}</span>
-          <span className="sr-only">
-            , untuk {current.need.name.toLowerCase()}. Laptop {index + 1} dari {count}.
-          </span>
-        </p>
-        <div className="flex items-center gap-4">
-          {count > 1 ? (
-            <span aria-hidden="true" className="flex gap-1.5">
-              {slides.map((slide, i) => (
-                <span key={slide.need.id} className="hero-dot" data-active={i === index} />
-              ))}
-            </span>
-          ) : null}
-          <Link href={`/laptop/${encodeURIComponent(current.item.model_id)}`} className="text-sm font-semibold text-accent no-underline hover:underline">
-            Lihat detailnya
-          </Link>
-        </div>
+        <Link href={`/laptop/${encodeURIComponent(current.item.model_id)}`} className="ml-auto inline-flex min-h-11 items-center font-semibold text-accent">
+          Lihat detailnya
+        </Link>
       </div>
     </section>
   );

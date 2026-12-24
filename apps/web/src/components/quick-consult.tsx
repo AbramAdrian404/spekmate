@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CircleAlert, Search } from "lucide-react";
+import { CircleAlert, Search } from "lucide-react";
 import Form from "next/form";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { needVisual } from "@/lib/need-visuals";
@@ -51,16 +51,16 @@ export function QuickConsult({ needs }: { needs: NeedInfo[] }) {
     <Form
       action="/konsultasi#hasil"
       onSubmit={onSubmit}
-      className="grid gap-8 rounded-3xl bg-surface-2 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14"
+      className="grid gap-8 rounded-lg border border-line-strong bg-surface p-5 sm:p-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14"
       aria-label="Temukan laptop cepat"
     >
       <fieldset ref={fieldsetRef} aria-required="true" aria-describedby={missing ? `${statusId} ${errorId}` : statusId} className="min-w-0">
         <legend className="field-label">Untuk apa laptopnya?</legend>
         <div className="flex flex-wrap gap-2.5">
           {needs.map((need) => {
-            const { tone, Icon } = needVisual(need.id);
+            const { Icon } = needVisual(need.id);
             return (
-              <div key={need.id} className={`tone-${tone} relative`}>
+              <div key={need.id} className="relative">
                 <input
                   id={`quick-need-${need.id}`}
                   className="chip-input sr-only"
@@ -70,12 +70,7 @@ export function QuickConsult({ needs }: { needs: NeedInfo[] }) {
                   onChange={sync}
                 />
                 <label htmlFor={`quick-need-${need.id}`} className="chip">
-                  <span className="tone-chip chip-icon relative flex size-9 shrink-0 items-center justify-center rounded-full">
-                    <Icon aria-hidden="true" className="size-5" />
-                    <span aria-hidden="true" className="chip-badge">
-                      <Check className="size-3" strokeWidth={4} />
-                    </span>
-                  </span>
+                  <Icon aria-hidden="true" className="size-6 shrink-0" />
                   <span>{need.name}</span>
                 </label>
               </div>

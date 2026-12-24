@@ -51,16 +51,16 @@ export function ModelCard({ model }: { model: ModelSummary }) {
         <Link href={href} tabIndex={-1} aria-hidden="true" className={`product-media relative block aspect-[4/3] ${model.image ? "photo-plate" : "bg-surface-2"}`}>
           {model.image ? (
             <span className="absolute inset-3 sm:inset-4">
-              <ModelPhoto image={model.image} fallbackAlt="" className="product-photo size-full" plate={false} sizes="(min-width: 1280px) 22rem, (min-width: 640px) 45vw, 90vw" />
+              <ModelPhoto image={model.image} fallbackAlt="" className="size-full" plate={false} sizes="(min-width: 1280px) 22rem, (min-width: 640px) 45vw, 90vw" />
             </span>
           ) : (
             <span className="grid size-full place-items-center p-6">
-              <LaptopArt tone={needVisual(lead?.need_id ?? "").tone} className="product-art w-4/5 max-w-[15rem]" />
+              <LaptopArt tone={needVisual(lead?.need_id ?? "").tone} className="w-4/5 max-w-[15rem]" />
             </span>
           )}
           <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             {model.conditions.map((condition) => (
-              <span key={condition} className="rounded-full bg-surface/90 px-2.5 py-1 text-xs font-semibold text-ink backdrop-blur">
+              <span key={condition} className="rounded-md bg-surface px-2 py-0.5 text-xs font-semibold text-ink">
                 {CONDITION_LABEL[condition]}
               </span>
             ))}
@@ -92,7 +92,7 @@ export function ModelCard({ model }: { model: ModelSummary }) {
             )}
           </p>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
             {cpus[0] ? (
               <SpecChip Icon={Cpu} title={cpus.map((cpu) => cpu.name).join(", ")}>
                 {shortCpu(cpus[0].name)}
@@ -120,7 +120,7 @@ export function ModelCard({ model }: { model: ModelSummary }) {
               );
             })}
             {suits.length === 0 && lead ? <span className="text-sm text-ink-2">{lead.verdict_label}: {lead.short_name}</span> : null}
-            <ArrowRight aria-hidden="true" className="ml-auto size-5 text-ink-3 transition-transform group-hover:translate-x-1 group-hover:text-accent" />
+            <ArrowRight aria-hidden="true" className="ml-auto size-5 text-ink-3 group-hover:text-ink" />
           </div>
           <span className="sr-only">
             {model.variant_count === 1 ? "1 konfigurasi" : `${model.variant_count} konfigurasi`}. Lihat detail.

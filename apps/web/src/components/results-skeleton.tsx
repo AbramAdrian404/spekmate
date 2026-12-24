@@ -8,7 +8,7 @@ export function ResultsSkeleton() {
           <div className="space-y-3">
             <div className="skeleton h-7 w-3/4" />
             <div className="skeleton h-4 w-1/2" />
-            <div className="skeleton h-7 w-40 rounded-full" />
+            <div className="skeleton h-7 w-40 rounded-md" />
             <div className="skeleton h-16 w-full" />
             <div className="skeleton h-20 w-full" />
           </div>

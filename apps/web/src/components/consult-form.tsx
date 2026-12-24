@@ -92,7 +92,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
     <Form
       id="konsultasi-form"
       action="/konsultasi#hasil"
-      className="rise-in card overflow-hidden"
+      className="card overflow-hidden"
       aria-label="Pertanyaan untuk menemukan laptop"
       onSubmit={(event) => {
         // Enter inside a field on an early step means "next", not "search now".
@@ -115,13 +115,13 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                     onClick={() => (index <= step || stepOk.slice(0, index).every(Boolean) ? goTo(index) : advance())}
                     aria-current={current ? "step" : undefined}
                     className={cn(
-                      "flex min-h-11 items-center gap-2 rounded-full pr-3 text-sm font-semibold transition-colors",
+                      "flex min-h-11 items-center gap-2 rounded-md pr-3 text-sm font-semibold transition-colors",
                       current ? "text-ink" : done ? "text-accent" : "text-ink-3",
                     )}
                   >
                     <span
                       className={cn(
-                        "grid size-9 shrink-0 place-items-center rounded-full border transition-colors",
+                        "grid size-9 shrink-0 place-items-center rounded-md border transition-colors",
                         current ? "border-accent bg-accent text-on-accent" : done ? "border-accent bg-accent-soft text-accent" : "border-line-strong bg-surface",
                       )}
                     >
@@ -150,9 +150,9 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {needs.map((need) => {
-                const { Icon, tone } = needVisual(need.id);
+                const { Icon } = needVisual(need.id);
                 return (
-                  <div key={need.id} className={`tone-${tone} relative`}>
+                  <div key={need.id} className="relative">
                     <input
                       id={`need-${need.id}`}
                       className="choice-input sr-only"
@@ -165,11 +165,9 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                         setPicked((current) => (event.target.checked ? [...current, need.id] : current.filter((id) => id !== need.id)));
                       }}
                     />
-                    <label htmlFor={`need-${need.id}`} className="choice need-choice flex h-full flex-col gap-4 p-5">
+                    <label htmlFor={`need-${need.id}`} className="choice flex h-full flex-col gap-3 p-5">
                       <span className="flex items-start justify-between gap-2">
-                        <span className="tone-chip flex size-14 shrink-0 items-center justify-center rounded-2xl">
-                          <Icon aria-hidden="true" className="size-8" />
-                        </span>
+                        <Icon aria-hidden="true" className="size-8 shrink-0 text-ink" />
                         <CircleCheck aria-hidden="true" className="choice-mark size-6 shrink-0 text-accent" />
                       </span>
                       <span>

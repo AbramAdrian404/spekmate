@@ -96,7 +96,7 @@ export function ComponentGuide({ needs }: { needs: Methodology["needs"] }) {
 
   return (
     <div className="guide">
-      <div role="tablist" aria-label="Komponen laptop" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Komponen laptop" className="flex flex-wrap gap-x-6">
         {TOPICS.map((item, index) => {
           const on = index === active;
           return (
@@ -132,10 +132,10 @@ export function ComponentGuide({ needs }: { needs: Methodology["needs"] }) {
         role="tabpanel"
         aria-labelledby={`${base}-tab-${topic.key}`}
         key={topic.key}
-        className={`tone-${topic.tone} guide-panel step-in mt-5 grid gap-6 rounded-[1.75rem] p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10`}
+        className={`tone-${topic.tone} guide-panel step-in mt-5 grid gap-6 rounded-lg p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10`}
       >
         <div className="space-y-4">
-          <span className="tone-chip grid size-16 place-items-center rounded-[1.15rem]">
+          <span className="tone-chip">
             <topic.Icon className="size-9" />
           </span>
           <h3 className="text-2xl font-semibold">{topic.title}</h3>
@@ -249,8 +249,8 @@ function StoragePicture() {
           <div className="mb-1 flex justify-between text-sm font-semibold text-ink">
             <span>{lane.label}</span>
           </div>
-          <div className="h-3 overflow-hidden rounded-full bg-surface-2">
-            <div className={`h-full rounded-full ${lane.className}`} />
+          <div className="h-3 overflow-hidden rounded-none bg-surface-2">
+            <div className={`h-full rounded-none ${lane.className}`} />
           </div>
         </div>
       ))}
@@ -278,7 +278,7 @@ function GpuPicture() {
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-surface p-4">
           <div className="relative grid size-20 place-items-center rounded-2xl bg-surface-2">
             <CpuIcon className="size-10" />
-            <span className="absolute -bottom-1 -right-1 rounded-full bg-surface px-2 py-0.5 text-[0.65rem] font-semibold text-ink-2 ring-1 ring-line">+ grafis</span>
+            <span className="absolute -bottom-1 -right-1 rounded-md bg-surface px-2 py-0.5 text-[0.65rem] font-semibold text-ink-2 ring-1 ring-line">+ grafis</span>
           </div>
           <span className="text-sm font-semibold text-ink">Bawaan</span>
           <span className="text-center text-xs text-ink-2">Satu chip untuk semua</span>
@@ -288,7 +288,7 @@ function GpuPicture() {
             <span className="grid size-12 place-items-center rounded-xl bg-surface-2">
               <CpuIcon className="size-7" />
             </span>
-            <span className="tone-chip grid size-14 place-items-center rounded-xl">
+            <span className="tone-chip grid size-14 place-items-center rounded-xl bg-surface-2">
               <GpuIcon className="size-8" />
             </span>
           </div>
@@ -324,10 +324,10 @@ function CarryPicture() {
   return (
     <figure className="w-full max-w-sm">
       <div className="flex items-center justify-center gap-6">
-        <span className="tone-chip grid size-24 place-items-center rounded-3xl">
+        <span className="tone-chip grid size-24 place-items-center rounded-lg border border-line bg-surface">
           <BatteryIcon className="size-14" />
         </span>
-        <span className="tone-chip grid size-24 place-items-center rounded-3xl">
+        <span className="tone-chip grid size-24 place-items-center rounded-lg border border-line bg-surface">
           <WeightIcon className="size-14" />
         </span>
       </div>

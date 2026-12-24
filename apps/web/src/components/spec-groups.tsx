@@ -32,7 +32,7 @@ export function SpecGroups({ groups, idPrefix }: { groups: SpecGroup[]; idPrefix
           return (
             <section key={group.id} aria-labelledby={headingId} className="@container space-y-2.5">
               <h4 id={headingId} className="flex items-center gap-2 font-display text-base font-semibold">
-                <span className="tone-chip grid size-8 place-items-center rounded-xl">
+                <span className="tone-chip">
                   <Icon className="size-5" />
                 </span>
                 {group.title}
