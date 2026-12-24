@@ -1,7 +1,7 @@
 {
   "source_file": "data-laptop.xlsx",
-  "source_sha256": "5c2b2ea7d5210bbcf5fa72e057e9e334f4a516454c683a23218ead07415f6756",
-  "generated_at": "2026-11-01T05:20:21+00:00",
+  "source_sha256": "5c0ef2ee9f441e2c3f3c9fd317cb8eac7c10d975ac469d67cb44fe9b8bc1e387",
+  "generated_at": "2026-12-24T18:46:32+00:00",
   "last_checked": "2026-10-15",
   "counts": {
     "models": 40,
