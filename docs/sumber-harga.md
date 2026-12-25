@@ -69,8 +69,8 @@ Kolom lain jangan diubah. Yang terjadi saat impor:
 
 Skrip ini mengisi database. Kalau situsnya masih memakai JSON (`DATABASE_URL` kosong), hasilnya tidak ikut tampil.
 
-## Usulan jadwal (belum aktif)
+## Jadwal
 
-Sekali seminggu, 15 laptop (sekitar 50 link). Dengan 60 laptop, semuanya kebagian dalam 4 minggu, dan setelah tiga putaran (sekitar 12
-minggu) tiap harga punya cukup tanggal untuk mulai melihat tren. Yang dijadwalkan cukup pengingat untuk membuat
-daftarnya, karena harganya tetap dicek orang. Belum ada jadwal yang dipasang; menunggu persetujuan pemilik.
+Pengingat dikirim sekali seminggu (Sabtu pagi) untuk mengecek 15 laptop, sekitar 50 link. Dengan 60 laptop, semuanya
+kebagian dalam 4 minggu, dan setelah tiga putaran (sekitar 12 minggu) tiap harga punya cukup tanggal untuk mulai
+melihat tren. Pengingatnya hanya mengirim pesan; harganya tetap dicek orang.
