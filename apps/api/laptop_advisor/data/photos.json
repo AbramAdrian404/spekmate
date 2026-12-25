@@ -278,5 +278,61 @@
     "alt": "Lenovo Yoga 7i 2-in-1 14 Gen 10",
     "source_name": "Lenovo PSREF (situs resmi Lenovo)",
     "source_url": "https://psref.lenovo.com/Product/Yoga/Yoga_7_2_in_1_14ILL10"
+  },
+  {
+    "model_id": "advan-soulmate-x2",
+    "url": "https://advandigital.com/wp-content/uploads/2026/09/2-1.png",
+    "alt": "Advan Soulmate X2",
+    "source_name": "Situs resmi Advan",
+    "source_url": "https://advandigital.com/product/soulmate-x2/"
+  },
+  {
+    "model_id": "advan-workmate-r5-3500u",
+    "url": "https://advandigital.com/wp-content/uploads/2026/04/Group-43.png",
+    "alt": "Advan Workmate (Ryzen 5 3500U)",
+    "source_name": "Situs resmi Advan",
+    "source_url": "https://advandigital.com/product/workmate-r5-3500u/"
+  },
+  {
+    "model_id": "axioo-hype-3-gen-12",
+    "url": "https://axiooworld.com/uploads/products/e2bc6f5d-f63a-4a66-a039-87e186d081d9.png?h=554&w=732&s=e0ef4e569f7f84ed144c64041c3d4186",
+    "alt": "Axioo Hype 3 Gen 12",
+    "source_name": "Situs resmi Axioo",
+    "source_url": "https://axiooworld.com/product/hype-3-g12/specifications"
+  },
+  {
+    "model_id": "axioo-hype-r-3",
+    "url": "https://axiooworld.com/uploads/products/34122b1b-8fb5-4b74-a638-d360070c5f0f.png?h=554&w=732&s=20ebbbe9a8da6db9287c0549d9b544d3",
+    "alt": "Axioo Hype R 3",
+    "source_name": "Situs resmi Axioo",
+    "source_url": "https://axiooworld.com/product/hype-r-series/specifications"
+  },
+  {
+    "model_id": "infinix-inbook-x2-2025",
+    "url": "https://d3o31au25zfcly.cloudfront.net/newfileadmin/usp/inbook-x2/id/banner/id_inbook-banner.webp",
+    "alt": "Infinix INBOOK X2 2025",
+    "source_name": "Situs resmi Infinix Indonesia",
+    "source_url": "https://id.infinixmobility.com/inbook-x2-2025"
+  },
+  {
+    "model_id": "lenovo-ideapad-slim-3-14amn8",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_Slim_3_14AMN8/Compressedimage/IdeaPad_Slim_3_14AMN8_CT1_01.png",
+    "alt": "Lenovo IdeaPad Slim 3 14AMN8",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_14AMN8"
+  },
+  {
+    "model_id": "lenovo-thinkpad-x280",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X280/Compressedimage/ThinkPad_X280_CT1_01.png",
+    "alt": "Lenovo ThinkPad X280",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_X280"
+  },
+  {
+    "model_id": "lenovo-thinkpad-t490",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T490/Compressedimage/ThinkPad_T490_CT1_01.png",
+    "alt": "Lenovo ThinkPad T490",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T490"
   }
 ]

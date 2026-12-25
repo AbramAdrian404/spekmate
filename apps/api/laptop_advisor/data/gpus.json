@@ -362,5 +362,44 @@
     "plain": "Grafis bawaan yang cukup kuat untuk video, edit foto ringan, dan game ringan; bukan pengganti kartu grafis terpisah.",
     "source": "https://www.notebookcheck.net/Intel-Lunar-Lake-iGPU-analysis-Arc-Graphics-140V-is-faster-and-more-efficient-than-Radeon-890M.894167.0.html",
     "checked_on": "2026-10-15"
+  },
+  {
+    "name": "AMD Radeon Vega 8",
+    "maker": "AMD",
+    "kind": "bawaan",
+    "architecture": "Vega (GCN 5)",
+    "year": 2019,
+    "vram_gb": 0,
+    "tier": 2,
+    "tier_reason": "Grafis bawaan dengan 8 inti grafis sampai 1.200 MHz dan memakai RAM biasa. Jauh di atas grafis paling dasar seperti UHD 620, jadi tingkat 2 seperti Radeon 7 inti di tab ini.",
+    "plain": "Grafis bawaan yang cukup untuk video, desain ringan, dan game ringan.",
+    "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3500u.html",
+    "checked_on": "2026-12-25"
+  },
+  {
+    "name": "AMD Radeon Graphics (Athlon 3050C, 2 inti)",
+    "maker": "AMD",
+    "kind": "bawaan",
+    "architecture": "Vega (GCN 5)",
+    "year": 2020,
+    "vram_gb": 0,
+    "tier": 1,
+    "tier_reason": "Hanya 2 inti grafis sampai 1.100 MHz menurut AMD, paling dasar, jadi tingkat 1. Advan menulisnya Vega 3; dipakai data AMD.",
+    "plain": "Grafis bawaan paling dasar: cukup untuk tampilan, dokumen, dan video biasa.",
+    "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/athlon/athlon-3000-series/amd-athlon-silver-3050c.html",
+    "checked_on": "2026-12-25"
+  },
+  {
+    "name": "Intel UHD Graphics (Alder Lake-U, 64 EU)",
+    "maker": "Intel",
+    "kind": "bawaan",
+    "architecture": "Xe-LP (Gen12)",
+    "year": 2022,
+    "vram_gb": 0,
+    "tier": 2,
+    "tier_reason": "Grafis bawaan dengan 64 unit eksekusi (EU) sampai 1.100 MHz, jumlah unit sama dengan UHD milik i3-1315U (tingkat 2).",
+    "plain": "Grafis bawaan cukup untuk menonton video dan kerja kantor, tapi tidak untuk game berat.",
+    "source": "https://www.notebookcheck.net/i3-1215U-vs-i5-1334U-vs-i5-1240U_14098_14918_14108.247596.0.html",
+    "checked_on": "2026-12-25"
   }
 ]
