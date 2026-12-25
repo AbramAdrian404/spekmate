@@ -19,6 +19,7 @@ from typing import Any
 from sqlalchemy import Connection, func, insert, select, update
 
 from . import fields as F
+from . import history
 from .db import bump_version
 from .repo import Row, _next_position, now_utc, values_for
 from .tables import cpus, gpus, models, prices, variants
@@ -157,7 +158,9 @@ def import_dataset(conn: Connection, raw: dict[str, Any], *, update_existing: bo
             stats.skipped += 1
             continue
         existing.add(key)
-        conn.execute(insert(prices).values(created_at=now, updated_at=now, **values_for(F.PRICE_FIELDS, row)))
+        values = values_for(F.PRICE_FIELDS, row)
+        conn.execute(insert(prices).values(created_at=now, updated_at=now, **values))
+        history.record(conn, values, now)
         stats.added += 1
         problems = _problems(F.PRICE_FIELDS, row)
         if problems:

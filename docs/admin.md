@@ -79,6 +79,7 @@ yang sama tidak saling menimpa: yang kedua mendapat pesan "data sudah berubah".
 | `models` | Laptop (id slug, merek, seri, tahun, ringkasan, bodi dan port, `watch_out`, `common_issues`, `status`: published/draft/archived) |
 | `variants` | Konfigurasi per laptop (prosesor, GPU, RAM, penyimpanan, layar, baterai, garansi, upgrade, `editor_note`) |
 | `prices` | Catatan harga bertanggal per konfigurasi (kondisi, terendah/umum/tertinggi, sumber, tanggal cek) |
+| `price_history` | Riwayat harga: satu baris per pengecekan, hanya ditambah ([Riwayat harga](#riwayat-harga)) |
 | `cpus`, `gpus` | Tabel acuan beserta tingkat yang dipakai mesin penilai |
 | `images` | Foto per laptop (alamat, kunci penyimpanan, tipe, ukuran, alt, gambar utama, urutan). Berkas foto tidak disimpan di database |
 | `admin_users` | Akun admin (email unik, hash kata sandi scrypt, peran, penghitung gagal, waktu kunci) |
@@ -103,6 +104,43 @@ Dijalankan lagi: semuanya **dilewati** (idempoten, tidak ada duplikat dan tidak 
 mengubah atau menghapus data yang sudah ada (kecuali `--update-existing`, yang meminta konfirmasi), tidak mengarang
 nilai (kosong tetap kosong), dan seluruhnya satu transaksi: selesai penuh atau tidak sama sekali. Baris yang nilainya
 di luar aturan tetap disimpan dan dicantumkan di bagian "perlu dicek".
+
+## Riwayat harga
+
+`prices` berisi harga terkini, jadi barisnya bisa diubah dan dihapus. `price_history` menyimpan semua harga yang pernah
+dicek. Tiap harga yang ditambah, diubah, atau dihapus lewat admin, dan tiap harga baru dari `import_data.py`, tercatat
+di transaksi yang sama dengan perubahannya. Mesin penilaian dan rekomendasi tidak membaca tabel ini.
+
+- **Satu baris = satu pengecekan.** Harga yang sama di tanggal lain tetap dicatat; pengecekan yang persis sama tidak
+  (dicegah kolom unik `fingerprint`). Mengubah catatan saja tidak membuat baris baru.
+- **Tidak ikut terhapus.** `variant_id` sengaja tanpa foreign key, jadi riwayat tetap ada walau konfigurasinya dihapus.
+- **Salah ketik ikut tersimpan.** Setelah dikoreksi, untuk tanggal cek yang sama pakai baris dengan `created_at`
+  terbaru. Kalau harga diubah A, B, lalu kembali ke A di tanggal yang sama, A kedua tidak tercatat lagi.
+- **`stok`** berisi `tersedia`, `habis`, atau kosong (tidak dicatat). Belum ada yang mengisinya.
+- "Hanya ditambah" dijaga oleh kode dan tes, bukan oleh database. SQL manual masih bisa mengubahnya.
+
+### Migrasi database yang sudah berisi
+
+Jalankan **sebelum** men-deploy kode ini. Kode lama tidak terganggu oleh tabel tambahan ini.
+
+1. Cadangkan database, misalnya `pg_dump "$DATABASE_URL" > cadangan.sql`.
+2. Dari `apps/api`, dengan `DATABASE_URL` menunjuk ke database itu:
+   ```bash
+   python scripts/migrate_price_history.py --dry-run     # hanya menghitung, tidak mengubah apa pun
+   python scripts/migrate_price_history.py               # membuat tabel dan menyalin isi prices; aman diulang
+   ```
+3. Deploy kodenya.
+
+Kalau kode ter-deploy lebih dulu, API membuat tabel kosongnya sendiri. Tidak ada harga yang hilang, karena harga lama
+dicatat dulu sebelum diubah atau dihapus; jalankan saja migrasinya setelah itu.
+
+### Membatalkan
+
+1. Kembalikan kodenya (revert PR), lalu deploy. Ini sudah cukup: kode lama tidak membaca tabel ini.
+2. Kalau tabelnya juga mau dihapus, jalankan `python scripts/migrate_price_history.py --rollback` dari salinan kode
+   yang masih punya skrip ini. Isinya disimpan ke CSV dulu, lalu diminta konfirmasi. Tabel `prices` tidak disentuh.
+
+Urutannya penting: selama kode baru masih jalan, API akan membuat lagi tabel kosongnya.
 
 ## Keamanan
 
