@@ -262,7 +262,7 @@ Tidak ada rahasia di proyek ini; semua nilai di atas aman dilihat orang lain.
 ## Dashboard admin
 
 Data laptop dikelola lewat panel di `/admin` (login, tabel, form, foto), bukan dengan mengedit spreadsheet.
-Cara menyiapkan, prosedur masuk, struktur halaman, skema database, hasil migrasi Excel, dan catatan keamanan ada di
+Cara menyiapkan, prosedur masuk, struktur halaman, skema database, riwayat harga, hasil migrasi Excel, dan catatan keamanan ada di
 [docs/admin.md](docs/admin.md).
 
 ## Memperbarui data

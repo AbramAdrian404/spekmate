@@ -18,6 +18,7 @@ YES_NO = ("ya", "tidak", "unknown")
 SALES_STATUS = ("dijual", "bekas_saja", "unknown")
 CONDITIONS = ("baru", "bekas")
 PRICE_SOURCE_TYPES = ("marketplace", "toko_resmi")
+STOCK_STATES = ("tersedia", "habis")
 PUBLICATION_STATUSES = ("published", "draft", "archived")
 PANELS = ("TN", "VA", "IPS", "OLED", "unknown")
 
@@ -174,6 +175,12 @@ PRICE_FIELDS: tuple[Field, ...] = (
     _t("source", 2000),
     _d("checked_on"),
     _t("note", 2000),
+)
+
+# What the price history remembers of each check: the price row without its note, plus whether it was in stock.
+HISTORY_FIELDS: tuple[Field, ...] = (
+    *(f for f in PRICE_FIELDS if f.name != "note"),
+    _s("stok", STOCK_STATES),
 )
 
 CORE_TABLES = ("models", "variants", "cpus", "gpus", "prices")
