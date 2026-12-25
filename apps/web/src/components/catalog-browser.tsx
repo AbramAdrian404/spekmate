@@ -156,6 +156,23 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
         </Group>
       ) : null}
 
+      <Group label="Ukuran layar">
+        {([
+          ["14", "Sampai 14 inci"],
+          ["15", "15 inci ke atas"],
+        ] as const).map(([value, label]) => (
+          <Chip key={value} on={state.screen === value} onClick={() => set({ screen: state.screen === value ? "" : value })}>
+            {label}
+          </Chip>
+        ))}
+      </Group>
+
+      <Group label="Sering dibawa" hint="Dinilai dari bobot, baterai, dan ukuran layar.">
+        <Chip on={state.carry} onClick={() => set({ carry: !state.carry })}>
+          Bisa dibawa tiap hari
+        </Chip>
+      </Group>
+
       <Group label="Kartu grafis (GPU)" hint="GeForce RTX untuk game berat, edit video, dan 3D. Sisanya cukup untuk pemakaian harian.">
         {options.gpus.map((gpu) => (
           <Chip key={gpu} on={state.gpus.includes(gpu)} onClick={() => set({ gpus: toggle(state.gpus, gpu) })}>

@@ -168,7 +168,7 @@ def test_methodology_is_complete(client, real_ds):
     assert {s["code"] for s in body["statuses"]} == STATUSES
     assert len(body["needs"]) == len(real_ds.needs) and all(len(n["criteria"]) == 6 for n in body["needs"])
     assert [w["code"] for w in body["warnings"]] == ["P1", "P2", "P3", "P4", "P5", "P6"]
-    assert len(body["ranking_steps"]) == 6 and body["not_scored"]
+    assert len(body["ranking_steps"]) == 7 and body["not_scored"]
     assert body["multi_need_note"]
     # at least one criterion per need is actually assessed, and says why
     for need in body["needs"]:

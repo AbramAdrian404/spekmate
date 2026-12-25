@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CompareTray } from "@/components/compare-tray";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getMeta, getModels, load } from "@/lib/api";
@@ -23,6 +24,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter meta={meta.ok ? meta.data : null} />
+      <CompareTray />
     </>
   );
 }

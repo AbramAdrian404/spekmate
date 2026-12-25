@@ -377,6 +377,7 @@
 /* Responsive tables become stacked cards on narrow screens. */
 @layer components {
   .table-wrap {
+    position: relative; /* keeps the screen-reader-only text inside the scrolling box */
     @apply overflow-x-auto rounded-xl border border-line;
   }
   .data-table {
@@ -1153,6 +1154,51 @@
   }
   .search-field input:focus-visible {
     outline: none;
+  }
+
+  /* The laptops picked for comparing, along the bottom edge. It takes its own room, so it never hides the footer. */
+  .compare-tray {
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
+    background: var(--surface);
+    border-top: 1px solid var(--line-strong);
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    table-layout: fixed;
+  }
+  .compare-table th,
+  .compare-table td {
+    padding: 0.625rem 0.5rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  .compare-table thead td,
+  .compare-table tbody th[scope="row"] {
+    width: 6.25rem;
+  }
+  /* A phone shows two laptops at once; a third is reached by scrolling the table sideways. */
+  .compare-table {
+    min-width: calc(6.25rem + var(--columns) * 7.75rem);
+  }
+  @media (min-width: 640px) {
+    .compare-table th,
+    .compare-table td {
+      padding: 0.75rem 1rem;
+    }
+    .compare-table thead td,
+    .compare-table tbody th[scope="row"] {
+      width: 8.5rem;
+    }
+  }
+  .compare-table tbody th[scope="row"] {
+    @apply text-sm font-medium text-ink-2;
+  }
+  .compare-table .compare-group {
+    @apply bg-surface-2 text-sm font-semibold text-ink;
   }
 
   /* What the search box finds, on a sheet under the field. In the header the field is narrow, so the sheet hangs from

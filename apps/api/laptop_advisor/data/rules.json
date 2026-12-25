@@ -367,12 +367,12 @@
       "reason": "Cakupan sRGB dan DCI-P3 belum dicatat di tab Varian. Sementara ini dipakai jenis panel sebagai perkiraan kasar."
     },
     {
-      "item": "Resolusi, kecerahan, dan ukuran layar",
+      "item": "Resolusi dan kecerahan layar",
       "reason": "Belum ada aturan. Resolusi rendah (1366x768) baru muncul sebagai peringatan."
     },
     {
-      "item": "Bobot, baterai, dan kualitas keyboard",
-      "reason": "Datanya sebagian ada di tab Varian, tetapi belum ada aturan per kebutuhan."
+      "item": "Kualitas keyboard",
+      "reason": "Belum ada data yang bisa dibandingkan antarlaptop."
     },
     {
       "item": "Harga dan nilai uang",

@@ -12,6 +12,7 @@ export type ModelImage = Schemas["ModelImageOut"];
 export type Variant = Schemas["VariantOut"];
 export type Assessment = Schemas["AssessmentOut"];
 export type Criterion = Schemas["CriterionOut"];
+export type Portability = Schemas["PortabilityOut"];
 export type NeedFit = Schemas["NeedVerdictOut"];
 export type Warning = Schemas["WarningOut"];
 export type PriceSummary = Schemas["PriceSummaryOut"];
@@ -33,6 +34,7 @@ export type RecommendationRequest = {
   budget_max: number;
   storage_min_gb?: number | null;
   condition?: ConditionFilter;
+  portable?: boolean;
   limit?: number;
 };
 

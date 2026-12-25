@@ -4,6 +4,7 @@ import { CONDITION_LABEL, salesStatusLabel, yesNo } from "@/lib/labels";
 import { buildSpecGroups } from "@/lib/specs";
 import type { ModelDetail, Variant } from "@/lib/types";
 import { NeedMatrix } from "./need-matrix";
+import { PortabilityFacts } from "./portability-facts";
 import { PriceList, PriceSummaries } from "./price-list";
 import { SpecGroups } from "./spec-groups";
 import { UpgradePanel } from "./upgrade-panel";
@@ -65,6 +66,10 @@ export function VariantSection({ variant, model }: { variant: Variant; model: Mo
       >
         <NeedMatrix assessments={variant.assessments} idPrefix={variant.id} />
         <WarningList warnings={variant.warnings} />
+      </Subsection>
+
+      <Subsection id={`${variant.id}-dibawa`} title="Enak dibawa?" hint="Baterai ditulis dalam kapasitas, bukan lama pakai.">
+        <PortabilityFacts portability={variant.portability} />
       </Subsection>
 
       <Subsection id={`${variant.id}-upgrade`} title="Bisa di-upgrade?">

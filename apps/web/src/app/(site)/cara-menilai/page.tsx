@@ -380,6 +380,34 @@ export default async function MethodologyPage() {
                 </ol>
               </div>
             </Fold>
+            <Fold id="dibawa" title="Bobot, baterai, dan ukuran layar" hint="Untuk laptop yang sering dibawa.">
+              <div className="table-wrap">
+                <table className="data-table">
+                  <caption className="sr-only">Batas bobot, baterai, dan ukuran layar untuk dibawa tiap hari</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Yang dinilai</th>
+                      <th scope="col">Nyaman</th>
+                      <th scope="col">Cukup</th>
+                      <th scope="col">Alasannya</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rules.portability.criteria.map((row) => (
+                      <tr key={row.key}>
+                        <th scope="row" className="font-semibold">
+                          {row.label}
+                        </th>
+                        <td className="whitespace-nowrap tabular">{row.comfortable_text}</td>
+                        <td className="whitespace-nowrap tabular">{row.minimum_text}</td>
+                        <td>{row.reason}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-sm text-ink-3">{rules.portability.note}</p>
+            </Fold>
             <Fold id="urutan" title="Cara mengurutkan rekomendasi" hint="Langkah pengurutan, dari yang paling menentukan.">
               <p>Setelah yang kurang cocok, di atas anggaran, atau tidak memenuhi syarat penyimpanan disisihkan, sisanya diurutkan dengan langkah ini.</p>
               <ol className="space-y-2.5">

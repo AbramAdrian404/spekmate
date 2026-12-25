@@ -59,6 +59,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
   const [budget, setBudget] = useState(values.anggaran);
   const [storage, setStorage] = useState(values.penyimpanan);
   const [condition, setCondition] = useState<string>(values.kondisi);
+  const [carried, setCarried] = useState(values.dibawa ?? false);
   const [step, setStep] = useState(() => {
     const failing = firstErrorStep(errors);
     if (failing !== null) return failing;
@@ -229,7 +230,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
         <section hidden={!show(2)} key={ready ? `s2-${step}` : "s2"} className={cn(ready && "step-in", "space-y-8")}>
           <div>
             <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Ada preferensi lain?</h2>
-            <p className="mt-1.5 text-ink-2">Dua-duanya boleh dilewati.</p>
+            <p className="mt-1.5 text-ink-2">Semuanya boleh dilewati.</p>
           </div>
           <fieldset aria-describedby={errors.penyimpanan ? "penyimpanan-error" : undefined}>
             <legend className="field-label">Penyimpanan minimal</legend>
@@ -281,6 +282,13 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
               ))}
             </div>
           </fieldset>
+          <div>
+            <label htmlFor="dibawa" className="flex min-h-11 w-fit cursor-pointer items-center gap-3 font-semibold text-ink">
+              <input id="dibawa" type="checkbox" name="dibawa" value="ya" checked={carried} onChange={(event) => setCarried(event.target.checked)} className="size-5 shrink-0 accent-accent" />
+              Sering dibawa ke kampus atau kantor
+            </label>
+            <p className="field-hint">Yang ringan, baterainya besar, dan layarnya ringkas ditaruh lebih atas.</p>
+          </div>
         </section>
 
         {ready ? (
@@ -293,6 +301,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                 { label: "Anggaran sampai", value: parsedBudget.ok ? formatRupiah(parsedBudget.value) : "Belum diisi", at: 1 },
                 { label: "Penyimpanan", value: storageLabel, at: 2 },
                 { label: "Kondisi", value: conditionLabel, at: 2 },
+                { label: "Sering dibawa", value: carried ? "Ya" : "Tidak", at: 2 },
               ].map((row) => (
                 <div key={row.label}>
                   <button type="button" onClick={() => goTo(row.at)} className="flex w-full items-baseline justify-between gap-3 rounded-2xl border border-line bg-surface-2/50 px-4 py-3 text-left transition-colors hover:border-ink-3">

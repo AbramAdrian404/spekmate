@@ -8,6 +8,7 @@ import { needVisual } from "@/lib/need-visuals";
 import { LaptopArt } from "./laptop-art";
 import { ModelPhoto } from "./model-photo";
 import { CriteriaGlance } from "./criteria-glance";
+import { PortabilityFacts } from "./portability-facts";
 import { UpgradeFacts } from "./upgrade-facts";
 import { VerdictBadge } from "./verdict-badge";
 import { WarningList } from "./warning-list";
@@ -64,6 +65,7 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
 
           <CriteriaGlance criteria={item.criteria} />
 
+          <PortabilityFacts portability={item.portability} title="Dibawa tiap hari" />
           <UpgradeFacts upgrade={item.upgrade} />
 
           <section aria-label="Alasan urutan" className="space-y-1.5">

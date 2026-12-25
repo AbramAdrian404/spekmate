@@ -19,6 +19,7 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
       budget_max: input.budget,
       storage_min_gb: input.storageMinGb,
       condition: input.condition,
+      portable: input.portable,
       limit: LIMIT,
     }),
   );
@@ -45,7 +46,8 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
         </h2>
         <p className="text-ink-2">
           Anggaran sampai <strong className="tabular text-ink">{formatRupiah(input.budget)}</strong>, {conditionText}
-          {input.storageMinGb ? <>, penyimpanan minimal {formatStorage(input.storageMinGb)}</> : null}.{" "}
+          {input.storageMinGb ? <>, penyimpanan minimal {formatStorage(input.storageMinGb)}</> : null}
+          {input.portable ? ", sering dibawa" : null}.{" "}
           {count > 0 ? (
             <>
               Diurutkan dari yang paling pas; <Link href="/cara-menilai#urutan">begini cara urutannya</Link>.

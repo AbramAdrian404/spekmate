@@ -145,4 +145,12 @@ describe("summarizeExclusions", () => {
     const none = { ...base, considered: 3, excluded: { no_price: 0, wrong_condition: 0, not_suitable: 0, storage_too_small: 0, storage_unknown: 0, over_budget: 0 } };
     expect(summarizeExclusions(none)).toEqual({ lines: [], beyondLimit: 0 });
   });
+
+  it("carries the 'sering dibawa' answer through the address", () => {
+    const answered = parseConsultParams({ kebutuhan: "pemrograman", anggaran: "8jt", dibawa: "ya" }, NEEDS);
+    expect(answered.status === "ready" && answered.input.portable).toBe(true);
+    expect(formToSearchParams(answered.form).get("dibawa")).toBe("ya");
+    const plain = parseConsultParams({ kebutuhan: "pemrograman", anggaran: "8jt" }, NEEDS);
+    expect(plain.status === "ready" && plain.input.portable).toBe(false);
+  });
 });

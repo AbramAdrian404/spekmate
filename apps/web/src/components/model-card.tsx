@@ -1,12 +1,13 @@
 import { ArrowRight } from "lucide-react";
-import { CpuIcon as Cpu, GpuIcon as MonitorPlay, RamIcon as MemoryStick, StorageIcon as HardDrive } from "./icons/spek-icons";
+import { CpuIcon as Cpu, DisplayIcon as ScreenIcon, GpuIcon as MonitorPlay, RamIcon as MemoryStick, StorageIcon as HardDrive } from "./icons/spek-icons";
 import Link from "next/link";
 import { shortGpu } from "@/lib/gpu-name";
 import { highlightsOf, modelLowPrice } from "@/lib/catalog-browse";
-import { formatRupiahCompact, formatStorage } from "@/lib/format";
+import { formatNumber, formatRupiahCompact, formatStorage } from "@/lib/format";
 import { CONDITION_LABEL, salesStatusLabel } from "@/lib/labels";
 import { needVisual } from "@/lib/need-visuals";
 import type { ModelSummary, Verdict } from "@/lib/types";
+import { CompareToggle } from "./compare-toggle";
 import { LaptopArt } from "./laptop-art";
 import { ModelPhoto } from "./model-photo";
 import { SpecChip } from "./spec-chip";
@@ -39,7 +40,7 @@ export function ModelCard({ model }: { model: ModelSummary }) {
   const status = salesStatusLabel(model.sales_status);
   const href = `/laptop/${encodeURIComponent(model.id)}`;
   const headingId = `model-${model.id}`;
-  const { cpus, gpus, ram_gb, storage_gb } = highlightsOf(model);
+  const { cpus, gpus, ram_gb, storage_gb, screen_inches, weight_kg } = highlightsOf(model);
   const suits = model.best_verdicts.filter((entry) => entry.verdict === "cocok");
   const lead = suits[0] ?? model.best_verdicts.find((entry) => entry.verdict === "bisa_dengan_catatan");
   const lowest = modelLowPrice(model);
@@ -102,6 +103,9 @@ export function ModelCard({ model }: { model: ModelSummary }) {
             ) : null}
             {ram_gb.length ? <SpecChip Icon={MemoryStick}>{sizeSpread(ram_gb)}</SpecChip> : null}
             {storage ? <SpecChip Icon={HardDrive}>{storage}</SpecChip> : null}
+            {screen_inches || weight_kg ? (
+              <SpecChip Icon={ScreenIcon}>{[screen_inches ? `${formatNumber(screen_inches)} inci` : null, weight_kg ? `${formatNumber(weight_kg)} kg` : null].filter(Boolean).join(", ")}</SpecChip>
+            ) : null}
             {topGpu ? (
               <SpecChip Icon={MonitorPlay} title={gpus.map((gpu) => gpu.name).join(", ")}>
                 {shortGpu(topGpu.name)}
@@ -110,7 +114,10 @@ export function ModelCard({ model }: { model: ModelSummary }) {
             ) : null}
           </div>
 
-          <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+          {/* Above the link that covers the whole card. */}
+          <CompareToggle id={model.id} name={model.name} className="relative z-10 mt-auto" />
+
+          <div className="flex flex-wrap items-center gap-2 pt-1">
             {suits.slice(0, 2).map((entry) => {
               const { Icon } = needVisual(entry.need_id);
               return (

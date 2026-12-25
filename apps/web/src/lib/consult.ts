@@ -42,6 +42,7 @@ export function formToSearchParams(form: ConsultForm): URLSearchParams {
   if (form.anggaran) params.append("anggaran", form.anggaran);
   if (form.penyimpanan) params.append("penyimpanan", form.penyimpanan);
   if (form.kondisi !== "semua") params.append("kondisi", form.kondisi);
+  if (form.dibawa) params.append("dibawa", "ya");
   return params;
 }
 
@@ -51,6 +52,8 @@ export interface ConsultForm {
   anggaran: string;
   penyimpanan: string;
   kondisi: ConditionFilter;
+  /** Carried around a lot: easier-to-carry laptops go first among equally suitable ones. */
+  dibawa?: boolean;
 }
 
 export interface ConsultInput {
@@ -58,6 +61,7 @@ export interface ConsultInput {
   budget: number;
   storageMinGb: number | null;
   condition: ConditionFilter;
+  portable: boolean;
 }
 
 export type ConsultFieldErrors = Partial<Record<"kebutuhan" | "anggaran" | "penyimpanan", string>>;
@@ -90,6 +94,7 @@ export function parseConsultParams(params: SearchParams, validNeeds: readonly st
     anggaran: first(params.anggaran),
     penyimpanan: first(params.penyimpanan),
     kondisi: conditionText === "baru" || conditionText === "bekas" ? conditionText : "semua",
+    dibawa: first(params.dibawa) === "ya",
   };
 
   if (form.kebutuhan.length === 0 && !form.anggaran) return { status: "empty", form };
@@ -110,7 +115,7 @@ export function parseConsultParams(params: SearchParams, validNeeds: readonly st
   }
 
   if (Object.keys(errors).length > 0 || !budget.ok) return { status: "invalid", form, errors };
-  return { status: "ready", form, input: { needs: form.kebutuhan, budget: budget.value, storageMinGb, condition: form.kondisi } };
+  return { status: "ready", form, input: { needs: form.kebutuhan, budget: budget.value, storageMinGb, condition: form.kondisi, portable: form.dibawa ?? false } };
 }
 
 // --------------------------------------------------------------------------- //
