@@ -18,6 +18,7 @@ export const PHOTO_HOSTS: ReadonlyArray<{ hostname: string; pathname: string }> 
   { hostname: "storage-asset.msi.com", pathname: "/global/picture/**" },
   { hostname: "global.pro.infinixmobility.com", pathname: "/media/**" },
   { hostname: "axiooworld.com", pathname: "/uploads/**" },
+  { hostname: "id.pro.infinixmobility.com", pathname: "/media/**" },
   { hostname: "d3o31au25zfcly.cloudfront.net", pathname: "/newfileadmin/usp/inbook-x2/**" }, // Infinix Indonesia's own image server
 ];
 

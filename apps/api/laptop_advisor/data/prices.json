@@ -1857,5 +1857,192 @@
     "source": "https://www.tokopedia.com/jualinlaptopindones/laptop-lenovo-thinkpad-t490-intel-core-i5-8365u-ram-16gb-ssd-256gb-1734947817995994608",
     "checked_on": "2026-12-25",
     "note": "Tokopedia, toko Jualinlaptop (Jakarta Pusat)."
+  },
+  {
+    "variant_id": "axioo-hype-2-plus-n4500-6-128",
+    "condition": "baru",
+    "low": 4749000,
+    "high": 4749000,
+    "mid": 4749000,
+    "source_type": "toko_resmi",
+    "source": "https://axiooworld.com/product/series/hype",
+    "checked_on": "2026-12-25",
+    "note": "Situs resmi Axioo, halaman daftar seri Hype. Stok di halaman beli tertulis 0 saat dicek. Listing Hype 2 biasa (layar HD) di Tokopedia tidak dihitung karena modelnya berbeda."
+  },
+  {
+    "variant_id": "axioo-hype-5-amd-x3-1-r5-3501u-8-256",
+    "condition": "baru",
+    "low": 6699000,
+    "high": 6699000,
+    "mid": 6699000,
+    "source_type": "toko_resmi",
+    "source": "https://axiooworld.com/product/series/hype",
+    "checked_on": "2026-12-25",
+    "note": "Situs resmi Axioo, halaman daftar seri Hype; stok 4 di halaman beli. Tidak disebut apakah untuk versi DOS atau Windows 11."
+  },
+  {
+    "variant_id": "axioo-hype-5-amd-x3-1-r5-3501u-8-256",
+    "condition": "baru",
+    "low": 6643420,
+    "high": 7475984,
+    "mid": 7059702,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/find/axioo-hype-5-x3-lollipop",
+    "checked_on": "2026-12-25",
+    "note": "Hasil pencarian Tokopedia, tujuh listing 8GB/256GB Windows 11 dari Jack Store dan Agres ID Tangerang (Rp6.643.420) sampai Agres ID Depok (Rp7.475.984). Listing dengan RAM/SSD lebih besar dan satu listing Rp11.891.320 tidak dihitung."
+  },
+  {
+    "variant_id": "axioo-pongo-535-i5-13420h-rtx3050-16-512",
+    "condition": "baru",
+    "low": 14999000,
+    "high": 14999000,
+    "mid": 14999000,
+    "source_type": "toko_resmi",
+    "source": "https://axiooworld.com/product/series/pongo",
+    "checked_on": "2026-12-25",
+    "note": "Situs resmi Axioo, halaman daftar seri Pongo; stok 4 di halaman beli. Tidak disebut apakah untuk versi DOS atau Windows 11."
+  },
+  {
+    "variant_id": "axioo-pongo-535-i5-13420h-rtx3050-16-512",
+    "condition": "baru",
+    "low": 14649000,
+    "high": 15748940,
+    "mid": 15198970,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/find/axioo-pongo-535-i5-13420h-rtx-3050",
+    "checked_on": "2026-12-25",
+    "note": "Hasil pencarian Tokopedia, listing 16GB/512GB dari allkomputer (Rp14.649.000 dan Rp15.748.940), Distri Laptop, One Stop Gaming, dan Agres ID Cilodong. Satu listing Rp20.449.000 tidak dihitung."
+  },
+  {
+    "variant_id": "axioo-pongo-755-i7-13620h-rtx5050-16-512",
+    "condition": "baru",
+    "low": 19999000,
+    "high": 19999000,
+    "mid": 19999000,
+    "source_type": "toko_resmi",
+    "source": "https://axiooworld.com/product/series/pongo",
+    "checked_on": "2026-12-25",
+    "note": "Situs resmi Axioo, halaman daftar seri Pongo; stok 1 di halaman beli. Situs menulis satu harga untuk pilihan Core i7-13620H dan Ryzen 7 255."
+  },
+  {
+    "variant_id": "axioo-pongo-755-i7-13620h-rtx5050-16-512",
+    "condition": "baru",
+    "low": 20049000,
+    "high": 22800000,
+    "mid": 21424500,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/find/axioo-pongo-755-i7-13620h-rtx-5050",
+    "checked_on": "2026-12-25",
+    "note": "Hasil pencarian Tokopedia, tiga listing i7-13620H 16GB/512GB: NVIDIA GeForce Laptop Rp20.049.000, Quattro Comp Rp21.846.117, Archie Tech Bali Rp22.800.000. Listing Rp27.999.000 dan Rp82.096.000 tidak dihitung."
+  },
+  {
+    "variant_id": "advan-air-neo-core-3-304-8-256",
+    "condition": "baru",
+    "low": 9799000,
+    "high": 9799000,
+    "mid": 9799000,
+    "source_type": "toko_resmi",
+    "source": "https://advandigital.com/product/air-neo/",
+    "checked_on": "2026-12-25",
+    "note": "Toko resmi Advan (advandigital.com), pilihan Core 3 304, tersedia saat dicek."
+  },
+  {
+    "variant_id": "advan-ai-gen-ultra-t-ultra5-115u-16-256",
+    "condition": "baru",
+    "low": 10099000,
+    "high": 10099000,
+    "mid": 10099000,
+    "source_type": "toko_resmi",
+    "source": "https://advandigital.com/product/ai-gen-ultra-t/",
+    "checked_on": "2026-12-25",
+    "note": "Toko resmi Advan (advandigital.com), stok 1 saat dicek. Harga coret Rp10.999.000."
+  },
+  {
+    "variant_id": "infinix-xbook-b14-r5-7535hs-16-512",
+    "condition": "baru",
+    "low": 8941323,
+    "high": 11024155,
+    "mid": 9982739,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/find/infinix-xbook-b14-ryzen-5-7535hs",
+    "checked_on": "2026-12-25",
+    "note": "Hasil pencarian Tokopedia, tujuh listing 16GB/512GB, dari KangLaptop (Rp8.941.323) sampai Agres ID Depok (Rp11.024.155). Listing yang mencampur 8 dan 16 GB tidak dihitung."
+  },
+  {
+    "variant_id": "infinix-xbook-b14-r5-7535hs-16-512",
+    "condition": "baru",
+    "low": 9681412,
+    "high": 9681412,
+    "mid": 9681412,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/agresid/infinix-xbook-b14-ryzen-5-7535hs-16gb-512gb-w11-14-0-wuxga-ips-1734566372228760643",
+    "checked_on": "2026-12-25",
+    "note": "Tokopedia, toko AGRES ID (Jakarta Utara), 50+ terjual. Harga coret Rp16.999.000 tidak dipakai."
+  },
+  {
+    "variant_id": "infinix-xbook-15-r5-5500u-8-256",
+    "condition": "baru",
+    "low": 7290220,
+    "high": 7439000,
+    "mid": 7364610,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/find/infinix-xbook-15-ryzen-5-5500u",
+    "checked_on": "2026-12-25",
+    "note": "Hasil pencarian Tokopedia, dua listing 8GB/256GB: Agres ID Bandung Timur Rp7.290.220 dan Agres ID Bandung Rp7.439.000. Listing campuran Ryzen 5/7 dan dua listing di atas Rp17 juta tidak dihitung."
+  },
+  {
+    "variant_id": "infinix-xbook-15-r5-5500u-8-256",
+    "condition": "baru",
+    "low": 7227137,
+    "high": 7227137,
+    "mid": 7227137,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/laptopcreatorid/ls-x-ww-infinix-xbook-b15-ryzen-7-5825-ram-8gb-512gb-ssd-15-6fhd-windows-11-1729914156508087314-1735751949840122898",
+    "checked_on": "2026-12-25",
+    "note": "Tokopedia, toko di halaman laptopcreatorid, 100+ terjual, judul menulis Ryzen 5 5500U 8GB/256GB garansi resmi. Alamat listing menyebut Ryzen 7; dipakai judulnya. Harga coret Rp18.000.000 tidak dipakai."
+  },
+  {
+    "variant_id": "lenovo-loq-15iax9e-i5-12450hx-rtx3050-12-512",
+    "condition": "baru",
+    "low": 15828999,
+    "high": 15828999,
+    "mid": 15828999,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/find/lenovo-loq-15iax9e",
+    "checked_on": "2026-12-25",
+    "note": "Hasil pencarian Tokopedia, Lenovo Store by Infonet, 12GB RTX 3050 6GB. Judulnya menulis 512GB/1TB; pilihan termurah dianggap 512 GB, pilihan lain Rp16.028.998. Agres ID Bandung menjual versi 16GB/512GB Rp18.802.525."
+  },
+  {
+    "variant_id": "lenovo-thinkpad-x390-i5-8365u-16-256",
+    "condition": "bekas",
+    "low": 4240000,
+    "high": 4240000,
+    "mid": 4240000,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/mrhanzo/lenovo-thinkp-x390-core-i5-8365u-ssd-256gb-16gb-13inc-1736293381338793139",
+    "checked_on": "2026-12-25",
+    "note": "Tokopedia, toko MrHanzo (Jakarta Pusat), 29 terjual, judul i5-8365U 16GB/256GB. Pembanding di hasil pencarian Tokopedia: Keranjang Laptop Rp4.199.999 untuk i5 generasi 8 16GB/256GB tanpa kode prosesor."
+  },
+  {
+    "variant_id": "lenovo-thinkpad-t14s-gen-1-i5-10310u-16-256",
+    "condition": "bekas",
+    "low": 4350000,
+    "high": 4350000,
+    "mid": 4350000,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/windya-computer/lenovo-thinkpad-t14s-gen-1-core-i5-10310u-ram-16gb-ssd-256gb-intel-uhd-1-5gb-14inch-fhd-touchscreen-display-1737180514772354997",
+    "checked_on": "2026-12-25",
+    "note": "Tokopedia, toko Windya Computer (Jakarta Utara), layar sentuh Full HD. Hanya satu listing yang cocok persis saat dicek."
+  },
+  {
+    "variant_id": "lenovo-thinkpad-t480s-i5-8350u-8-256",
+    "condition": "bekas",
+    "low": 4450000,
+    "high": 4450000,
+    "mid": 4450000,
+    "source_type": "marketplace",
+    "source": "https://www.tokopedia.com/elcompnotebook/lenovo-thinkpad-t480s-intel-core-i5-8350u-ram-8gb-ssd-256gb-layar-14inc-fhd-1737975752741062440",
+    "checked_on": "2026-12-25",
+    "note": "Tokopedia, toko EL Computindo (Tasikmalaya), layar Full HD. Hanya satu listing yang cocok persis saat dicek."
   }
 ]
