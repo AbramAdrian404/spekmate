@@ -1,0 +1,76 @@
+# Sumber harga
+
+Boleh tidaknya harga di tiap toko diambil **secara otomatis** oleh program. Diperiksa 25 Desember 2026.
+Membuka halaman produk sendiri di browser lalu mencatat harganya bukan pengambilan otomatis, jadi jalur CSV di bawah
+bisa dipakai untuk semua toko.
+
+**Hasilnya: belum ada toko yang jelas mengizinkan, jadi belum ada pengambilan otomatis di proyek ini.**
+Tokopedia, sumber 149 dari 186 harga, jelas melarangnya.
+
+| Situs | Harga | Status | Dasarnya |
+|---|---:|---|---|
+| tokopedia.com | 149 | **Tidak boleh** | [Syarat](https://www.tokopedia.com/terms?lang=en) bagian B nomor 13 melarang robot, crawler, dan scraping |
+| hp.com | 4 | **Tidak boleh** | [Kebijakan penggunaan](https://www.hp.com/us-en/acceptable-use-policy.html) melarang bot dan alat pengumpul data bervolume tinggi tanpa izin tertulis; [syarat HP Indonesia](https://www.hp.com/id-id/terms-of-use.html) mewajibkan kebijakan itu diikuti |
+| rog.asus.com | 1 | **Tidak boleh** | [Syarat](https://rog.asus.com/terms-of-notice/official-site/) nomor 1.8.4 melarang robot dan alat pengumpul data |
+| store.acer.com | 3 | Belum jelas | [Syarat](https://store.acer.com/en-id/terms-conditions) tidak menyebut robot, tetapi juga tidak mengizinkan. robots.txt belum terbaca |
+| axiooworld.com | 5 | Belum jelas | Hanya [kebijakan cookie](https://axiooworld.com/policy/cookie-policy) yang ditemukan |
+| blibli.com | 1 | Belum jelas | Syarat platformnya tidak ditemukan lewat pencarian |
+| plazait.co.id | 7 | Belum jelas | Syarat penggunaan tidak ditemukan |
+| erablue.id | 4 | Belum jelas | Hanya halaman aturan pengembalian uang yang ditemukan |
+| advandigital.com | 4 | Belum jelas | Syarat penggunaan tidak ditemukan |
+| digimap.co.id | 1 | Belum jelas | Syarat penggunaan tidak ditemukan |
+| rimaslaptop.com | 1 | Belum jelas | Syarat penggunaan tidak ditemukan |
+| id.store.asus.com | 1 | Belum jelas | Belum diperiksa terpisah dari syarat ASUS ROG |
+| poinxtra.cimbniaga.co.id | 3 | Belum jelas | Belum diperiksa |
+| ekatalog.its.ac.id | 2 | Belum jelas | Belum diperiksa |
+
+Aturannya: **belum jelas dianggap tidak boleh.**
+
+`robots.txt` belum terbaca untuk satu situs pun, karena alat yang dipakai memeriksa tidak bisa membukanya. Untuk tiga
+situs yang melarang, ini tidak mengubah hasil. Untuk yang lain, `robots.txt` dan syaratnya perlu dibaca dulu sebelum
+statusnya boleh diganti menjadi "boleh".
+
+## Kalau nanti ada yang boleh
+
+Satu adapter per situs, dengan jeda antar permintaan, batas percobaan ulang, dan log. Kalau situsnya meminta CAPTCHA
+atau login, atau memblokir, adapter berhenti. Hasilnya lewat pemeriksaan yang sama dengan jalur CSV. Adapter belum
+ditulis, karena belum ada situs yang bisa memakainya.
+
+## Memeriksa harga lewat CSV
+
+Dari `apps/api`:
+
+```bash
+python scripts/make_price_list.py                                  # 15 laptop yang paling lama tidak dicek
+python scripts/import_price_list.py cek-harga-20261225.csv --dry-run
+python scripts/import_price_list.py cek-harga-20261225.csv
+```
+
+Kalau Excel menampilkan semuanya dalam satu kolom, buat daftarnya dengan `--semicolon`. Buka tiap link, lalu isi:
+
+| Kolom | Isi |
+|---|---|
+| `harga_baru` | Harga sekarang. `8839000`, `8.839.000`, dan `Rp8.839.000` sama saja |
+| `harga_tertinggi` | Hanya kalau halamannya memuat rentang harga |
+| `stok` | `tersedia`, `habis`, atau kosong kalau tidak kelihatan |
+| `tanggal_cek` | Tanggal kamu membuka linknya, misalnya `2026-12-25`. Boleh dikosongkan kalau memakai `--tanggal 2026-12-25` |
+| `yakin` | `ya`, hanya untuk harga yang ditahan |
+| `catatan` | Terisi catatan lama. Hapus atau ganti kalau sudah tidak cocok |
+
+Kolom lain jangan diubah. Yang terjadi saat impor:
+
+- Baris yang kosong dilewati.
+- Satu baris salah membatalkan seluruh berkas, dan semua baris yang salah disebutkan.
+- Harga yang berubah lebih dari 30% ditahan, yang lain tetap disimpan. Buka lagi linknya; kalau memang benar, tulis
+  `ya` di kolom `yakin` lalu impor lagi berkas yang sama. Baris yang sudah masuk tidak tercatat dua kali.
+- Harga yang sudah diubah orang lain sejak daftarnya dibuat ditolak, bukan ditimpa.
+- `habis` tanpa harga hanya masuk ke `price_history`, dengan harga kosong. Harga terkini tidak diubah. Analisis harga
+  perlu melewati baris yang harganya kosong.
+
+Skrip ini mengisi database. Kalau situsnya masih memakai JSON (`DATABASE_URL` kosong), hasilnya tidak ikut tampil.
+
+## Usulan jadwal (belum aktif)
+
+Sekali seminggu, 15 laptop (sekitar 50 link). Dengan 60 laptop, semuanya kebagian dalam 4 minggu, dan setelah tiga putaran (sekitar 12
+minggu) tiap harga punya cukup tanggal untuk mulai melihat tren. Yang dijadwalkan cukup pengingat untuk membuat
+daftarnya, karena harganya tetap dicek orang. Belum ada jadwal yang dipasang; menunggu persetujuan pemilik.

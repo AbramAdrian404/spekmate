@@ -116,7 +116,8 @@ di transaksi yang sama dengan perubahannya. Mesin penilaian dan rekomendasi tida
 - **Tidak ikut terhapus.** `variant_id` sengaja tanpa foreign key, jadi riwayat tetap ada walau konfigurasinya dihapus.
 - **Salah ketik ikut tersimpan.** Setelah dikoreksi, untuk tanggal cek yang sama pakai baris dengan `created_at`
   terbaru. Kalau harga diubah A, B, lalu kembali ke A di tanggal yang sama, A kedua tidak tercatat lagi.
-- **`stok`** berisi `tersedia`, `habis`, atau kosong (tidak dicatat). Belum ada yang mengisinya.
+- **`stok`** berisi `tersedia`, `habis`, atau kosong (tidak dicatat). Diisi lewat [daftar cek harga](sumber-harga.md).
+  Barang habis yang harganya tidak tampil tercatat dengan harga kosong.
 - "Hanya ditambah" dijaga oleh kode dan tes, bukan oleh database. SQL manual masih bisa mengubahnya.
 
 ### Migrasi database yang sudah berisi

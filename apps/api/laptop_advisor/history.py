@@ -40,6 +40,12 @@ def differs(before: Mapping[str, Any], after: Mapping[str, Any]) -> bool:
     return _values(before) != _values(after)
 
 
+def known(conn: Connection, row: Mapping[str, Any]) -> bool:
+    """True when exactly this check is already in the history."""
+    query = select(price_history.c.id).where(price_history.c.fingerprint == fingerprint(row))
+    return conn.execute(query).first() is not None
+
+
 def record(conn: Connection, row: Mapping[str, Any], now: datetime) -> bool:
     """Add one check. False when exactly this check is already there."""
     dialect = postgresql if conn.dialect.name == "postgresql" else sqlite
