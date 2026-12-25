@@ -265,6 +265,9 @@ Data laptop dikelola lewat panel di `/admin` (login, tabel, form, foto), bukan d
 Cara menyiapkan, prosedur masuk, struktur halaman, skema database, riwayat harga, hasil migrasi Excel, dan catatan keamanan ada di
 [docs/admin.md](docs/admin.md).
 
+Cara memeriksa harga yang sudah lama lewat CSV, dan toko mana yang melarang pengambilan otomatis, ada di
+[docs/sumber-harga.md](docs/sumber-harga.md).
+
 ## Memperbarui data
 
 Spreadsheet `data/source/data-laptop.xlsx` adalah tempat data diedit. API tidak membaca Excel; ia membaca JSON
