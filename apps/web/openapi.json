@@ -3142,6 +3142,10 @@
             "type": "array",
             "title": "Ranking Steps"
           },
+          "portability": {
+            "$ref": "#/components/schemas/PortabilityRulesOut",
+            "description": "Limits for everyday carry; separate from the needs."
+          },
           "multi_need_note": {
             "type": "string",
             "title": "Multi Need Note",
@@ -3158,6 +3162,7 @@
           "tiers",
           "not_scored",
           "ranking_steps",
+          "portability",
           "multi_need_note"
         ],
         "title": "MethodologyOut"
@@ -4631,6 +4636,68 @@
         ],
         "title": "PasswordChangeIn"
       },
+      "PortabilityOut": {
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "cocok",
+              "bisa_dengan_catatan",
+              "data_belum_lengkap",
+              "kurang_cocok",
+              "tidak_dinilai"
+            ],
+            "title": "Verdict"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "E.g. 'Enak dibawa tiap hari'."
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionOut"
+            },
+            "type": "array",
+            "title": "Criteria",
+            "description": "Weight, battery capacity and screen size."
+          }
+        },
+        "type": "object",
+        "required": [
+          "verdict",
+          "label",
+          "reason",
+          "criteria"
+        ],
+        "title": "PortabilityOut",
+        "description": "How easy it is to carry every day. Stands next to the verdicts per need and never changes them."
+      },
+      "PortabilityRulesOut": {
+        "properties": {
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionRuleOut"
+            },
+            "type": "array",
+            "title": "Criteria"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "criteria",
+          "note"
+        ],
+        "title": "PortabilityRulesOut"
+      },
       "PortsOut": {
         "properties": {
           "usb_a_count": {
@@ -5368,6 +5435,9 @@
             "title": "Need Fit",
             "description": "How this laptop scores on each requested need on its own, before combining them."
           },
+          "portability": {
+            "$ref": "#/components/schemas/PortabilityOut"
+          },
           "warnings": {
             "items": {
               "$ref": "#/components/schemas/WarningOut"
@@ -5414,6 +5484,7 @@
           "reason",
           "criteria",
           "need_fit",
+          "portability",
           "warnings",
           "upgrade",
           "why"
@@ -5461,6 +5532,12 @@
             ],
             "title": "Condition",
             "default": "semua"
+          },
+          "portable": {
+            "type": "boolean",
+            "title": "Portable",
+            "description": "Carried around a lot: easier-to-carry laptops go first among equals.",
+            "default": false
           },
           "limit": {
             "type": "integer",
@@ -5586,6 +5663,69 @@
             "title": "Storage Gb",
             "description": "Distinct storage sizes, ascending.",
             "default": []
+          },
+          "weight_kg": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Kg",
+            "description": "Lightest configuration, when known."
+          },
+          "battery_wh": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Battery Wh",
+            "description": "Largest battery, when known."
+          },
+          "screen_inches": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Screen Inches"
+          },
+          "portability": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "cocok",
+                  "bisa_dengan_catatan",
+                  "data_belum_lengkap",
+                  "kurang_cocok",
+                  "tidak_dinilai"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portability",
+            "description": "Best everyday-carry verdict among the configurations."
           }
         },
         "type": "object",
@@ -6902,6 +7042,9 @@
             "type": "array",
             "title": "Assessments"
           },
+          "portability": {
+            "$ref": "#/components/schemas/PortabilityOut"
+          },
           "warnings": {
             "items": {
               "$ref": "#/components/schemas/WarningOut"
@@ -6932,6 +7075,7 @@
           "title",
           "specs",
           "assessments",
+          "portability",
           "warnings",
           "price_summaries",
           "prices"

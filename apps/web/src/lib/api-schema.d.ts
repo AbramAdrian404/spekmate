@@ -871,6 +871,8 @@ export interface components {
             not_scored: components["schemas"]["NotScoredOut"][];
             /** Ranking Steps */
             ranking_steps: string[];
+            /** @description Limits for everyday carry; separate from the needs. */
+            portability: components["schemas"]["PortabilityRulesOut"];
             /**
              * Multi Need Note
              * @description How several needs picked at once are combined into one set of limits.
@@ -1271,6 +1273,36 @@ export interface components {
             /** New Password */
             new_password: string;
         };
+        /**
+         * PortabilityOut
+         * @description How easy it is to carry every day. Stands next to the verdicts per need and never changes them.
+         */
+        PortabilityOut: {
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "cocok" | "bisa_dengan_catatan" | "data_belum_lengkap" | "kurang_cocok" | "tidak_dinilai";
+            /**
+             * Label
+             * @description E.g. 'Enak dibawa tiap hari'.
+             */
+            label: string;
+            /** Reason */
+            reason: string;
+            /**
+             * Criteria
+             * @description Weight, battery capacity and screen size.
+             */
+            criteria: components["schemas"]["CriterionOut"][];
+        };
+        /** PortabilityRulesOut */
+        PortabilityRulesOut: {
+            /** Criteria */
+            criteria: components["schemas"]["CriterionRuleOut"][];
+            /** Note */
+            note: string;
+        };
         /** PortsOut */
         PortsOut: {
             /** Usb A Count */
@@ -1469,6 +1501,7 @@ export interface components {
              * @description How this laptop scores on each requested need on its own, before combining them.
              */
             need_fit: components["schemas"]["NeedVerdictOut"][];
+            portability: components["schemas"]["PortabilityOut"];
             /** Warnings */
             warnings: components["schemas"]["WarningOut"][];
             upgrade: components["schemas"]["UpgradeBrief"];
@@ -1506,6 +1539,12 @@ export interface components {
              * @enum {string}
              */
             condition: "baru" | "bekas" | "semua";
+            /**
+             * Portable
+             * @description Carried around a lot: easier-to-carry laptops go first among equals.
+             * @default false
+             */
+            portable: boolean;
             /**
              * Limit
              * @default 5
@@ -1559,6 +1598,23 @@ export interface components {
              * @default []
              */
             storage_gb: (number)[];
+            /**
+             * Weight Kg
+             * @description Lightest configuration, when known.
+             */
+            weight_kg?: number | null;
+            /**
+             * Battery Wh
+             * @description Largest battery, when known.
+             */
+            battery_wh?: number | null;
+            /** Screen Inches */
+            screen_inches?: number | null;
+            /**
+             * Portability
+             * @description Best everyday-carry verdict among the configurations.
+             */
+            portability?: ("cocok" | "bisa_dengan_catatan" | "data_belum_lengkap" | "kurang_cocok" | "tidak_dinilai") | null;
         };
         /** SpecsOut */
         SpecsOut: {
@@ -1831,6 +1887,7 @@ export interface components {
             available_used?: string | null;
             /** Assessments */
             assessments: components["schemas"]["AssessmentOut"][];
+            portability: components["schemas"]["PortabilityOut"];
             /** Warnings */
             warnings: components["schemas"]["WarningOut"][];
             /** Price Summaries */

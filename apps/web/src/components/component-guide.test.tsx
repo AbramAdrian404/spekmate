@@ -42,9 +42,9 @@ describe("ComponentGuide", () => {
     expect(screen.getByRole("tab", { name: "RAM" })).toHaveAttribute("aria-selected", "true");
   });
 
-  it("is honest that battery and weight are not scored yet", () => {
+  it("says battery and weight are judged apart from the needs", () => {
     render(<ComponentGuide needs={needs} />);
     fireEvent.click(screen.getByRole("tab", { name: "Baterai & bobot" }));
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("belum ikut menentukan hasil");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("dinilai terpisah dari kebutuhan");
   });
 });

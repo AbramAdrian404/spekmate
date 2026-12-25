@@ -15,14 +15,13 @@ import type { NeedTone } from "@/lib/need-visuals";
  */
 export function SpecEducation() {
   return (
-    <section aria-labelledby="edukasi-judul" className="reveal space-y-5 rounded-3xl bg-surface-2 p-6 sm:p-10">
+    <section aria-labelledby="edukasi-judul" className="space-y-5 rounded-3xl bg-surface-2 p-6 sm:p-10">
       <div className="space-y-1.5">
         <h2 id="edukasi-judul" className="text-xl font-semibold sm:text-2xl">
           Belum paham istilahnya?
         </h2>
         <p className="measure text-ink-2">
-          Istilah seperti RAM, SSD, Core i5, dan Ryzen 5 sering membingungkan. Buka salah satu topik di bawah untuk penjelasan
-          singkat tanpa jargon.
+          Penjelasan singkat soal RAM, SSD, dan nama prosesor.
         </p>
       </div>
 
@@ -156,8 +155,7 @@ export function SpecEducation() {
       </div>
 
       <p className="text-sm text-ink-3">
-        Agar tidak perlu menghafal semua nama di atas, SpekMate juga memiliki sistem tingkat 1 sampai 5 untuk prosesor dan
-        grafis, dihitung dari data yang sama untuk semua laptop di database.{" "}
+        Di situs ini prosesor dan grafis dikelompokkan jadi tingkat 1 sampai 5.{" "}
         <a href="/cara-menilai#tingkat">Lihat cara kami menilai</a>.
       </p>
     </section>

@@ -1,7 +1,6 @@
 import { ArrowRight, CircleCheck } from "lucide-react";
 import { StoreIcon as Store } from "./icons/spek-icons";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { formatDate, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL, priceFitLabel } from "@/lib/labels";
 import type { Recommendation } from "@/lib/types";
@@ -9,18 +8,19 @@ import { needVisual } from "@/lib/need-visuals";
 import { LaptopArt } from "./laptop-art";
 import { ModelPhoto } from "./model-photo";
 import { CriteriaGlance } from "./criteria-glance";
+import { PortabilityFacts } from "./portability-facts";
 import { UpgradeFacts } from "./upgrade-facts";
 import { VerdictBadge } from "./verdict-badge";
 import { WarningList } from "./warning-list";
 
-export function RecommendationCard({ item, index = 0 }: { item: Recommendation; index?: number }) {
+export function RecommendationCard({ item }: { item: Recommendation }) {
   const { price } = item;
   const checked = formatDate(price.last_checked);
   const href = `/laptop/${encodeURIComponent(item.model_id)}#${encodeURIComponent(item.variant_id)}`;
   const headingId = `hasil-${item.rank}`;
 
   return (
-    <li className="reveal" style={{ "--reveal-delay": `${Math.min(index, 4) * 90}ms` } as CSSProperties}>
+    <li >
       <article
         aria-labelledby={headingId}
         data-verdict={item.verdict}
@@ -65,6 +65,7 @@ export function RecommendationCard({ item, index = 0 }: { item: Recommendation; 
 
           <CriteriaGlance criteria={item.criteria} />
 
+          <PortabilityFacts portability={item.portability} title="Dibawa tiap hari" />
           <UpgradeFacts upgrade={item.upgrade} />
 
           <section aria-label="Alasan urutan" className="space-y-1.5">

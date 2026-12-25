@@ -1,27 +1,18 @@
-import { Search } from "lucide-react";
-import Form from "next/form";
+import type { SearchEntry } from "@/lib/laptop-search";
+import { LaptopSearch } from "./laptop-search";
 
-/** The search bar on the home page. It opens the catalog with the words typed, which the API matches against model names. */
-export function HeroSearch() {
+/** The search bar on the home page. */
+export function HeroSearch({ entries }: { entries: SearchEntry[] }) {
   return (
-    <Form action="/laptop" role="search" className="search-field mx-auto h-14 max-w-2xl py-1.5 pl-5 pr-1.5">
-      <Search aria-hidden="true" className="size-5 shrink-0 text-ink-3" />
-      <label htmlFor="cari-beranda" className="sr-only">
-        Cari laptop
-      </label>
-      <input
-        id="cari-beranda"
-        name="q"
-        type="search"
-        maxLength={80}
-        autoComplete="off"
-        enterKeyHint="search"
-        placeholder="Cari laptop atau merek"
-        className="text-base sm:text-lg"
+    <div className="mx-auto max-w-2xl text-left">
+      <LaptopSearch
+        entries={entries}
+        inputId="cari-beranda"
+        placeholder="Cari nama laptop, merek, atau prosesor"
+        className="h-14 py-1.5 pl-5 pr-1.5"
+        inputClassName="text-base sm:text-lg"
+        withButton
       />
-      <button type="submit" className="btn btn-primary">
-        Cari
-      </button>
-    </Form>
+    </div>
   );
 }

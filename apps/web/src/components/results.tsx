@@ -19,6 +19,7 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
       budget_max: input.budget,
       storage_min_gb: input.storageMinGb,
       condition: input.condition,
+      portable: input.portable,
       limit: LIMIT,
     }),
   );
@@ -38,14 +39,15 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
 
   return (
     <section aria-labelledby="hasil" className="mt-10 space-y-6">
-      <div className="reveal space-y-2">
+      <div className="space-y-2">
         <h2 id="hasil" className="text-2xl font-semibold sm:text-3xl" tabIndex={-1}>
           {count === 0 ? "Belum ada yang cocok" : count === 1 ? "1 rekomendasi" : `${count} rekomendasi`} untuk{" "}
           {joinNeeds(response.needs.map((need) => need.name)).toLowerCase()}
         </h2>
         <p className="text-ink-2">
           Anggaran sampai <strong className="tabular text-ink">{formatRupiah(input.budget)}</strong>, {conditionText}
-          {input.storageMinGb ? <>, penyimpanan minimal {formatStorage(input.storageMinGb)}</> : null}.{" "}
+          {input.storageMinGb ? <>, penyimpanan minimal {formatStorage(input.storageMinGb)}</> : null}
+          {input.portable ? ", sering dibawa" : null}.{" "}
           {count > 0 ? (
             <>
               Diurutkan dari yang paling pas; <Link href="/cara-menilai#urutan">begini cara urutannya</Link>.
@@ -55,7 +57,7 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
       </div>
 
       {count === 0 ? (
-        <div className="reveal callout" data-tone="info" role="status">
+        <div className="callout" data-tone="info" role="status">
           <SearchX aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
           <div className="space-y-1">
             <p className="font-semibold">Tidak ada laptop di database kami yang memenuhi semua syarat.</p>
@@ -67,8 +69,8 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
         </div>
       ) : (
         <ol className="space-y-5">
-          {response.results.map((item, index) => (
-            <RecommendationCard key={`${item.variant_id}-${item.condition}`} item={item} index={index} />
+          {response.results.map((item) => (
+            <RecommendationCard key={`${item.variant_id}-${item.condition}`} item={item} />
           ))}
         </ol>
       )}

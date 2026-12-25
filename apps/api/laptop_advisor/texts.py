@@ -235,6 +235,7 @@ def storage_upgrade_line(have: int | float, wanted: int) -> str:
 
 RANKING_STEPS = (
     "Hasil penilaian untuk kebutuhanmu: Cocok dulu, lalu Bisa dengan catatan, lalu Data belum lengkap.",
+    "Kalau kamu memilih 'sering dibawa', yang lebih enak dibawa tiap hari didahulukan.",
     "Penyimpanan bawaan yang sudah memenuhi permintaanmu didahulukan dibanding yang perlu diganti.",
     "Harga acuan di bawah anggaran didahulukan dibanding harga yang bergantung toko.",
     "Peringatan umum yang lebih sedikit didahulukan.",

@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { needVisual } from "@/lib/need-visuals";
 import type { NeedInfo } from "@/lib/types";
 
@@ -13,12 +12,12 @@ const RING = 2 * Math.PI * 26;
 export function NeedTiles({ needs, coverage }: { needs: NeedInfo[]; coverage: { needId: string; count: number; total: number }[] }) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      {needs.map((need, index) => {
+      {needs.map((need) => {
         const { Icon, tone } = needVisual(need.id);
         const entry = coverage.find((item) => item.needId === need.id);
         const share = entry && entry.total > 0 ? entry.count / entry.total : 0;
         return (
-          <li key={need.id} className={`tone-${tone} reveal`} style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}>
+          <li key={need.id} className={`tone-${tone}`}>
             <Link href={`/laptop?kebutuhan=${encodeURIComponent(need.id)}`} className="need-tile group flex h-full flex-col gap-6 rounded-[1.75rem] p-6 text-ink no-underline">
               <span className="flex items-start justify-between">
                 <span className="tone-chip grid size-16 place-items-center rounded-[1.15rem] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">

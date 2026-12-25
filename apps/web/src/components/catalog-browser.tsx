@@ -12,7 +12,6 @@ import {
   SORT_KEYS,
   SORT_LABEL,
   type BrowseState,
-  type GpuKind,
 } from "@/lib/catalog-browse";
 import { cn } from "@/lib/cn";
 import { formatRupiah } from "@/lib/format";
@@ -43,11 +42,12 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
   );
 }
 
-function Group({ label, children }: { label: string; children: React.ReactNode }) {
+function Group({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <fieldset className="space-y-2.5">
       <legend className="mb-2.5 text-sm font-semibold text-ink">{label}</legend>
       <div className="flex flex-wrap gap-2">{children}</div>
+      {hint ? <p className="text-sm text-ink-3">{hint}</p> : null}
     </fieldset>
   );
 }
@@ -76,24 +76,6 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
 
   const filters = (
     <div className="space-y-6">
-      <div>
-        <label htmlFor="cari" className="field-label">
-          Cari nama
-        </label>
-        <div className="relative">
-          <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-3" />
-          <input
-            id="cari"
-            type="search"
-            value={state.q}
-            maxLength={80}
-            onChange={(event) => set({ q: event.target.value })}
-            placeholder="Contoh: thinkpad"
-            className="field-input pl-10"
-          />
-        </div>
-      </div>
-
       <Group label="Cocok untuk">
         {needs.map((need) => {
           const { Icon } = needVisual(need.id);
@@ -174,13 +156,27 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
         </Group>
       ) : null}
 
-      <Group label="Kartu grafis">
+      <Group label="Ukuran layar">
         {([
-          ["terpisah", "Terpisah"],
-          ["bawaan", "Bawaan"],
-        ] as [GpuKind, string][]).map(([kind, label]) => (
-          <Chip key={kind} on={state.gpu === kind} onClick={() => set({ gpu: state.gpu === kind ? "" : kind })}>
+          ["14", "Sampai 14 inci"],
+          ["15", "15 inci ke atas"],
+        ] as const).map(([value, label]) => (
+          <Chip key={value} on={state.screen === value} onClick={() => set({ screen: state.screen === value ? "" : value })}>
             {label}
+          </Chip>
+        ))}
+      </Group>
+
+      <Group label="Sering dibawa" hint="Dinilai dari bobot, baterai, dan ukuran layar.">
+        <Chip on={state.carry} onClick={() => set({ carry: !state.carry })}>
+          Bisa dibawa tiap hari
+        </Chip>
+      </Group>
+
+      <Group label="Kartu grafis (GPU)" hint="GeForce RTX untuk game berat, edit video, dan 3D. Sisanya cukup untuk pemakaian harian.">
+        {options.gpus.map((gpu) => (
+          <Chip key={gpu} on={state.gpus.includes(gpu)} onClick={() => set({ gpus: toggle(state.gpus, gpu) })}>
+            {gpu}
           </Chip>
         ))}
       </Group>
@@ -206,6 +202,22 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
       </aside>
 
       <section aria-label="Hasil" className="min-w-0 space-y-5">
+        <div className="search-field h-12 pl-4 pr-2">
+          <Search aria-hidden="true" className="size-5 shrink-0 text-ink-3" />
+          <label htmlFor="cari" className="sr-only">
+            Cari laptop
+          </label>
+          <input
+            id="cari"
+            type="search"
+            value={state.q}
+            maxLength={80}
+            autoComplete="off"
+            onChange={(event) => set({ q: event.target.value })}
+            placeholder="Cari nama laptop, merek, atau prosesor"
+            className="text-base"
+          />
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p role="status" className="text-ink-2">
             <span className="font-semibold text-ink tabular">{shown.length}</span> dari {models.length} laptop{active ? " sesuai filter" : ""}
@@ -233,9 +245,9 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
         {shown.length === 0 ? (
           <div className="callout" data-tone="info" role="status">
             <p>
-              Tidak ada laptop yang cocok dengan filter ini. Coba longgarkan harga atau lepas satu pilihan, atau{" "}
+              Tidak ada laptop yang cocok. Coba kata lain, longgarkan harga, atau{" "}
               <button type="button" className="font-medium text-accent underline" onClick={() => setState({ ...EMPTY_STATE })}>
-                atur ulang semua filter
+                atur ulang semuanya
               </button>
               .
             </p>

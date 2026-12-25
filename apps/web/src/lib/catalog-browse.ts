@@ -4,9 +4,10 @@
  *
  * Nothing here invents a value: a model with no price is never "cheap", it just sorts last and fails a price limit.
  */
+import { gpuFamily, sortFamilies } from "./gpu-name";
 import type { Condition, ModelSummary } from "./types";
 
-export const SORT_KEYS = ["nama", "harga-naik", "harga-turun", "terbaru", "ram"] as const;
+export const SORT_KEYS = ["nama", "harga-naik", "harga-turun", "terbaru", "ram", "ringan"] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 
 export const SORT_LABEL: Record<SortKey, string> = {
@@ -15,9 +16,8 @@ export const SORT_LABEL: Record<SortKey, string> = {
   "harga-turun": "Harga termahal",
   terbaru: "Rilis terbaru",
   ram: "RAM terbesar",
+  ringan: "Paling ringan",
 };
-
-export type GpuKind = "" | "terpisah" | "bawaan";
 
 export interface BrowseState {
   q: string;
@@ -29,11 +29,16 @@ export interface BrowseState {
   /** Smallest RAM in GB that at least one configuration reaches, or null. */
   minRam: number | null;
   makers: string[];
-  gpu: GpuKind;
+  /** Screen size: up to 14 inch, or 15 and up. */
+  screen: "" | "14" | "15";
+  /** Only laptops judged easy or fine to carry every day. */
+  carry: boolean;
+  /** Graphics lines, such as "GeForce RTX" (see gpu-name.ts). */
+  gpus: string[];
   sort: SortKey;
 }
 
-export const EMPTY_STATE: BrowseState = { q: "", brands: [], need: "", condition: "", maxPrice: null, minRam: null, makers: [], gpu: "", sort: "nama" };
+export const EMPTY_STATE: BrowseState = { q: "", brands: [], need: "", condition: "", maxPrice: null, minRam: null, makers: [], screen: "", carry: false, gpus: [], sort: "nama" };
 
 type Params = Record<string, string | string[] | undefined>;
 const first = (value: string | string[] | undefined): string => (Array.isArray(value) ? (value[0] ?? "") : (value ?? "")).trim();
@@ -49,7 +54,6 @@ export function parseBrowse(params: Params, validNeeds: readonly string[]): Brow
   const condition = first(params.kondisi);
   const max = Number(first(params.maks));
   const ram = Number(first(params.ram));
-  const gpu = first(params.gpu);
   const sort = first(params.urut);
   return {
     q: first(params.q).slice(0, 80),
@@ -59,7 +63,10 @@ export function parseBrowse(params: Params, validNeeds: readonly string[]): Brow
     maxPrice: Number.isFinite(max) && max > 0 ? Math.round(max) : null,
     minRam: Number.isFinite(ram) && ram > 0 ? ram : null,
     makers: list(params.cpu),
-    gpu: gpu === "terpisah" || gpu === "bawaan" ? gpu : "",
+    screen: first(params.layar) === "14" ? "14" : first(params.layar) === "15" ? "15" : "",
+    carry: first(params.dibawa) === "ya",
+    // Older links said "terpisah" or "bawaan". The first meant the GeForce RTX laptops; the second is dropped.
+    gpus: list(params.gpu).flatMap((value) => (value === "terpisah" ? ["GeForce RTX"] : value === "bawaan" ? [] : [value])),
     sort: (SORT_KEYS as readonly string[]).includes(sort) ? (sort as SortKey) : "nama",
   };
 }
@@ -74,13 +81,15 @@ export function browseQuery(state: BrowseState): string {
   if (state.maxPrice !== null) out.set("maks", String(state.maxPrice));
   if (state.minRam !== null) out.set("ram", String(state.minRam));
   if (state.makers.length) out.set("cpu", state.makers.join(","));
-  if (state.gpu) out.set("gpu", state.gpu);
+  if (state.screen) out.set("layar", state.screen);
+  if (state.carry) out.set("dibawa", "ya");
+  if (state.gpus.length) out.set("gpu", state.gpus.join(","));
   if (state.sort !== "nama") out.set("urut", state.sort);
   return out.toString();
 }
 
 export function activeCount(state: BrowseState): number {
-  return [state.q, state.brands.length, state.need, state.condition, state.maxPrice !== null, state.minRam !== null, state.makers.length, state.gpu].filter(Boolean).length;
+  return [state.q, state.brands.length, state.need, state.condition, state.maxPrice !== null, state.minRam !== null, state.makers.length, state.screen, state.carry, state.gpus.length].filter(Boolean).length;
 }
 
 /** The processor maker is the first word of its name: "Intel Core i5-1335U" gives "Intel". */
@@ -106,12 +115,26 @@ export function highlightsOf(model: ModelSummary): NonNullable<ModelSummary["hig
   return model.highlights ?? NO_HIGHLIGHTS;
 }
 
-const GOOD = new Set(["cocok", "bisa_dengan_catatan"]);
+/** 14.5 inch and smaller count as "14 inch", the same line the everyday-carry rule draws. */
+const SMALL_SCREEN_BELOW = 14.51;
+
+const GOOD = new Set<string>(["cocok", "bisa_dengan_catatan"]);
+
+/** The words of a search, lower case. */
+export function wordsOf(query: string): string[] {
+  return query.toLowerCase().split(/\s+/).filter(Boolean);
+}
+
+/** What a search looks through: the name, the description, and the processor and graphics names. */
+export function searchText(model: ModelSummary): string {
+  const { cpus, gpus } = highlightsOf(model);
+  return [model.name, model.summary ?? "", ...cpus.map((cpu) => cpu.name), ...gpus.map((gpu) => gpu.name)].join(" ").toLowerCase();
+}
 
 export function matches(model: ModelSummary, state: BrowseState): boolean {
   if (state.q) {
-    const haystack = `${model.name} ${model.summary ?? ""}`.toLowerCase();
-    if (!state.q.toLowerCase().split(/\s+/).every((word) => haystack.includes(word))) return false;
+    const text = searchText(model);
+    if (!wordsOf(state.q).every((word) => text.includes(word))) return false;
   }
   if (state.brands.length && !state.brands.some((brand) => brand.toLowerCase() === (model.brand ?? "").toLowerCase())) return false;
   if (state.need) {
@@ -128,7 +151,12 @@ export function matches(model: ModelSummary, state: BrowseState): boolean {
     if (ram === null || ram < state.minRam) return false;
   }
   if (state.makers.length && !highlightsOf(model).cpus.some((cpu) => state.makers.includes(cpuMaker(cpu.name)))) return false;
-  if (state.gpu && !highlightsOf(model).gpus.some((gpu) => gpu.kind === state.gpu)) return false;
+  if (state.screen) {
+    const inches = highlightsOf(model).screen_inches;
+    if (!inches || (state.screen === "14") !== inches < SMALL_SCREEN_BELOW) return false;
+  }
+  if (state.carry && !GOOD.has(highlightsOf(model).portability ?? "")) return false;
+  if (state.gpus.length && !highlightsOf(model).gpus.some((gpu) => state.gpus.includes(gpuFamily(gpu.name)))) return false;
   return true;
 }
 
@@ -152,6 +180,8 @@ export function sortModels(models: readonly ModelSummary[], state: BrowseState):
       return withLast((m) => modelLowPrice(m, state.condition), -1);
     case "terbaru":
       return withLast((m) => m.year ?? null, -1);
+    case "ringan":
+      return withLast((m) => highlightsOf(m).weight_kg ?? null, 1);
     case "ram":
       return withLast(modelMaxRam, -1);
     default:
@@ -165,6 +195,7 @@ export function browse(models: readonly ModelSummary[], state: BrowseState): Mod
 
 export interface BrowseOptions {
   makers: string[];
+  gpus: string[];
   ramSteps: number[];
   /** Price slider bounds in rupiah, rounded to whole million; null when no model has a price. */
   price: { min: number; max: number; step: number } | null;
@@ -172,11 +203,13 @@ export interface BrowseOptions {
 
 export function browseOptions(models: readonly ModelSummary[]): BrowseOptions {
   const makers = new Set<string>();
+  const gpus: string[] = [];
   const rams = new Set<number>();
   const lows: number[] = [];
   const highs: number[] = [];
   for (const model of models) {
     for (const cpu of highlightsOf(model).cpus) makers.add(cpuMaker(cpu.name));
+    for (const gpu of highlightsOf(model).gpus) gpus.push(gpuFamily(gpu.name));
     for (const ram of highlightsOf(model).ram_gb) rams.add(ram);
     for (const range of model.price_ranges) {
       lows.push(range.low);
@@ -186,6 +219,7 @@ export function browseOptions(models: readonly ModelSummary[]): BrowseOptions {
   const million = 1_000_000;
   return {
     makers: [...makers].sort((a, b) => a.localeCompare(b, "id")),
+    gpus: sortFamilies(gpus),
     ramSteps: [...rams].sort((a, b) => a - b),
     price: lows.length
       ? { min: Math.floor(Math.min(...lows) / million) * million, max: Math.ceil(Math.max(...highs) / million) * million, step: million / 2 }

@@ -40,12 +40,14 @@ class Offer:
     warnings: list[engine.GeneralWarning]
     fit: str = "dalam_anggaran"
     storage_upgrade: bool = False
+    carry_rank: int = 0  # only set when the visitor carries the laptop a lot
     extra: dict = field(default_factory=dict)
 
 
 def sort_key(o: Offer) -> tuple:
     return (
         engine.VERDICT_RANK[o.assessment.verdict],
+        o.carry_rank,
         int(o.storage_upgrade),
         FIT_RANK[o.fit],
         len(o.warnings),
@@ -108,6 +110,8 @@ def recommend(cat: Catalog, req: S.RecommendationRequest) -> S.RecommendationRes
         else:
             excluded.over_budget += 1
             continue
+        if req.portable:
+            o.carry_rank = engine.VERDICT_RANK[cat.portability(o.variant).verdict]
         kept.append(o)
 
     kept.sort(key=sort_key)
@@ -124,6 +128,9 @@ def recommend(cat: Catalog, req: S.RecommendationRequest) -> S.RecommendationRes
         if o.storage_upgrade:
             storage_note = texts.storage_upgrade_line(o.variant["storage_gb"], req.storage_min_gb or 0)
             why.append(storage_note)
+        carry = cat.portability(o.variant)
+        if req.portable:
+            why.append(f"{carry.label}: {carry.reason[:1].lower()}{carry.reason[1:]}".rstrip("."))
         need_fit = []
         for n in needs:
             nv = cat.assessment(o.variant, n.id).verdict
@@ -144,6 +151,7 @@ def recommend(cat: Catalog, req: S.RecommendationRequest) -> S.RecommendationRes
             reason=o.assessment.reason,
             criteria=cat.criteria_out(o.assessment),
             need_fit=need_fit,
+            portability=carry,
             warnings=[S.WarningOut(code=w.code, text=w.text) for w in o.warnings],
             upgrade=S.UpgradeBrief(
                 ram=S.UpgradeFact(label=texts.ram_layout_label(o.variant.get("ram_layout")),

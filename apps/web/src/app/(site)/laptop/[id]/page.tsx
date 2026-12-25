@@ -2,6 +2,7 @@ import { TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CompareToggle } from "@/components/compare-toggle";
 import { groupVerdicts } from "@/components/model-card";
 import { ModelPhoto } from "@/components/model-photo";
 import { PhotoCredit } from "@/components/photo-credit";
@@ -67,6 +68,7 @@ export default async function ModelPage({ params }: Props) {
             {status ? <span className="tag">{status}</span> : null}
             <span>{model.variant_count === 1 ? "1 konfigurasi" : `${model.variant_count} konfigurasi`}</span>
           </p>
+          <CompareToggle id={model.id} name={model.name} />
           {model.summary ? <p className="measure text-lg text-ink-2">{model.summary}</p> : null}
         </div>
       </div>
@@ -118,7 +120,7 @@ export default async function ModelPage({ params }: Props) {
                 </div>
               ))}
             </dl>
-            <p className="text-xs text-ink-3">Diambil dari konfigurasi terbaik untuk tiap kebutuhan.</p>
+            <p className="text-xs text-ink-3">Menurut konfigurasi terbaiknya.</p>
           </section>
 
           {model.price_ranges.length > 0 ? (
