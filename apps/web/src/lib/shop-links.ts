@@ -37,6 +37,7 @@ const STORE_NAMES: Record<string, string> = {
   "plazait.co.id": "Plaza IT",
   "rimaslaptop.com": "Rimas Laptop",
   "axiooworld.com": "Situs Axioo",
+  "advandigital.com": "Situs Advan",
   "els.id": "ELS Computer",
 };
 
