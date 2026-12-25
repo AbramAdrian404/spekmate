@@ -334,5 +334,89 @@
     "alt": "Lenovo ThinkPad T490",
     "source_name": "Lenovo PSREF (situs resmi Lenovo)",
     "source_url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T490"
+  },
+  {
+    "model_id": "axioo-hype-2-plus",
+    "url": "https://axiooworld.com/uploads/products/65a21797-0132-44df-9d24-d7490691e1aa.png?h=554&w=732&s=7e9c53b9d5a7fb2b49d410e6b0d0cb81",
+    "alt": "Axioo Hype 2+",
+    "source_name": "Situs resmi Axioo",
+    "source_url": "https://axiooworld.com/product/hype-2-1/specifications"
+  },
+  {
+    "model_id": "axioo-hype-5-amd-x3-1",
+    "url": "https://axiooworld.com/uploads/products/d0477943-a200-4148-9a98-108851225c46.png?h=554&w=732&s=e7c2435ae0d271ad41f061a9e6c535b1",
+    "alt": "Axioo Hype 5 AMD X3-1",
+    "source_name": "Situs resmi Axioo",
+    "source_url": "https://axiooworld.com/product/hype-5-amd-x3-1-lollipop-edition/specifications"
+  },
+  {
+    "model_id": "axioo-pongo-535",
+    "url": "https://axiooworld.com/uploads/products/2e35dd47-bb5b-4a20-a102-cab8fe14df2b.png?h=554&w=732&s=ad1e2c62a12d585fa77127da2696bba1",
+    "alt": "Axioo Pongo 535",
+    "source_name": "Situs resmi Axioo",
+    "source_url": "https://axiooworld.com/product/pongo-535/specifications"
+  },
+  {
+    "model_id": "axioo-pongo-755",
+    "url": "https://axiooworld.com/uploads/products/75ae3267-aef4-4b97-b1c8-45fbca9d2640.png?h=554&w=732&s=4539a195b44f29e00a6d65b0f20f339f",
+    "alt": "Axioo Pongo 755",
+    "source_name": "Situs resmi Axioo",
+    "source_url": "https://axiooworld.com/product/pongo-755/specifications"
+  },
+  {
+    "model_id": "advan-air-neo",
+    "url": "https://advandigital.com/wp-content/uploads/2026/09/Air-Neo-Front-1.png",
+    "alt": "Advan Air Neo",
+    "source_name": "Situs resmi Advan",
+    "source_url": "https://advandigital.com/product/air-neo/"
+  },
+  {
+    "model_id": "advan-ai-gen-ultra-t",
+    "url": "https://advandigital.com/wp-content/uploads/2026/07/Aigen-Ultra-T.png",
+    "alt": "Advan AI Gen Ultra T",
+    "source_name": "Situs resmi Advan",
+    "source_url": "https://advandigital.com/product/ai-gen-ultra-t/"
+  },
+  {
+    "model_id": "infinix-xbook-b14",
+    "url": "https://id.pro.infinixmobility.com/media/catalog/product/cache/3fc35d798ea034524abc6812c3526e1f/x/b/xbook_b14_base1_3.png",
+    "alt": "Infinix XBOOK B14",
+    "source_name": "Situs resmi Infinix Indonesia",
+    "source_url": "https://id.infinixmobility.com/XBOOK-B14"
+  },
+  {
+    "model_id": "infinix-xbook-15",
+    "url": "https://id.pro.infinixmobility.com/media/catalog/product/cache/3fc35d798ea034524abc6812c3526e1f/2/0/20260601-174330.png",
+    "alt": "Infinix XBOOK 15",
+    "source_name": "Situs resmi Infinix Indonesia",
+    "source_url": "https://id.infinixmobility.com/XBOOK-15"
+  },
+  {
+    "model_id": "lenovo-loq-15iax9e",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/LOQ/LOQ_15IAX9E/Compressedimage/LOQ_15IAX9E_CT1_01.png",
+    "alt": "Lenovo LOQ Essential 15IAX9E",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/LOQ/LOQ_15IAX9E"
+  },
+  {
+    "model_id": "lenovo-thinkpad-x390",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X390/Compressedimage/ThinkPad_X390_CT1_01.png",
+    "alt": "Lenovo ThinkPad X390",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_X390"
+  },
+  {
+    "model_id": "lenovo-thinkpad-t14s-gen-1",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14s_Gen_1_Intel/Compressedimage/ThinkPad_T14s_Gen_1_Intel_CT1_01.png",
+    "alt": "Lenovo ThinkPad T14s Gen 1",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T14s_Gen_1_Intel"
+  },
+  {
+    "model_id": "lenovo-thinkpad-t480s",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T480s/Compressedimage/ThinkPad_T480s_CT1_01.png",
+    "alt": "Lenovo ThinkPad T480s",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T480s"
   }
 ]
