@@ -1,9 +1,9 @@
 /** Names and links used across the site. Change the brand here, nowhere else. */
 export const SITE = {
   name: "SpekMate",
-  tagline: "Teman yang paham laptop, dan jujur",
+  tagline: "Cari laptop menurut kebutuhan dan anggaran",
   description:
-    "Ceritakan kebutuhan dan anggaranmu, dapatkan rekomendasi laptop dalam bahasa biasa. Lengkap dengan alasan, harga bertanggal, dan kejelasan apakah RAM atau SSD-nya bisa ditambah.",
+    "Pilih kebutuhan dan isi anggaran untuk melihat laptop yang cocok, harganya, dan apakah RAM atau SSD-nya bisa ditambah.",
   repoUrl: process.env.NEXT_PUBLIC_REPO_URL || null,
 } as const;
 

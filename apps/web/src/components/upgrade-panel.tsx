@@ -30,9 +30,9 @@ export function UpgradePanel({ variant }: { variant: Variant }) {
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2">
         {blocks.map(({ key, title, Icon, label, note, facts }) => (
-          <div key={key} className="card space-y-2.5 p-4">
+          <div key={key} className="space-y-1.5">
             <p className="flex items-center gap-2 font-display font-semibold">
-              <Icon aria-hidden="true" className="size-5 text-accent" />
+              <Icon aria-hidden="true" className="size-5 text-ink" />
               {title}
             </p>
             <p className="font-semibold text-ink">{label}</p>

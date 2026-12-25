@@ -11,6 +11,7 @@ import { StatusRadar } from "@/components/status-radar";
 import { TierMeter } from "@/components/tier-meter";
 import { StatusBadge, VerdictBadge } from "@/components/verdict-badge";
 import { getMethodology, getNeeds, getRecommendationsCached, load } from "@/lib/api";
+import { plainRule } from "@/lib/plain-rule";
 import { cn } from "@/lib/cn";
 import { formatDateLong, formatRupiah } from "@/lib/format";
 import { contrastingResult, methodSampleRequest } from "@/lib/home-sample";
@@ -28,9 +29,9 @@ const isVerdict = (code: string): code is Verdict => VERDICT_CODES.includes(code
 const isStatus = (code: string): code is Status => STATUS_CODES.includes(code);
 
 const SECTIONS = [
-  { id: "ringkas", label: "Singkatnya" },
-  { id: "komponen", label: "Kenali komponennya" },
-  { id: "contoh", label: "Contoh nyata" },
+  { id: "ringkas", label: "Langkahnya" },
+  { id: "komponen", label: "Arti tiap komponen" },
+  { id: "contoh", label: "Contoh" },
   { id: "arti-penilaian", label: "Arti hasilnya" },
   { id: "detail", label: "Detail teknis" },
 ] as const;
@@ -65,12 +66,12 @@ function Summary({
         </span>
         <div className="step-body">
           <h3 className="text-xl font-semibold">Cek {criteria.length} hal penting</h3>
-          <p className="mt-1 text-ink-2">Spesifikasi tiap laptop dibandingkan dengan kebutuhanmu.</p>
-          <ul className="mt-5 grid grid-cols-3 gap-2">
+          <p className="mt-1 text-ink-2">Tiap spesifikasi dibandingkan dengan batasnya.</p>
+          <ul className="mt-5 grid grid-cols-3 gap-x-2 gap-y-4">
             {criteria.map(({ key, label }) => {
               const Icon = CRITERION_ICONS[key] ?? CpuIcon;
               return (
-                <li key={key} className="flex flex-col items-center gap-1.5 rounded-2xl bg-surface-2 p-2.5 text-center">
+                <li key={key} className="flex flex-col items-center gap-1.5 text-center">
                   <span className="tone-chip">
                     <Icon className="size-6" />
                   </span>
@@ -90,10 +91,10 @@ function Summary({
         </span>
         <div className="step-body">
           <h3 className="text-xl font-semibold">Beri tiap hal status</h3>
-          <p className="mt-1 text-ink-2">Seperti rapor: di bawah batas minimal, sudah cukup, atau sudah nyaman.</p>
+          <p className="mt-1 text-ink-2">Kurang, cukup, atau nyaman.</p>
           <ul className="mt-5 space-y-2.5">
             {[...marks].reverse().map((status) => (
-              <li key={status.code} className="flex items-center gap-3 rounded-2xl bg-surface-2 px-3 py-2.5">
+              <li key={status.code} className="flex items-center gap-3">
                 {isStatus(status.code) ? <Meter status={status.code} /> : null}
                 {isStatus(status.code) ? <StatusBadge status={status.code} label={status.label} size="sm" /> : <span className="tag">{status.label}</span>}
               </li>
@@ -110,7 +111,7 @@ function Summary({
         </span>
         <div className="step-body">
           <h3 className="text-xl font-semibold">Simpulkan hasilnya</h3>
-          <p className="mt-1 text-ink-2">Dari semua status itu keluar satu kesimpulan untuk kebutuhanmu.</p>
+          <p className="mt-1 text-ink-2">Satu hasil untuk tiap kebutuhan.</p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {[...results].reverse().map((verdict) => (
               <li key={verdict.code}>
@@ -118,7 +119,7 @@ function Summary({
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-ink-3">Tanpa skor angka atau bobot persen: aturannya tetap dan terbuka.</p>
+          <p className="mt-4 text-sm text-ink-3">Tidak ada skor angka.</p>
         </div>
       </li>
     </ol>
@@ -142,15 +143,15 @@ function Section({ id, title, lead, children }: { id: string; title: string; lea
 /** A long explanation folded away until wanted. */
 function Fold({ id, title, hint, children }: { id?: string; title: string; hint?: string; children: ReactNode }) {
   return (
-    <details id={id} className="group scroll-mt-24 rounded-2xl border border-line bg-surface">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 [&::-webkit-details-marker]:hidden">
+    <details id={id} className="group scroll-mt-24 border-b border-line">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 [&::-webkit-details-marker]:hidden">
         <span>
           <span className="block font-semibold text-ink">{title}</span>
           {hint ? <span className="block text-sm text-ink-3">{hint}</span> : null}
         </span>
         <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-ink-3 transition-transform group-open:rotate-180" />
       </summary>
-      <div className="space-y-3 border-t border-line px-5 py-4 text-ink-2">{children}</div>
+      <div className="space-y-4 pb-7 text-ink-2">{children}</div>
     </details>
   );
 }
@@ -185,9 +186,9 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-      <article className="rounded-3xl border border-line bg-surface p-5 sm:p-7">
+      <article className="border-t border-line-strong pt-5">
         <p className="text-sm text-ink-3">
-          Contoh nyata: kebutuhan {needName.toLowerCase()}, anggaran {formatRupiah(budget)}, baru
+          Kebutuhan {needName.toLowerCase()}, anggaran {formatRupiah(budget)}, baru
         </p>
         <h3 className="mt-1 text-xl font-semibold">{first.model_name}</h3>
         <p className="text-sm text-ink-2">{first.variant_title}</p>
@@ -206,7 +207,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
           })}
         </ul>
 
-        <div className="mt-5 rounded-2xl bg-surface-2 p-4">
+        <div className="mt-5">
           <p className="text-sm font-semibold text-ink">Penilaian akhir</p>
           <div className="mt-2">
             <VerdictBadge verdict={first.verdict} label={first.verdict_label} />
@@ -215,7 +216,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
         </div>
       </article>
 
-      <div className="rounded-3xl border border-line bg-surface p-5 sm:p-7">
+      <div className="border-t border-line-strong pt-5">
         <h3 className="text-xl font-semibold">Dua laptop berdampingan</h3>
         {second ? (
           <>
@@ -226,7 +227,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
               <StatusRadar labels={labels} series={series} />
             </div>
             <p className="mt-4 text-xs text-ink-3">
-              Garis luar berarti Nyaman, tengah berarti Cukup, dekat pusat berarti Kurang. Ini status dari mesin penilaian, bukan skor.
+              Garis luar berarti Nyaman, tengah berarti Cukup, dekat pusat berarti Kurang.
             </p>
           </>
         ) : (
@@ -258,18 +259,18 @@ export default async function MethodologyPage() {
     <>
       <PageHeader title="Cara kami menilai laptop">
         <p>
-          Singkatnya: kami cek {criteriaCount} hal penting, beri tiap hal status Kurang, Cukup, atau Nyaman, lalu simpulkan cocok atau tidak untuk kebutuhanmu.
-          {checked ? <> Data terakhir dicek {checked}.</> : null}
+          Ada {criteriaCount} hal yang kami cek di tiap laptop, lalu dibandingkan dengan kebutuhannya.
+          {checked ? <> Datanya terakhir dicek {checked}.</> : null}
         </p>
       </PageHeader>
 
       <div className="container-page space-y-16 py-10 sm:space-y-20 sm:py-14">
-        <nav aria-label="Isi halaman" className="-mx-1 flex flex-wrap gap-2">
+        <nav aria-label="Isi halaman" className="flex flex-wrap gap-x-6">
           {SECTIONS.map((section) => (
             <a
               key={section.id}
               href={`#${section.id}`}
-              className="inline-flex min-h-10 items-center rounded-md border border-line-strong bg-surface px-4 text-sm font-medium text-ink-2 no-underline hover:border-ink-3 hover:text-ink"
+              className="inline-flex min-h-10 items-center text-accent underline underline-offset-4"
             >
               {section.label}
             </a>
@@ -278,16 +279,16 @@ export default async function MethodologyPage() {
 
         <Section
           id="ringkas"
-          title="Singkatnya, tiga langkah"
-          lead="Setiap laptop melewati tiga langkah yang sama, jadi data yang sama selalu memberi hasil yang sama."
+          title="Langkahnya"
+          lead="Semua laptop dicek dengan cara yang sama."
         >
           <Summary criteria={summaryCriteria} statuses={rules.statuses} verdicts={rules.verdicts} />
         </Section>
 
         <Section
           id="komponen"
-          title="Kenali komponennya"
-          lead="Apa fungsi tiap bagian laptop, dengan perumpamaan sehari-hari, dan batas yang kami pakai untuk tiap kebutuhan."
+          title="Arti tiap komponen"
+          lead="Fungsinya, dan batas yang kami pakai."
         >
           <ComponentGuide needs={rules.needs} />
         </Section>
@@ -295,42 +296,42 @@ export default async function MethodologyPage() {
         {items.length > 0 && sampleNeed && sampleRequest ? (
           <Section
             id="contoh"
-            title="Contoh nyata: dua laptop, hasil berbeda"
-            lead="Diambil dari database hari ini. Lihat bagaimana status tiap hal menghasilkan kesimpulan, dan kenapa laptop lain mendapat hasil berbeda."
+            title="Contoh dua laptop"
+            lead="Kebutuhannya sama, hasilnya beda."
           >
             <WorkedExample items={items} needName={sampleNeed.name} budget={sampleRequest.budget_max} />
           </Section>
         ) : null}
 
-        <Section id="arti-penilaian" title="Arti hasil akhirnya" lead="Dicek dari atas ke bawah. Aturan pertama yang cocok yang dipakai.">
-          <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <Section id="arti-penilaian" title="Arti hasil akhirnya" lead="Dicek berurutan. Yang pertama terpenuhi, itu hasilnya.">
+          <ol className="border-t border-line-strong">
             {rules.verdicts.map((verdict, index) => (
-              <li key={verdict.code} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
+              <li key={verdict.code} className="grid gap-x-6 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[15rem_minmax(0,1fr)]">
                 <span className="flex items-center gap-3">
-                  <span aria-hidden="true" className="grid size-7 place-items-center rounded-md bg-surface-2 text-xs font-semibold tabular text-ink-2">
+                  <span aria-hidden="true" className="w-4 tabular text-ink-2">
                     {index + 1}
                   </span>
                   {isVerdict(verdict.code) ? <VerdictBadge verdict={verdict.code} label={verdict.label} /> : <span className="tag">{verdict.label}</span>}
                 </span>
-                <span className="text-sm text-ink-2">{verdict.meaning}</span>
+                <span className="text-sm text-ink-2">{plainRule(verdict.meaning)}</span>
               </li>
             ))}
           </ol>
         </Section>
 
-        <Section id="detail" title="Detail teknis" lead="Untuk yang ingin tahu lebih dalam. Buka bagian yang ingin dibaca.">
-          <div className="space-y-3">
+        <Section id="detail" title="Detail teknis" lead="Klik untuk membuka.">
+          <div className="border-t border-line-strong">
             <Fold id="alur" title="Alur lengkap, dari data sampai urutan" hint="Lima tahap dan arti tiap status.">
               <AssessmentFlow criteria={criteriaCount} statuses={rules.statuses.length} verdicts={rules.verdicts.length} />
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Arti status kriteria">
                 {rules.statuses.map((status) => (
-                  <li key={status.code} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
+                  <li key={status.code} className="flex flex-col gap-2 border-t border-line pt-3">
                     {isStatus(status.code) ? (
                       <StatusBadge status={status.code} label={status.label} size="md" className="self-start" />
                     ) : (
                       <span className="tag self-start">{status.label}</span>
                     )}
-                    <span className="text-sm text-ink-2">{status.meaning}</span>
+                    <span className="text-sm text-ink-2">{plainRule(status.meaning)}</span>
                   </li>
                 ))}
               </ul>
@@ -342,7 +343,7 @@ export default async function MethodologyPage() {
             <Fold id="tingkat" title="Tingkat prosesor dan grafis" hint="Lima tingkat, penilaian kami sendiri dari data pabrikan.">
               <ol className="grid gap-3 md:grid-cols-5">
                 {rules.tiers.map((tier) => (
-                  <li key={tier.tier} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+                  <li key={tier.tier} className="flex flex-col gap-3 border-t border-line pt-3">
                     <TierMeter tier={tier.tier} />
                     <p className="text-sm text-ink-2">
                       <span className="font-semibold text-ink">Prosesor. </span>
@@ -363,11 +364,11 @@ export default async function MethodologyPage() {
                   {[...rules.panels]
                     .sort((a, b) => a.rank - b.rank)
                     .map((panel) => (
-                      <li key={panel.name} className="flex min-w-36 flex-1 flex-col gap-1 rounded-2xl border border-line bg-surface p-4">
+                      <li key={panel.name} className="flex min-w-36 flex-1 flex-col gap-1 border-t border-line pt-3">
                         <span className="flex items-center gap-2">
                           <span
                             aria-hidden="true"
-                            className="grid size-6 place-items-center rounded-md bg-accent-soft text-xs font-semibold tabular text-accent-strong"
+                            className="font-bold tabular text-ink"
                           >
                             {panel.rank}
                           </span>
@@ -383,10 +384,10 @@ export default async function MethodologyPage() {
               <p>Setelah yang kurang cocok, di atas anggaran, atau tidak memenuhi syarat penyimpanan disisihkan, sisanya diurutkan dengan langkah ini.</p>
               <ol className="space-y-2.5">
                 {rules.ranking_steps.map((step, index) => (
-                  <li key={step} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
+                  <li key={step} className="flex items-center gap-4 border-t border-line pt-3">
                     <span
                       aria-hidden="true"
-                      className="grid size-8 shrink-0 place-items-center rounded-md bg-accent text-sm font-semibold tabular text-on-accent"
+                      className="font-bold tabular text-ink"
                     >
                       {index + 1}
                     </span>
@@ -399,11 +400,11 @@ export default async function MethodologyPage() {
               <ul className="space-y-3">
                 {rules.warnings.map((warning) => (
                   <li key={warning.code} className="flex gap-3">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface-2 text-sm font-semibold tabular text-ink-2">
+                    <span className="grid size-8 shrink-0 place-items-center text-sm font-semibold tabular text-ink-2">
                       {warning.code}
                     </span>
                     <span>
-                      {warning.when ? <span className="block text-sm font-semibold text-ink">Muncul kalau: {warning.when}</span> : null}
+                      {warning.when ? <span className="block text-sm font-semibold text-ink">Muncul kalau: {plainRule(warning.when)}</span> : null}
                       {warning.text}
                     </span>
                   </li>
@@ -415,7 +416,7 @@ export default async function MethodologyPage() {
                 {rules.not_scored.map((entry) => (
                   <li key={entry.item}>
                     <span className="block font-semibold text-ink">{entry.item}</span>
-                    {entry.reason ? <span>{entry.reason}</span> : null}
+                    {entry.reason ? <span>{plainRule(entry.reason)}</span> : null}
                   </li>
                 ))}
               </ul>

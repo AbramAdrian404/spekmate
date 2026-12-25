@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleAlert, Search } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import Form from "next/form";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { needVisual } from "@/lib/need-visuals";
@@ -10,7 +10,7 @@ import { BudgetField } from "./budget-field";
 /**
  * The short version of the consultation form, for the home page. It lands on /konsultasi with results.
  *
- * Needs are pill-shaped checkboxes: pick one or several, and the laptop recommended has to suit all of them at
+ * Needs are plain checkboxes: pick one or several, and the laptop recommended has to suit all of them at
  * once (see /cara-menilai). The same checkbox name and values as the full form, so both read the same URL.
  * Without JavaScript this is still a working GET form; the script only adds the live count and a friendlier
  * message than the server's when nothing was picked.
@@ -51,26 +51,26 @@ export function QuickConsult({ needs }: { needs: NeedInfo[] }) {
     <Form
       action="/konsultasi#hasil"
       onSubmit={onSubmit}
-      className="grid gap-8 rounded-lg border border-line-strong bg-surface p-5 sm:p-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14"
+      className="grid gap-6"
       aria-label="Temukan laptop cepat"
     >
       <fieldset ref={fieldsetRef} aria-required="true" aria-describedby={missing ? `${statusId} ${errorId}` : statusId} className="min-w-0">
-        <legend className="field-label">Untuk apa laptopnya?</legend>
-        <div className="flex flex-wrap gap-2.5">
+        <legend className="field-label">Kebutuhan</legend>
+        <div className="grid gap-x-6 sm:grid-cols-2">
           {needs.map((need) => {
             const { Icon } = needVisual(need.id);
             return (
-              <div key={need.id} className="relative">
+              <div key={need.id} className="flex min-h-11 items-center gap-3">
                 <input
                   id={`quick-need-${need.id}`}
-                  className="chip-input sr-only"
+                  className="size-5 shrink-0 accent-accent"
                   type="checkbox"
                   name="kebutuhan"
                   value={need.id}
                   onChange={sync}
                 />
-                <label htmlFor={`quick-need-${need.id}`} className="chip">
-                  <Icon aria-hidden="true" className="size-6 shrink-0" />
+                <label htmlFor={`quick-need-${need.id}`} className="flex min-h-11 flex-1 cursor-pointer items-center gap-2 text-ink">
+                  <Icon aria-hidden="true" className="size-5 shrink-0" />
                   <span>{need.name}</span>
                 </label>
               </div>
@@ -90,8 +90,7 @@ export function QuickConsult({ needs }: { needs: NeedInfo[] }) {
 
       <div className="flex min-w-0 flex-col gap-5">
         <BudgetField suggestions />
-        <button type="submit" className="btn btn-primary btn-lg w-full">
-          <Search aria-hidden="true" className="size-5" />
+        <button type="submit" className="btn btn-primary btn-lg self-start">
           Cari laptop
         </button>
       </div>

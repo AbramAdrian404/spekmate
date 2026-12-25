@@ -94,16 +94,16 @@ describe("ModelCard", () => {
     expect(screen.queryByText("Game berat")).toBeNull();
   });
 
-  it("draws the laptop illustration as decoration when there is no photo", () => {
+  it("shows the brand logo as decoration when there is no photo", () => {
     const { container } = renderCard({ image: null });
-    expect(container.querySelector("svg[viewBox='0 0 240 150']")).not.toBeNull();
-    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("[data-missing-photo]")).not.toBeNull();
+    expect(container.querySelector("img[src^='/api/media']")).toBeNull();
   });
 
-  it("shows the photo instead of the illustration when there is one", () => {
+  it("shows the photo instead of the logo when there is one", () => {
     const { container } = renderCard({ image: { url: "/api/media/x.jpg", alt: "T480 dari depan", is_primary: true } });
     expect(container.querySelector("img")).toHaveAttribute("src", "/api/media/x.jpg");
-    expect(container.querySelector("svg[viewBox='0 0 240 150']")).toBeNull();
+    expect(container.querySelector("[data-missing-photo]")).toBeNull();
   });
 
   it("copes with a model that has no year, status or summary", () => {

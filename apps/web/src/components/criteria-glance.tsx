@@ -14,9 +14,9 @@ export function CriteriaGlance({ criteria }: { criteria: Criterion[] }) {
   if (assessed.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+    <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
       {assessed.map((criterion) => (
-        <div key={criterion.key} className="rounded-lg border border-line bg-surface-2/60 px-3 py-2">
+        <div key={criterion.key} >
           <p className="truncate text-xs text-ink-3">{criterion.label}</p>
           <p className="truncate text-sm font-semibold text-ink" title={criterion.value_text ?? undefined}>
             {criterion.value_text ?? "Belum diketahui"}

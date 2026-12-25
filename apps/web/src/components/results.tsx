@@ -48,7 +48,7 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
           {input.storageMinGb ? <>, penyimpanan minimal {formatStorage(input.storageMinGb)}</> : null}.{" "}
           {count > 0 ? (
             <>
-              Diurutkan dari yang paling pas; <Link href="/cara-menilai#urutan">begini cara urutannya</Link>.
+              Yang paling cocok di atas (<Link href="/cara-menilai#urutan">cara mengurutkannya</Link>).
             </>
           ) : null}
         </p>
@@ -66,7 +66,7 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
           </div>
         </div>
       ) : (
-        <ol className="space-y-5">
+        <ol>
           {response.results.map((item) => (
             <RecommendationCard key={`${item.variant_id}-${item.condition}`} item={item} />
           ))}

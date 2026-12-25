@@ -48,8 +48,8 @@ export default async function ModelPage({ params }: Props) {
 
   return (
     <>
-      <div className="border-b border-line bg-surface-2/60">
-        <div className="container-page space-y-4 py-8 sm:py-10">
+      <div >
+        <div className="container-page space-y-3 pt-8">
           <nav aria-label="Posisi halaman" className="text-sm text-ink-3">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
@@ -62,7 +62,7 @@ export default async function ModelPage({ params }: Props) {
             </ol>
           </nav>
           <h1 className="text-3xl font-semibold sm:text-4xl">{model.name}</h1>
-          <p className="flex flex-wrap items-center gap-2 text-ink-2">
+          <p className="flex flex-wrap items-center gap-x-4 text-ink-2">
             {model.year ? <span>Rilis {model.year}</span> : null}
             {status ? <span className="tag">{status}</span> : null}
             <span>{model.variant_count === 1 ? "1 konfigurasi" : `${model.variant_count} konfigurasi`}</span>
@@ -106,7 +106,7 @@ export default async function ModelPage({ params }: Props) {
         </div>
 
         <aside aria-label="Ringkasan" className="space-y-5">
-          <section className="card space-y-3 p-5">
+          <section className="card space-y-3 pt-4">
             <h2 className="font-display text-lg font-semibold">Ringkasan</h2>
             <dl className="space-y-2">
               {groups.map((group) => (
@@ -118,11 +118,11 @@ export default async function ModelPage({ params }: Props) {
                 </div>
               ))}
             </dl>
-            <p className="text-xs text-ink-3">Diambil dari konfigurasi terbaik untuk tiap kebutuhan.</p>
+            <p className="text-xs text-ink-3">Menurut konfigurasi terbaiknya.</p>
           </section>
 
           {model.price_ranges.length > 0 ? (
-            <section className="card space-y-2 p-5">
+            <section className="card space-y-2 pt-4">
               <h2 className="font-display text-lg font-semibold">Kisaran harga</h2>
               {model.price_ranges.map((range) => (
                 <p key={range.condition} className="flex flex-wrap items-baseline gap-x-2">
@@ -136,7 +136,7 @@ export default async function ModelPage({ params }: Props) {
           <ShopLinks model={model} className="hidden lg:block" />
 
           {model.variants.length > 1 ? (
-            <nav aria-label="Konfigurasi" className="card p-5">
+            <nav aria-label="Konfigurasi" className="card pt-4">
               <h2 className="mb-2 font-display text-lg font-semibold">Konfigurasi</h2>
               <ul className="space-y-1.5 text-sm">
                 {model.variants.map((variant) => (
@@ -149,7 +149,7 @@ export default async function ModelPage({ params }: Props) {
           ) : null}
 
           <section className="space-y-2 text-sm text-ink-3">
-            {checked ? <p>Data model ini dicek {checked}.</p> : null}
+            {checked ? <p>Dicek {checked}.</p> : null}
           </section>
         </aside>
       </div>

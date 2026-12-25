@@ -19,7 +19,7 @@ export function AssessmentFlow({ criteria, statuses, verdicts }: { criteria: num
   return (
     <ol className="grid gap-3 md:grid-cols-5">
       {steps.map(({ title, detail, Icon }, index) => (
-        <li key={title} className="relative flex gap-4 rounded-3xl border border-line bg-surface p-5 md:flex-col md:gap-3">
+        <li key={title} className="relative flex gap-4 border-t border-line pt-4 md:flex-col md:gap-3">
           <span className="flex items-center gap-3 md:justify-between">
             <span className="tone-chip shrink-0">
               <Icon aria-hidden="true" className="size-6" />

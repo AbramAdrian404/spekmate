@@ -132,12 +132,9 @@ export function ComponentGuide({ needs }: { needs: Methodology["needs"] }) {
         role="tabpanel"
         aria-labelledby={`${base}-tab-${topic.key}`}
         key={topic.key}
-        className={`tone-${topic.tone} guide-panel step-in mt-5 grid gap-6 rounded-lg p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10`}
+        className={`tone-${topic.tone} step-in mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10`}
       >
         <div className="space-y-4">
-          <span className="tone-chip">
-            <topic.Icon className="size-9" />
-          </span>
           <h3 className="text-2xl font-semibold">{topic.title}</h3>
           <p className="text-lg text-ink">{topic.like}</p>
           <p className="text-ink-2">{topic.why}</p>
@@ -161,12 +158,12 @@ function Limits({ needs, keys }: { needs: Methodology["needs"]; keys: string[] }
         return (
           <div key={key}>
             <p className="mb-2 text-sm font-semibold text-ink">{keys.length > 1 ? `Batas ${label.toLowerCase()} yang kami pakai` : "Batas yang kami pakai"}</p>
-            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface text-sm">
+            <ul className="divide-y divide-line border-y border-line text-sm">
               {needs.map(({ need, criteria }) => {
                 const criterion = criteria.find((item) => item.key === key);
                 const { Icon, tone } = needVisual(need.id);
                 return (
-                  <li key={need.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5">
+                  <li key={need.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2.5">
                     <span className={`tone-${tone} flex min-w-0 items-center gap-2 text-ink`}>
                       <Icon aria-hidden="true" className="size-5 shrink-0" />
                       <span className="truncate">{need.short_name}</span>
@@ -275,7 +272,7 @@ function GpuPicture() {
   return (
     <figure className="w-full max-w-sm">
       <div className="grid grid-cols-2 gap-4">
-        <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-surface p-4">
+        <div className="flex flex-col items-center gap-2 p-2">
           <div className="relative grid size-20 place-items-center rounded-2xl bg-surface-2">
             <CpuIcon className="size-10" />
             <span className="absolute -bottom-1 -right-1 rounded-md bg-surface px-2 py-0.5 text-[0.65rem] font-semibold text-ink-2 ring-1 ring-line">+ grafis</span>
@@ -283,7 +280,7 @@ function GpuPicture() {
           <span className="text-sm font-semibold text-ink">Bawaan</span>
           <span className="text-center text-xs text-ink-2">Satu chip untuk semua</span>
         </div>
-        <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-surface p-4">
+        <div className="flex flex-col items-center gap-2 p-2">
           <div className="flex items-center gap-1.5">
             <span className="grid size-12 place-items-center rounded-xl bg-surface-2">
               <CpuIcon className="size-7" />

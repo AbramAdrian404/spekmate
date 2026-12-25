@@ -92,7 +92,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
     <Form
       id="konsultasi-form"
       action="/konsultasi#hasil"
-      className="card overflow-hidden"
+      className="max-w-3xl"
       aria-label="Pertanyaan untuk menemukan laptop"
       onSubmit={(event) => {
         // Enter inside a field on an early step means "next", not "search now".
@@ -103,7 +103,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
       }}
     >
       {ready ? (
-        <nav aria-label="Langkah" className="border-b border-line bg-surface-2/60 px-4 py-4 sm:px-7">
+        <nav aria-label="Langkah" className="py-2">
           <ol className="flex items-center gap-2">
             {STEPS.map(({ id, label, Icon }, index) => {
               const done = index < step && stepOk[index];
@@ -116,16 +116,13 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                     aria-current={current ? "step" : undefined}
                     className={cn(
                       "flex min-h-11 items-center gap-2 rounded-md pr-3 text-sm font-semibold transition-colors",
-                      current ? "text-ink" : done ? "text-accent" : "text-ink-3",
+                      current ? "text-accent underline decoration-2 underline-offset-8" : done ? "text-ink" : "text-ink-3",
                     )}
                   >
                     <span
-                      className={cn(
-                        "grid size-9 shrink-0 place-items-center rounded-md border transition-colors",
-                        current ? "border-accent bg-accent text-on-accent" : done ? "border-accent bg-accent-soft text-accent" : "border-line-strong bg-surface",
-                      )}
+                      className="grid size-5 shrink-0 place-items-center"
                     >
-                      {done ? <CircleCheck aria-hidden="true" className="size-5" /> : <Icon aria-hidden="true" className="size-4" />}
+                      {done ? <CircleCheck aria-hidden="true" className="size-5" /> : <Icon aria-hidden="true" className="size-5" />}
                     </span>
                     <span className={cn(!current && "hidden sm:inline")}>{label}</span>
                   </button>
@@ -141,21 +138,21 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
         </nav>
       ) : null}
 
-      <div className="px-4 py-6 sm:px-7 sm:py-8">
+      <div className="py-7">
         <section hidden={!show(0)} key={ready ? `s0-${step}` : "s0"} className={cn(ready && "step-in")}>
           <fieldset id="kebutuhan" aria-required="true" aria-describedby={errors.kebutuhan ? "kebutuhan-error" : "kebutuhan-hint"}>
             <legend className="text-2xl font-semibold text-ink sm:text-3xl">Untuk apa laptopnya?</legend>
             <p id="kebutuhan-hint" className="mt-1.5 text-ink-2">
-              Boleh pilih lebih dari satu. Laptop yang direkomendasikan harus cocok untuk semuanya sekaligus.
+              Boleh lebih dari satu. Yang ditampilkan nanti harus cocok untuk semuanya.
             </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-4 divide-y divide-line">
               {needs.map((need) => {
                 const { Icon } = needVisual(need.id);
                 return (
-                  <div key={need.id} className="relative">
+                  <div key={need.id} className="flex items-start gap-4 py-3.5">
                     <input
                       id={`need-${need.id}`}
-                      className="choice-input sr-only"
+                      className="mt-0.5 size-5 shrink-0 accent-accent"
                       type="checkbox"
                       name="kebutuhan"
                       value={need.id}
@@ -165,14 +162,11 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                         setPicked((current) => (event.target.checked ? [...current, need.id] : current.filter((id) => id !== need.id)));
                       }}
                     />
-                    <label htmlFor={`need-${need.id}`} className="choice flex h-full flex-col gap-3 p-5">
-                      <span className="flex items-start justify-between gap-2">
-                        <Icon aria-hidden="true" className="size-8 shrink-0 text-ink" />
-                        <CircleCheck aria-hidden="true" className="choice-mark size-6 shrink-0 text-accent" />
-                      </span>
-                      <span>
-                        <span className="block text-lg font-semibold text-ink">{need.name}</span>
-                        {need.description ? <span className="mt-1 block text-sm leading-snug text-ink-2">{need.description}</span> : null}
+                    <label htmlFor={`need-${need.id}`} className="flex flex-1 cursor-pointer items-start gap-3">
+                      <Icon aria-hidden="true" className="size-6 shrink-0 text-ink" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold text-ink">{need.name}</span>
+                        {need.description ? <span className="mt-0.5 block text-sm leading-snug text-ink-2">{need.description}</span> : null}
                       </span>
                     </label>
                   </div>
@@ -190,11 +184,11 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
 
         <section hidden={!show(1)} key={ready ? `s1-${step}` : "s1"} className={cn(ready && "step-in")}>
           <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Berapa anggaranmu?</h2>
-          <p className="mt-1.5 text-ink-2">Ini batas atas. Laptop yang harganya jauh di atasnya tidak akan ditampilkan.</p>
-          <p className="mt-8 text-center font-display text-5xl font-semibold tabular text-ink sm:text-6xl" aria-hidden="true">
+          <p className="mt-1.5 text-ink-2">Laptop yang harganya di atas ini tidak ditampilkan, kecuali ada toko yang menjualnya lebih murah.</p>
+          <p className="mt-6 font-display text-4xl font-bold tabular text-ink" aria-hidden="true">
             {parsedBudget.ok ? formatRupiah(parsedBudget.value) : "Rp0"}
           </p>
-          <div className="mx-auto mt-6 max-w-xl">
+          <div className="mt-4 max-w-xl">
             <label htmlFor={sliderId} className="sr-only">
               Geser untuk mengatur anggaran
             </label>
@@ -218,7 +212,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
               <span>{formatRupiah(SLIDER.max)}</span>
             </div>
           </div>
-          <div className="mx-auto mt-8 max-w-xl">
+          <div className="mt-6 max-w-xl">
             <BudgetField id="anggaran" value={budget} onValueChange={(next) => { setBlocked(null); setBudget(next); }} defaultValue={values.anggaran} error={errors.anggaran} label="Atau ketik angkanya" />
           </div>
           
@@ -231,19 +225,19 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
           </div>
           <fieldset aria-describedby={errors.penyimpanan ? "penyimpanan-error" : undefined}>
             <legend className="field-label">Penyimpanan minimal</legend>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-x-7">
               {STORAGE_CHOICES.map((choice) => (
-                <div key={choice.value || "bebas"} className="relative">
+                <div key={choice.value || "bebas"} className="flex min-h-11 items-center gap-2.5">
                   <input
                     id={`penyimpanan-${choice.value || "bebas"}`}
-                    className="choice-input sr-only"
+                    className="size-5 shrink-0 accent-accent"
                     type="radio"
                     name="penyimpanan"
                     value={choice.value}
                     checked={storage === choice.value}
                     onChange={() => setStorage(choice.value)}
                   />
-                  <label htmlFor={`penyimpanan-${choice.value || "bebas"}`} className="choice flex min-h-11 items-center px-4 py-2 font-semibold">
+                  <label htmlFor={`penyimpanan-${choice.value || "bebas"}`} className="flex min-h-11 cursor-pointer items-center">
                     {choice.label}
                   </label>
                 </div>
@@ -260,19 +254,19 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
           </fieldset>
           <fieldset>
             <legend className="field-label">Kondisi laptop</legend>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-x-7">
               {CONDITION_CHOICES.map((choice) => (
-                <div key={choice.value} className="relative">
+                <div key={choice.value} className="flex min-h-11 items-center gap-2.5">
                   <input
                     id={`kondisi-${choice.value}`}
-                    className="choice-input sr-only"
+                    className="size-5 shrink-0 accent-accent"
                     type="radio"
                     name="kondisi"
                     value={choice.value}
                     checked={condition === choice.value}
                     onChange={() => setCondition(choice.value)}
                   />
-                  <label htmlFor={`kondisi-${choice.value}`} className="choice flex min-h-11 items-center px-4 py-2 font-semibold">
+                  <label htmlFor={`kondisi-${choice.value}`} className="flex min-h-11 cursor-pointer items-center">
                     {choice.label}
                   </label>
                 </div>
@@ -283,9 +277,9 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
 
         {ready ? (
           <section hidden={step !== 3} key={`s3-${step}`} className="step-in">
-            <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Siap dicari?</h2>
-            <p className="mt-1.5 text-ink-2">Ini yang akan dicarikan. Ketuk satu untuk mengubahnya.</p>
-            <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+            <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Ringkasan</h2>
+            <p className="mt-1.5 text-ink-2">Klik salah satu untuk mengubah.</p>
+            <dl className="mt-6 divide-y divide-line border-y border-line">
               {[
                 { label: "Untuk", value: needs.filter((need) => picked.includes(need.id)).map((need) => need.short_name).join(", ") || "Belum dipilih", at: 0 },
                 { label: "Anggaran sampai", value: parsedBudget.ok ? formatRupiah(parsedBudget.value) : "Belum diisi", at: 1 },
@@ -293,7 +287,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                 { label: "Kondisi", value: conditionLabel, at: 2 },
               ].map((row) => (
                 <div key={row.label}>
-                  <button type="button" onClick={() => goTo(row.at)} className="flex w-full items-baseline justify-between gap-3 rounded-2xl border border-line bg-surface-2/50 px-4 py-3 text-left transition-colors hover:border-ink-3">
+                  <button type="button" onClick={() => goTo(row.at)} className="flex w-full items-baseline justify-between gap-3 cursor-pointer py-3 text-left hover:underline">
                     <dt className="text-sm text-ink-3">{row.label}</dt>
                     <dd className="text-right font-semibold text-ink">{row.value}</dd>
                   </button>
@@ -311,7 +305,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-line bg-surface-2/40 px-4 py-4 sm:px-7">
+      <div className="flex flex-wrap items-center gap-3 border-t border-line-strong py-5">
         {ready && step > 0 ? (
           <button type="button" className="btn btn-secondary" onClick={() => goTo(step - 1)}>
             <ArrowLeft aria-hidden="true" className="size-4" />
@@ -329,7 +323,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
             Cari laptop
           </button>
         )}
-        {!ready || step === LAST ? <p className="basis-full text-sm text-ink-3 sm:basis-auto">Gratis, tanpa daftar akun.</p> : null}
+        {!ready || step === LAST ? <p className="basis-full text-sm text-ink-3 sm:basis-auto">Tidak perlu akun.</p> : null}
       </div>
     </Form>
   );

@@ -55,7 +55,7 @@ export function NeedLimits({ needs }: { needs: Methodology["needs"] }) {
         {current.need.description ? <p className="measure text-ink-2">{current.need.description}</p> : null}
         <ul className="grid gap-4 lg:grid-cols-2">
           {used.map((criterion) => (
-            <li key={criterion.key} className="rounded-2xl border border-line bg-surface p-5">
+            <li key={criterion.key} className="border-t border-line pt-4">
               <div className="mb-3 flex items-baseline justify-between gap-3">
                 <h4 className="text-base font-semibold text-ink">{criterion.label}</h4>
                 {criterion.unit ? <span className="text-xs text-ink-3">dalam {criterion.unit}</span> : null}

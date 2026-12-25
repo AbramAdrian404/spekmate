@@ -9,12 +9,12 @@ export function UpgradeFacts({ upgrade }: { upgrade: Recommendation["upgrade"] }
     { key: "storage", title: "Penyimpanan", Icon: HardDrive, fact: upgrade.storage },
   ];
   return (
-    <section aria-label="Bisa ditingkatkan nanti?" className="panel p-4">
-      <p className="mb-2 text-sm font-semibold text-ink">Bisa ditingkatkan nanti?</p>
+    <section aria-label="Bisa ditingkatkan nanti?" >
+      <p className="mb-2 text-sm font-semibold text-ink">Upgrade</p>
       <dl className="grid gap-3 sm:grid-cols-2">
         {rows.map(({ key, title, Icon, fact }) => (
           <div key={key} className="flex gap-2.5">
-            <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
+            <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-ink" />
             <div>
               <dt className="text-sm font-semibold text-ink">
                 {title}: {fact.label}

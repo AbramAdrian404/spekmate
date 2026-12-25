@@ -69,17 +69,17 @@ export function BudgetField({ defaultValue = "", error, id: fixedId, name = "ang
         </p>
       ) : null}
       <p id={hintId} className="field-hint">
-        Tulis angkanya saja, titiknya mengikuti otomatis. Contoh: 8.000.000.
+        Batas paling tinggi, dalam rupiah.
       </p>
       {suggestions ? (
-        <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Pilih anggaran cepat">
+        <div className="mt-1 flex flex-wrap gap-x-5" role="group" aria-label="Pilih anggaran cepat">
           {BUDGET_SUGGESTIONS.map((amount) => (
             <button
               key={amount}
               type="button"
               onClick={() => setValue(groupDigits(String(amount)))}
               aria-label={`Isi anggaran ${formatRupiah(amount)}`}
-              className="inline-flex min-h-11 items-center rounded-md border border-line-strong bg-surface px-3.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+              className="inline-flex min-h-11 cursor-pointer items-center text-sm text-accent underline underline-offset-4 hover:text-accent-strong"
             >
               {formatRupiah(amount)}
             </button>

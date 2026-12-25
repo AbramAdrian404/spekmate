@@ -34,12 +34,12 @@ export function VariantSection({ variant, model }: { variant: Variant; model: Mo
   ].filter(Boolean);
 
   return (
-    <section id={variant.id} aria-labelledby={headingId} className="card scroll-mt-24 space-y-8 p-5 sm:p-7">
+    <section id={variant.id} aria-labelledby={headingId} className="card scroll-mt-24 space-y-9 pt-6">
       <header className="space-y-2">
         <h2 id={headingId} className="text-2xl font-semibold">
           {variant.title}
         </h2>
-        <p className="flex flex-wrap items-center gap-2">
+        <p className="flex flex-wrap items-center gap-x-4">
           {status ? <span className="tag">{status}</span> : null}
           {availability.map((text) => (
             <span key={text as string} className="tag">
@@ -54,24 +54,24 @@ export function VariantSection({ variant, model }: { variant: Variant; model: Mo
         </p>
       </header>
 
-      <Subsection id={`${variant.id}-harga`} title="Harga" hint="Dikumpulkan dari toko dan marketplace, selalu dengan tanggal.">
+      <Subsection id={`${variant.id}-harga`} title="Harga" hint="Dari toko dan marketplace.">
         <PriceSummaries summaries={variant.price_summaries} />
       </Subsection>
 
       <Subsection
         id={`${variant.id}-cocok`}
         title="Cocok untuk apa?"
-        hint="Buka tiap baris untuk melihat alasan dan angka di baliknya."
+        hint="Klik untuk melihat alasannya."
       >
         <NeedMatrix assessments={variant.assessments} idPrefix={variant.id} />
         <WarningList warnings={variant.warnings} />
       </Subsection>
 
-      <Subsection id={`${variant.id}-upgrade`} title="Bisa ditingkatkan nanti?">
+      <Subsection id={`${variant.id}-upgrade`} title="Upgrade">
         <UpgradePanel variant={variant} />
       </Subsection>
 
-      <Subsection id={`${variant.id}-spek`} title="Spesifikasi dalam bahasa biasa">
+      <Subsection id={`${variant.id}-spek`} title="Spesifikasi">
         <SpecGroups groups={groups} idPrefix={variant.id} />
       </Subsection>
 
@@ -88,7 +88,7 @@ export function VariantSection({ variant, model }: { variant: Variant; model: Mo
         <Subsection
           id={`${variant.id}-catatan-harga`}
           title="Semua catatan harga"
-          hint="Harga bisa sudah berubah. Cek tautan sumber untuk harga terbaru."
+          hint="Harga terbaru ada di tautan sumbernya."
         >
           <PriceList prices={variant.prices} />
           <p className="flex items-center gap-2 text-sm text-ink-3">

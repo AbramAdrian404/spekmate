@@ -83,12 +83,12 @@
 }
 
 @theme {
-  /* Corners stay small everywhere: these are labels and tables, not bubbles. */
-  --radius-md: 0.25rem;
-  --radius-lg: 0.375rem;
-  --radius-xl: 0.375rem;
-  --radius-2xl: 0.5rem;
-  --radius-3xl: 0.5rem;
+  /* One soft scale: small things a little round, cards a little more. Nothing square, nothing bubble-like. */
+  --radius-md: 0.4rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1rem;
 }
 
 @theme inline {
@@ -190,8 +190,9 @@
   }
 
   /* One card language everywhere: same generous radius and the same hairline border. No shadows at rest. */
-  .card {
-    @apply rounded-3xl border border-line bg-surface;
+.card {
+    /* A section of the page, set off by one line above it. No frame, no fill. */
+    border-top: 1px solid var(--line-strong);
   }
 
   .panel {
@@ -204,7 +205,7 @@
 
   /* Buttons ---------------------------------------------------------- */
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-[0.95rem] font-semibold no-underline;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[0.95rem] font-semibold no-underline;
     transition:
       background-color 160ms,
       color 160ms,
@@ -236,99 +237,62 @@
     color: var(--kurang-fg);
   }
   .field-input {
-    @apply min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-3;
+    @apply min-h-12 w-full rounded-full border border-control bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-3;
   }
   .field-input[aria-invalid="true"] {
     border-color: var(--kurang-fg);
   }
 
-  /* Choice cards (radio, or checkbox for a multi-select group) ------- */
-  .choice {
-    @apply relative block h-full cursor-pointer rounded-xl border border-control bg-surface p-3.5 hover:bg-surface-2;
-    transition: border-color 150ms, background-color 150ms, box-shadow 150ms, transform 150ms;
-  }
-  .choice-input:checked + .choice {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    box-shadow: inset 0 0 0 1px var(--accent);
-  }
-  .choice-input:focus-visible + .choice {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
-
-
-
-
-
-
-
-
   /* Small labels ----------------------------------------------------- */
   .tag {
-    @apply inline-flex items-center gap-1 rounded-md bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-ink-2;
+    @apply inline-flex items-center gap-1 text-sm text-ink-2;
   }
   .tag-accent {
-    @apply bg-accent-soft text-accent;
+    @apply text-accent;
   }
 
   /* Verdict badge ---------------------------------------------------- */
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-sm font-semibold leading-tight;
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold leading-tight;
   }
   .badge-sm {
-    @apply px-2.5 py-0.5 text-xs;
+    @apply gap-1 text-sm;
   }
   .badge[data-tone="cocok"] {
     color: var(--cocok-fg);
-    background: var(--cocok-bg);
-    border-color: var(--cocok-line);
   }
   .badge[data-tone="bisa"] {
     color: var(--bisa-fg);
-    background: var(--bisa-bg);
-    border-color: var(--bisa-line);
   }
   .badge[data-tone="data"] {
     color: var(--data-fg);
-    background: var(--data-bg);
-    border-color: var(--data-line);
-    border-style: dashed;
   }
   .badge[data-tone="kurang"] {
     color: var(--kurang-fg);
-    background: var(--kurang-bg);
-    border-color: var(--kurang-line);
   }
   .badge[data-tone="netral"] {
     color: var(--netral-fg);
-    background: var(--netral-bg);
-    border-color: var(--netral-line);
   }
 
   /* Callouts --------------------------------------------------------- */
   .callout {
-    @apply flex gap-3 rounded-xl border p-4 text-[0.95rem];
+    @apply flex gap-3 rounded-2xl p-5 text-[0.95rem];
   }
   .callout[data-tone="info"] {
     color: var(--data-fg);
     background: var(--data-bg);
-    border-color: var(--data-line);
   }
   .callout[data-tone="warn"] {
     color: var(--bisa-fg);
     background: var(--bisa-bg);
-    border-color: var(--bisa-line);
   }
   .callout[data-tone="bad"] {
     color: var(--kurang-fg);
     background: var(--kurang-bg);
-    border-color: var(--kurang-line);
   }
   .callout[data-tone="ok"] {
     color: var(--cocok-fg);
     background: var(--cocok-bg);
-    border-color: var(--cocok-line);
   }
 
   /* Prose-ish text blocks ------------------------------------------- */
@@ -368,15 +332,6 @@
 }
 
 @layer components {
-  .choice-mark {
-    opacity: 0;
-    transform: scale(0.6);
-    transition: opacity 150ms, transform 150ms;
-  }
-  .choice-input:checked + .choice .choice-mark {
-    opacity: 1;
-    transform: scale(1);
-  }
 }
 
 /* ------------------------------------------------------------------ *
@@ -414,48 +369,36 @@
     color: var(--ink);
   }
 
-  /* "Cara kerjanya": three blocks on one baseline, each taller than the last, like a podium. Flat on purpose. */
+  /* "Cara kerjanya": a staircase drawn with one line per step. Each step starts higher than the last, like a podium. */
   .step-card {
-    display: flex;
-    flex-direction: column;
-    border-top: 3px solid var(--ink);
-    background: var(--surface);
+    border-top: 2px solid var(--ink);
+    padding-top: 0.75rem;
   }
   .step-number {
-    padding: 1rem 1.5rem 0;
-    font-size: 3rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: var(--ink);
+    line-height: 1.2;
   }
   .step-body {
-    flex: 1;
-    padding: 1rem 1.5rem 1.75rem;
+    margin-top: 0.25rem;
   }
-  @media (min-width: 1024px) {
-    .step-card[data-step="1"] {
-      min-height: 14rem;
+  @media (min-width: 640px) {
+    .podium .step-card {
+      padding-right: 1.25rem;
     }
-    .step-card[data-step="2"] {
-      min-height: 17rem;
+    .podium .step-card[data-step="1"] {
+      min-height: 8.5rem;
     }
-    .step-card[data-step="3"] {
-      min-height: 20rem;
-      border-top-color: var(--accent);
+    .podium .step-card[data-step="2"] {
+      min-height: 11rem;
     }
-    .step-card[data-step="3"] .step-number {
-      color: var(--accent);
+    .podium .step-card[data-step="3"] {
+      min-height: 13.5rem;
     }
   }
 
   /* Cara menilai: the component guide. */
-  .guide-panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-  }
   .guide-picture {
-    background: var(--surface-2);
     min-height: 16rem;
   }
   .guide-bar,
@@ -555,7 +498,7 @@
  * ------------------------------------------------------------------ */
 @layer components {
   .site-header {
-    background: var(--surface);
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
   .nav-pill {
@@ -596,16 +539,16 @@
 @layer components {
   /* Need chips: outlined at rest, filled with ink when picked. */
   .chip {
-    @apply relative inline-flex min-h-11 cursor-pointer select-none items-center gap-2 rounded-lg border border-control bg-surface py-1.5 pl-2.5 pr-4 font-medium text-ink;
+    @apply relative inline-flex min-h-11 cursor-pointer select-none items-center gap-2 rounded-lg border border-line-strong bg-surface py-1.5 pl-2.5 pr-4 font-medium text-ink;
     transition: background-color 160ms, color 160ms;
   }
   .chip:hover {
     border-color: var(--ink);
   }
   .chip-input:checked + .chip {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--surface);
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .chip-input:checked + .chip .tone-chip {
     color: inherit;
@@ -641,17 +584,13 @@
 }
 
 /* ------------------------------------------------------------------ *
- * Hero: the photo stands on a flat shelf in the color of its need, with a shelf label under it like in a shop.
+ * Hero: one recommendation as a card. The photo sits on a flat panel in the color of its need.
  * ------------------------------------------------------------------ */
 @layer components {
   .hero-shelf {
-    background: color-mix(in srgb, var(--tone, var(--blue)) 34%, var(--surface));
-    transition: background-color 260ms ease;
+    background: transparent;
   }
-  .shelf-label {
-    border: 1px solid var(--ink);
-    background: var(--surface);
-  }
+
   .hero-tab {
     @apply inline-flex min-h-11 cursor-pointer items-center gap-2 px-0 text-[0.95rem] font-medium text-ink-2;
     border-bottom: 3px solid transparent;
@@ -665,10 +604,7 @@
     border-bottom-color: var(--ink);
   }
   .hero-arrow {
-    @apply grid size-11 cursor-pointer place-items-center rounded-lg border border-control bg-surface text-ink;
-  }
-  .hero-arrow:hover {
-    border-color: var(--ink);
+    @apply grid size-11 cursor-pointer place-items-center rounded-full text-ink hover:bg-surface-2;
   }
   /* A slide arrives from the side it was asked from. Only ever in answer to a click, key or swipe. */
   .hero-slide {
@@ -693,17 +629,8 @@
  * Tiles and cards
  * ------------------------------------------------------------------ */
 @layer components {
-  /* Brands share one ruled sheet instead of ten separate cards. */
-  .brand-tile {
-    background: var(--surface);
-    box-shadow: 0 0 0 0.5px var(--line-strong);
-  }
-  .brand-tile:hover {
-    background: var(--surface-2);
-  }
-
-  .card-hover:hover {
-    border-color: var(--line-strong);
+.brand-tile:hover .brand-count {
+    text-decoration: underline;
   }
 }
 
@@ -713,7 +640,7 @@
 @layer components {
   /* A pill with the input inside it. The pill carries the focus ring, so the input itself draws none. */
   .search-field {
-    @apply flex items-center gap-2 rounded-lg border border-control bg-surface text-ink;
+    @apply flex items-center gap-2 rounded-full border border-line-strong bg-surface text-ink;
     transition:
       border-color 160ms,
       box-shadow 160ms;
@@ -802,14 +729,9 @@
 
 /* Catalog cards and the price slider ------------------------------------------------------------------------- */
 @layer components {
-  .product-card:hover,
-  .product-card:focus-within {
-    border-color: var(--ink-3);
-  }
-  /* One flat plate for product photos: maker photos arrive on white, on transparent or on light grey; multiplying
-     them onto the same plate makes a row of cards from different makers look like one shoot. */
-  .photo-plate {
-    background: #f4f2ed;
+  /* No plate behind product photos: multiplied, their white backgrounds disappear into the page. */
+.photo-plate {
+    background: transparent;
   }
   .photo-img {
     mix-blend-mode: multiply;

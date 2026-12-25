@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { Check, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import {
@@ -26,7 +26,7 @@ interface Props {
   initial: BrowseState;
 }
 
-/** A pill that is on or off. aria-pressed says which, so it is not color alone. */
+/** A filter that is on or off: a small check box drawn next to the word. aria-pressed says which. */
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
@@ -34,20 +34,23 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-9 items-center gap-1.5 rounded-md border px-3.5 text-sm font-medium transition-colors",
-        on ? "border-accent bg-accent-soft text-accent-strong" : "border-line-strong bg-surface text-ink-2 hover:border-ink-3",
+        "inline-flex min-h-9 cursor-pointer items-center gap-2 text-left text-sm hover:text-ink",
+        on ? "font-semibold text-ink" : "text-ink-2",
       )}
     >
+      <span aria-hidden="true" className={cn("grid size-4 shrink-0 place-items-center rounded-[3px] border", on ? "border-accent bg-accent text-on-accent" : "border-control bg-surface")}>
+        {on ? <Check className="size-3" strokeWidth={3.5} /> : null}
+      </span>
       {children}
     </button>
   );
 }
 
-function Group({ label, children }: { label: string; children: React.ReactNode }) {
+function Group({ label, wide, children }: { label: string; wide?: boolean; children: React.ReactNode }) {
   return (
     <fieldset className="space-y-2.5">
       <legend className="mb-2.5 text-sm font-semibold text-ink">{label}</legend>
-      <div className="flex flex-wrap gap-2">{children}</div>
+      <div className={cn("grid gap-x-3", wide ? "grid-cols-1" : "grid-cols-2")}>{children}</div>
     </fieldset>
   );
 }
@@ -94,7 +97,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
         </div>
       </div>
 
-      <Group label="Cocok untuk">
+      <Group label="Cocok untuk" wide>
         {needs.map((need) => {
           const { Icon } = needVisual(need.id);
           return (
@@ -188,7 +191,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
   );
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[18.5rem_minmax(0,1fr)] lg:items-start">
+    <div className="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start">
       <aside aria-label="Saring daftar laptop" className="lg:sticky lg:top-24">
         <button
           type="button"
@@ -200,7 +203,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
           {open ? <X aria-hidden="true" className="size-4" /> : <SlidersHorizontal aria-hidden="true" className="size-4" />}
           {open ? "Tutup filter" : `Filter${active ? ` (${active})` : ""}`}
         </button>
-        <div id={panelId} className={cn("mt-4 rounded-3xl border border-line bg-surface p-5 lg:mt-0 lg:block", open ? "block" : "hidden")}>
+        <div id={panelId} className={cn("mt-4 lg:mt-0 lg:block", open ? "block" : "hidden")}>
           {filters}
         </div>
       </aside>
@@ -217,7 +220,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
                 Atur ulang
               </button>
             ) : null}
-            <label className="flex items-center gap-2 text-sm text-ink-2">
+            <label className="flex items-center gap-2 text-left text-sm text-ink-2">
               <span className="font-semibold text-ink">Urutkan</span>
               <select value={state.sort} onChange={(event) => set({ sort: event.target.value as BrowseState["sort"] })} className="field-input min-h-10 w-auto py-1.5">
                 {SORT_KEYS.map((key) => (
@@ -241,7 +244,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
             </p>
           </div>
         ) : (
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
             {shown.map((model) => (
               <ModelCard key={model.id} model={model} />
             ))}

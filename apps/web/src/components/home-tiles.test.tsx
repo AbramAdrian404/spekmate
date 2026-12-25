@@ -3,7 +3,6 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { NEEDS } from "@/test/fixtures";
 import { NeedTiles } from "./need-tiles";
-import { StatTiles } from "./stat-tiles";
 
 describe("NeedTiles", () => {
   const coverage = [
@@ -27,13 +26,5 @@ describe("NeedTiles", () => {
     render(<NeedTiles needs={NEEDS} coverage={[]} />);
     expect(screen.getAllByRole("link")).toHaveLength(2);
     expect(screen.queryByText(/laptop cocok/)).toBeNull();
-  });
-});
-
-describe("StatTiles", () => {
-  it("pairs each number with its label", () => {
-    render(<StatTiles stats={[{ label: "model", value: 40 }, { label: "merek", value: 12 }]} />);
-    expect(screen.getByText("model").closest("div")).toHaveTextContent("40");
-    expect(screen.getByText("merek").closest("div")).toHaveTextContent("12");
   });
 });

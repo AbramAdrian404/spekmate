@@ -4,8 +4,7 @@ import Link from "next/link";
 import { formatDate, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL, priceFitLabel } from "@/lib/labels";
 import type { Recommendation } from "@/lib/types";
-import { needVisual } from "@/lib/need-visuals";
-import { LaptopArt } from "./laptop-art";
+import { MissingPhoto } from "./missing-photo";
 import { ModelPhoto } from "./model-photo";
 import { CriteriaGlance } from "./criteria-glance";
 import { UpgradeFacts } from "./upgrade-facts";
@@ -23,22 +22,22 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
       <article
         aria-labelledby={headingId}
         data-verdict={item.verdict}
-        className="card card-hover grid gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_16rem]"
+        className="card grid gap-6 py-7 lg:grid-cols-[minmax(0,1fr)_16rem]"
       >
         <div className="min-w-0 space-y-4">
           {item.image ? (
             <ModelPhoto image={item.image} fallbackAlt={item.model_name} className="h-36 w-52 max-w-full" sizes="13rem" />
           ) : (
-            <div aria-hidden="true" className="grid h-36 w-52 max-w-full place-items-center overflow-hidden rounded-xl bg-surface-2">
-              <LaptopArt tone={needVisual(item.need_fit[0]?.need_id ?? "").tone} className="w-40" />
+            <div className="photo-plate h-36 w-52 max-w-full overflow-hidden rounded-xl">
+              <MissingPhoto name={item.model_name} />
             </div>
           )}
           <header>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-md bg-ink text-sm font-semibold text-on-accent tabular">
+              <span aria-hidden="true" className="text-xl font-bold tabular">
                 {item.rank}
               </span>
-              <h3 id={headingId} className="text-xl font-semibold sm:text-2xl">
+              <h3 id={headingId} className="text-xl font-bold">
                 <Link href={href} className="text-ink no-underline hover:underline">
                   {item.model_name}
                 </Link>
@@ -67,12 +66,11 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
           <UpgradeFacts upgrade={item.upgrade} />
 
           <section aria-label="Alasan urutan" className="space-y-1.5">
-            <p className="text-sm font-semibold text-ink">Kenapa di urutan ini</p>
-            <ul className="space-y-1">
+            <p className="text-sm font-semibold text-ink">Alasannya</p>
+            <ul className="list-disc space-y-1 pl-5">
               {item.why.map((line) => (
-                <li key={line} className="flex gap-2 text-[0.95rem] text-ink-2">
-                  <CircleCheck aria-hidden="true" className="mt-1 size-4 shrink-0 text-ink-3" />
-                  <span>{line}</span>
+                <li key={line} className="text-ink-2">
+                  {line}
                 </li>
               ))}
             </ul>
@@ -86,7 +84,7 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
             <input type="checkbox" data-compare="true" value={item.variant_id} className="size-4 rounded border-line-strong accent-accent" />
             Bandingkan laptop ini
           </label>
-          <div className="rounded-xl bg-surface-2 p-4">
+          <div>
             <p className="text-sm font-semibold text-ink-2">Harga acuan</p>
             <p className="font-display text-3xl font-semibold tabular text-ink">{formatRupiahCompact(price.reference)}</p>
             <p className="mt-0.5 text-sm text-ink-2">
@@ -106,7 +104,7 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
               )}
             </p>
             <p className="mt-3 text-xs leading-snug text-ink-3">
-              {price.observations} catatan harga{checked ? <>, dicek {checked}</> : null}. Harga berubah; cek lagi di toko.
+              {price.observations} catatan harga{checked ? <>, dicek {checked}</> : null}.
             </p>
           </div>
           <Link href={href} className="btn btn-secondary w-full">

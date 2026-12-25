@@ -13,9 +13,9 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-surface-2">
+    <footer className="border-t border-line-strong">
       <div className="container-page py-14">
-        <div className="flex flex-col gap-6 border-b border-line-strong pb-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <Wordmark className="text-2xl font-semibold tracking-[-0.01em] text-ink" />
             <p className="text-ink-2">{SITE.tagline}.</p>
@@ -26,13 +26,11 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
         <div className="grid gap-8 py-10 sm:grid-cols-2 md:grid-cols-[1.2fr_0.8fr_0.8fr_0.9fr]">
           <div className="space-y-3">
             <p className="measure text-sm text-ink-2">
-              Rekomendasi dipilih dari database kami sendiri, bukan dari seluruh pasar, dan database ini masih kecil. Harga dan stok
-              berubah. Periksa kembali di toko sebelum membeli.
+              Harga dan stok bisa berubah. Cek lagi di toko sebelum beli.
             </p>
             {meta ? (
               <p className="text-sm text-ink-3">
-                Isi database: {meta.counts.models} model, {meta.counts.variants} konfigurasi, {meta.counts.prices} catatan
-                harga.
+                {meta.counts.models} model, {meta.counts.variants} konfigurasi, {meta.counts.prices} harga.
                 {checked ? <> Terakhir dicek {checked}.</> : null}
               </p>
             ) : (
@@ -74,9 +72,9 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
 
           <div className="text-sm">
             <p className="mb-2 font-semibold text-ink">Dibangun dengan</p>
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className="flex flex-wrap gap-x-3 gap-y-1">
               {STACK.map((name) => (
-                <li key={name} className="tag bg-surface">
+                <li key={name} className="text-ink-2">
                   {name}
                 </li>
               ))}
@@ -84,7 +82,7 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-4 border-t border-line-strong pt-6 text-sm text-ink-3 sm:flex-row sm:justify-between">
+        <div className="flex flex-col items-center gap-4 pt-2 text-sm text-ink-3 sm:flex-row sm:justify-between">
           <p>© {year} {SITE.name}. Proyek pribadi, dibuat untuk belajar dan portofolio.</p>
           <a href="#" className="inline-flex min-h-8 items-center gap-1.5 font-semibold text-ink-2 hover:text-ink">
             Kembali ke atas

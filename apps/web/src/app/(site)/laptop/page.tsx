@@ -21,7 +21,7 @@ export default async function LaptopListPage({ searchParams }: { searchParams: P
         <p>Saring menurut harga, RAM, prosesor, atau kebutuhan.</p>
       </PageHeader>
 
-      <div className="bg-surface-2">
+      <div>
         <div className="container-page py-8 sm:py-10">
           {!needs.ok ? (
             <ApiProblem error={needs.error} retryHref="/laptop" />

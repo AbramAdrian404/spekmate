@@ -53,7 +53,6 @@ describe("RecommendationCard", () => {
     expect(price).toHaveTextContent("Rp8,6 jt");
     expect(price).toHaveTextContent("Kisaran Rp7,7–9,4 jt");
     expect(price).toHaveTextContent("4 catatan harga, dicek 8 Okt 2026");
-    expect(price).toHaveTextContent("Harga berubah; cek lagi di toko.");
   });
 
   it("says whether the price fits the budget", () => {
@@ -70,7 +69,7 @@ describe("RecommendationCard", () => {
   it("copes with a price that has no check date", () => {
     renderCard({ price: { condition: "bekas", low: 3_000_000, high: 3_099_000, reference: 3_050_000, observations: 1, last_checked: null } });
     const price = screen.getByRole("complementary", { name: "Harga dan perbandingan" });
-    expect(price).toHaveTextContent("1 catatan harga. Harga berubah");
+    expect(price).toHaveTextContent("1 catatan harga.");
     expect(price).toHaveTextContent("Kisaran Rp3–3,1 jt");
   });
 

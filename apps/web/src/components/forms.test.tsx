@@ -41,7 +41,7 @@ describe("ConsultForm", () => {
     expect(screen.getByLabelText(/Atau ketik angkanya/)).toHaveValue("10.000.000");
     expect(screen.getByRole("radio", { name: "Minimal 512 GB", hidden: true })).toBeChecked();
     expect(screen.getByRole("radio", { name: "Bekas", hidden: true })).toBeChecked();
-    expect(screen.getByRole("heading", { name: "Siap dicari?" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Ringkasan" })).toBeVisible();
     expect(screen.getByRole("button", { name: /Cari laptop/ })).toBeEnabled();
   });
 
@@ -73,7 +73,7 @@ describe("ConsultForm", () => {
     expect(screen.getByRole("heading", { name: "Ada preferensi lain?" })).toBeVisible();
 
     await user.click(screen.getByRole("button", { name: "Lihat ringkasan" }));
-    expect(screen.getByRole("heading", { name: "Siap dicari?" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Ringkasan" })).toBeVisible();
     expect(screen.getByText("Rp8.000.000", { selector: "dd" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Cari laptop/ })).toBeEnabled();
   });
@@ -105,7 +105,7 @@ describe("QuickConsult", () => {
 
   it("offers every need as a chip to tick, with the same field name and values as the full form", () => {
     render(<QuickConsult needs={NEEDS} />);
-    const group = screen.getByRole("group", { name: "Untuk apa laptopnya?" });
+    const group = screen.getByRole("group", { name: "Kebutuhan" });
     const boxes = within(group).getAllByRole("checkbox") as HTMLInputElement[];
     expect(boxes.map((box) => box.value)).toEqual(["kuliah-dan-kantor", "pemrograman"]);
     expect(boxes.every((box) => box.name === "kebutuhan" && !box.checked)).toBe(true);

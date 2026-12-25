@@ -29,10 +29,10 @@ describe("ModelPhoto", () => {
     expect(screen.getByRole("img", { name: "ASUS Vivobook" })).toBeInTheDocument();
   });
 
-  it("swaps a photo that fails to load for the drawn laptop, so no broken image or alt text shows", () => {
+  it("swaps a photo that fails to load for the brand logo, so no broken image or alt text shows", () => {
     const { container } = render(<ModelPhoto image={{ url: "/api/media/x.webp", alt: "Foto", is_primary: true }} fallbackAlt="x" />);
     fireEvent.error(screen.getByRole("img", { name: "Foto" }));
     expect(screen.queryByRole("img", { name: "Foto" })).toBeNull();
-    expect(container.querySelector("svg")).not.toBeNull();
+    expect(container.querySelector("[data-missing-photo]")).not.toBeNull();
   });
 });

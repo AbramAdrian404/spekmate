@@ -12,9 +12,9 @@ export function ShopLinks({ model, className }: { model: ModelDetail; className?
   const onlyMarketplace = links.length > 0 && links.every((link) => link.kind === "marketplace");
 
   return (
-    <section className={`card space-y-3 p-5 ${className ?? ""}`} aria-label="Cek barangnya sendiri">
+    <section className={`card space-y-3 pt-4 ${className ?? ""}`} aria-label="Tautan toko">
       <h2 className="font-display text-lg font-semibold">
-        Cek barangnya sendiri
+        Tautan toko
       </h2>
       {model.spec_url ? (
         <a href={model.spec_url} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full justify-center">
@@ -47,8 +47,8 @@ export function ShopLinks({ model, className }: { model: ModelDetail; className?
         </ul>
       ) : null}
       <p className="text-xs leading-snug text-ink-3">
-        {onlyMarketplace ? "Belum ada toko resmi yang kami catat, jadi ini toko di marketplace. Cek penjual dan garansinya. " : null}
-        Harga dan stok bisa sudah berubah sejak dicek. SpekMate tidak mendapat komisi dari tautan ini.
+        {onlyMarketplace ? "Belum ada toko resmi yang tercatat. Cek penjual dan garansinya. " : null}
+        Harga dan stok bisa berubah. Kami tidak dapat komisi dari tautan ini.
       </p>
     </section>
   );

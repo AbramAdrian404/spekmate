@@ -52,7 +52,7 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
       }}
     >
       {count > 1 ? (
-        <div role="group" aria-label="Pilih kebutuhan" className="mb-3 flex flex-wrap gap-x-5">
+        <div role="group" aria-label="Pilih kebutuhan" className="mb-3 flex flex-wrap gap-x-4">
           {slides.map((slide, i) => (
             <button key={slide.need.id} type="button" aria-pressed={i === index} className="hero-tab" data-selected={i === index} onClick={() => go(i, i >= index ? 1 : -1)}>
               {slide.need.short_name}

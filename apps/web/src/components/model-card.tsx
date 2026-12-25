@@ -6,7 +6,7 @@ import { formatRupiahCompact, formatStorage } from "@/lib/format";
 import { CONDITION_LABEL, salesStatusLabel } from "@/lib/labels";
 import { needVisual } from "@/lib/need-visuals";
 import type { ModelSummary, Verdict } from "@/lib/types";
-import { LaptopArt } from "./laptop-art";
+import { MissingPhoto } from "./missing-photo";
 import { ModelPhoto } from "./model-photo";
 import { SpecChip } from "./spec-chip";
 
@@ -47,27 +47,25 @@ export function ModelCard({ model }: { model: ModelSummary }) {
 
   return (
     <li className="@container">
-      <article aria-labelledby={headingId} className="product-card group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface">
-        <Link href={href} tabIndex={-1} aria-hidden="true" className={`product-media relative block aspect-[4/3] ${model.image ? "photo-plate" : "bg-surface-2"}`}>
+      <article aria-labelledby={headingId} className="product-card group relative flex h-full flex-col">
+        <Link href={href} tabIndex={-1} aria-hidden="true" className={`product-media relative block aspect-[16/10] `}>
           {model.image ? (
-            <span className="absolute inset-3 sm:inset-4">
+            <span className="absolute inset-0">
               <ModelPhoto image={model.image} fallbackAlt="" className="size-full" plate={false} sizes="(min-width: 1280px) 22rem, (min-width: 640px) 45vw, 90vw" />
             </span>
           ) : (
-            <span className="grid size-full place-items-center p-6">
-              <LaptopArt tone={needVisual(lead?.need_id ?? "").tone} className="w-4/5 max-w-[15rem]" />
-            </span>
+            <MissingPhoto name={model.name} />
           )}
-          <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          <span className="absolute left-0 top-0 flex flex-wrap gap-1.5">
             {model.conditions.map((condition) => (
-              <span key={condition} className="rounded-md bg-surface px-2 py-0.5 text-xs font-semibold text-ink">
+              <span key={condition} className="rounded-sm bg-surface px-1.5 text-xs font-semibold text-ink">
                 {CONDITION_LABEL[condition]}
               </span>
             ))}
           </span>
         </Link>
 
-        <div className="flex flex-1 flex-col gap-3 p-5">
+        <div className="flex flex-1 flex-col gap-2 pt-3">
           <header className="space-y-1">
             <p className="flex flex-wrap items-center gap-x-2 text-sm text-ink-3">
               {model.brand ? <span className="font-medium text-ink-2">{model.brand}</span> : null}

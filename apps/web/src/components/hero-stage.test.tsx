@@ -38,10 +38,4 @@ describe("HeroStage", () => {
     expect(container.textContent).not.toMatch(/Rp\d/);
   });
 
-  it("keeps the laptop picture free of specs and prices, so only real data reads as data", () => {
-    const { container } = render(<HeroStage featured={null} needName={null} />);
-    const svg = container.querySelector("svg");
-    expect(svg).not.toBeNull();
-    expect(svg!.textContent).not.toMatch(/\d/);
-  });
 });

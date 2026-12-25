@@ -37,12 +37,12 @@ export function SpecGroups({ groups, idPrefix }: { groups: SpecGroup[]; idPrefix
                 </span>
                 {group.title}
               </h4>
-              <dl className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+              <dl className="divide-y divide-line border-y border-line">
                 {group.rows.map((row) => {
                   // A row named like its group ("RAM" under "RAM") would just repeat the heading.
                   const repeatsHeading = row.label === group.title;
                   return (
-                    <div key={row.label} className={cn("grid gap-0.5 px-4 py-3", !repeatsHeading && "@sm:grid-cols-[8.5rem_1fr] @sm:items-baseline @sm:gap-4")}>
+                    <div key={row.label} className={cn("grid gap-0.5 py-3", !repeatsHeading && "@sm:grid-cols-[8.5rem_1fr] @sm:items-baseline @sm:gap-4")}>
                       <dt className={cn("text-sm font-semibold text-ink-2", repeatsHeading && "sr-only")}>{row.label}</dt>
                       <dd className="min-w-0">
                         {row.value !== null ? <span className="font-medium text-ink">{row.value}</span> : <span className="italic text-ink-3">Belum diketahui</span>}

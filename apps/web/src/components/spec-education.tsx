@@ -15,14 +15,13 @@ import type { NeedTone } from "@/lib/need-visuals";
  */
 export function SpecEducation() {
   return (
-    <section aria-labelledby="edukasi-judul" className="space-y-5 border-t border-line-strong pt-8">
+    <section aria-labelledby="edukasi-judul" className="space-y-5 card pt-7">
       <div className="space-y-1.5">
         <h2 id="edukasi-judul" className="text-xl font-semibold sm:text-2xl">
           Belum paham istilahnya?
         </h2>
         <p className="measure text-ink-2">
-          Istilah seperti RAM, SSD, Core i5, dan Ryzen 5 sering membingungkan. Buka salah satu topik di bawah untuk penjelasan
-          singkat tanpa jargon.
+          Penjelasan singkat soal RAM, SSD, dan nama prosesor.
         </p>
       </div>
 
@@ -156,9 +155,8 @@ export function SpecEducation() {
       </div>
 
       <p className="text-sm text-ink-3">
-        Agar tidak perlu menghafal semua nama di atas, SpekMate juga memiliki sistem tingkat 1 sampai 5 untuk prosesor dan
-        grafis, dihitung dari data yang sama untuk semua laptop di database.{" "}
-        <a href="/cara-menilai#tingkat">Lihat cara kami menilai</a>.
+        Di situs ini prosesor dan grafis dikelompokkan jadi tingkat 1 sampai 5.{" "}
+        <a href="/cara-menilai#tingkat">Lihat pembagiannya</a>.
       </p>
     </section>
   );
@@ -178,8 +176,8 @@ function Topic({
   children: ReactNode;
 }) {
   return (
-    <details id={`edukasi-${id}`} className="group scroll-mt-24 rounded-xl border border-line bg-surface">
-      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-surface-2">
+    <details id={`edukasi-${id}`} className="group scroll-mt-24 border-b border-line">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 py-3">
         <span className="tone-chip shrink-0">
           <Icon aria-hidden="true" className="size-7" />
         </span>
@@ -189,14 +187,14 @@ function Topic({
         </span>
         <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-ink-3 transition-transform group-open:rotate-180" />
       </summary>
-      <div className="measure space-y-4 border-t border-line px-4 py-4 sm:px-5">{children}</div>
+      <div className="measure space-y-4 pb-6">{children}</div>
     </details>
   );
 }
 
 function MiniCompare({ title, tone, points }: { title: string; tone: NeedTone; points: string[] }) {
   return (
-    <div className={`tone-${tone} rounded-xl border border-line bg-surface p-4`}>
+    <div className={`tone-${tone} border-t border-line pt-3`}>
       <p className="font-semibold text-ink">{title}</p>
       <ul className="mt-2 space-y-1.5 text-sm text-ink-2">
         {points.map((point) => (
@@ -212,7 +210,7 @@ function MiniCompare({ title, tone, points }: { title: string; tone: NeedTone; p
 
 function ExampleUser({ name, need }: { name: string; need: string }) {
   return (
-    <div className="rounded-xl bg-surface-2 p-3.5">
+    <div className="border-t border-line pt-3">
       <p className="text-sm font-semibold text-ink">{name}</p>
       <p className="mt-0.5 text-sm text-ink-2">{need}</p>
     </div>

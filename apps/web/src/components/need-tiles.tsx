@@ -10,23 +10,23 @@ import type { NeedInfo } from "@/lib/types";
  */
 export function NeedTiles({ needs, coverage }: { needs: NeedInfo[]; coverage: { needId: string; count: number; total: number }[] }) {
   return (
-    <ul className="border-t border-line-strong">
+    <ul>
       {needs.map((need) => {
         const { Icon } = needVisual(need.id);
         const entry = coverage.find((item) => item.needId === need.id);
         const share = entry && entry.total > 0 ? (entry.count / entry.total) * 100 : 0;
         return (
-          <li key={need.id} className="border-b border-line-strong">
+          <li key={need.id}>
             <Link
               href={`/laptop?kebutuhan=${encodeURIComponent(need.id)}`}
-              className="group grid min-h-16 grid-cols-[1.75rem_minmax(0,1fr)_1.25rem] items-center gap-x-4 gap-y-2 py-3.5 text-ink no-underline sm:grid-cols-[1.75rem_11rem_minmax(0,1fr)_auto_1.25rem]"
+              className="group grid min-h-12 grid-cols-[1.75rem_minmax(0,1fr)_1.25rem] items-center gap-x-4 gap-y-2 py-2 text-ink no-underline sm:grid-cols-[1.75rem_11rem_minmax(0,1fr)_auto_1.25rem]"
             >
-              <Icon className="size-7" />
-              <span className="text-lg font-semibold group-hover:underline">{need.short_name}</span>
+              <Icon className="size-6" />
+              <span className="font-semibold group-hover:underline">{need.short_name}</span>
               {entry ? (
                 <>
-                  <span aria-hidden="true" className="order-last col-span-3 h-2.5 bg-surface-2 sm:order-none sm:col-span-1">
-                    <span className="block h-full bg-accent" style={{ width: `${share}%` }} />
+                  <span aria-hidden="true" className="order-last col-span-3 h-2 overflow-hidden rounded-full bg-surface-2 sm:order-none sm:col-span-1">
+                    <span className="block h-full rounded-full bg-accent" style={{ width: `${share}%` }} />
                   </span>
                   <span className="col-start-2 row-start-2 whitespace-nowrap text-ink-2 sm:col-start-auto sm:row-start-auto">
                     <span className="font-bold tabular text-ink">{entry.count}</span> dari {entry.total} laptop cocok
