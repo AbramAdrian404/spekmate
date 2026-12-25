@@ -19,7 +19,7 @@ openpyxl = pytest.importorskip("openpyxl")
 
 WORKBOOK = Path(__file__).resolve().parents[3] / "data" / "source" / "data-laptop.xlsx"
 STATUS_COLS = ["K", "L", "M", "N", "O", "P"]
-FIRST_ROW, LAST_ROW = 5, 304
+FIRST_ROW = 5
 
 
 @pytest.fixture(scope="module")
@@ -41,7 +41,7 @@ def test_engine_matches_spreadsheet(sheet):
 
     compared = 0
     problems: list[str] = []
-    for r in range(FIRST_ROW, LAST_ROW + 1):
+    for r in range(FIRST_ROW, sheet.max_row + 1):
         variant_id = _blank(sheet[f"A{r}"].value)
         if variant_id == "":
             continue

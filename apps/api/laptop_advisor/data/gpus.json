@@ -401,5 +401,57 @@
     "plain": "Grafis bawaan cukup untuk menonton video dan kerja kantor, tapi tidak untuk game berat.",
     "source": "https://www.notebookcheck.net/i3-1215U-vs-i5-1334U-vs-i5-1240U_14098_14918_14108.247596.0.html",
     "checked_on": "2026-12-25"
+  },
+  {
+    "name": "Intel UHD Graphics (Jasper Lake, 16 EU)",
+    "maker": "Intel",
+    "kind": "bawaan",
+    "architecture": "Gen11",
+    "year": 2021,
+    "vram_gb": 0,
+    "tier": 1,
+    "tier_reason": "Hanya 16 unit eksekusi (EU) sampai 750 MHz, kelas paling dasar seperti UHD 600 (tingkat 1).",
+    "plain": "Grafis bawaan paling dasar: cukup untuk tampilan, dokumen, dan video biasa.",
+    "source": "https://www.notebookcheck.net/Intel-Celeron-N4500-Processor-Benchmarks-and-Specs.514524.0.html",
+    "checked_on": "2026-12-25"
+  },
+  {
+    "name": "AMD Radeon 660M",
+    "maker": "AMD",
+    "kind": "bawaan",
+    "architecture": "RDNA 2",
+    "year": 2022,
+    "vram_gb": 0,
+    "tier": 2,
+    "tier_reason": "Grafis bawaan dengan 6 unit hitung sampai 1.900 MHz. Kuat untuk ukuran bawaan, tetapi di bawah Radeon 780M (tingkat 2) dan memakai RAM biasa.",
+    "plain": "Grafis bawaan yang cukup kuat untuk video, desain ringan, dan game ringan.",
+    "source": "https://www.notebookcheck.net/AMD-Ryzen-5-7535HS-Processor-Benchmarks-and-Specs.681414.0.html",
+    "checked_on": "2026-12-25"
+  },
+  {
+    "name": "Intel Graphics (Wildcat Lake, 1 inti Xe3)",
+    "maker": "Intel",
+    "kind": "bawaan",
+    "architecture": "Xe3",
+    "year": 2026,
+    "vram_gb": 0,
+    "tier": 1,
+    "tier_reason": "Hanya 1 inti Xe3 (16 EU) sampai 2.300 MHz. Rancangannya baru, tetapi ukurannya paling kecil di keluarganya, jadi ditaruh di tingkat 1 seperti Radeon 610M yang juga kecil.",
+    "plain": "Grafis bawaan kecil: cukup untuk tampilan, dokumen, dan video; game hanya yang sangat ringan.",
+    "source": "https://www.notebookcheck.net/Intel-Core-3-304-Processor-Benchmarks-and-Specs.1274070.0.html",
+    "checked_on": "2026-12-25"
+  },
+  {
+    "name": "Intel Graphics (Meteor Lake-U)",
+    "maker": "Intel",
+    "kind": "bawaan",
+    "architecture": "Xe-LPG",
+    "year": 2023,
+    "vram_gb": 0,
+    "tier": 2,
+    "tier_reason": "Grafis bawaan yang menurut Notebookcheck sedikit di bawah Iris Xe 96 EU (tingkat 2). Jumlah intinya ditulis berbeda (3 atau 4) antar sumber, jadi tidak ditulis di nama.",
+    "plain": "Grafis bawaan yang cukup untuk video, desain ringan, dan game ringan.",
+    "source": "https://www.notebookcheck.net/Intel-Core-Ultra-5-115U-Processor-Benchmarks-and-Specs.926773.0.html",
+    "checked_on": "2026-12-25"
   }
 ]
