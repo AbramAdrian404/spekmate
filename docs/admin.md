@@ -105,6 +105,10 @@ mengubah atau menghapus data yang sudah ada (kecuali `--update-existing`, yang m
 nilai (kosong tetap kosong), dan seluruhnya satu transaksi: selesai penuh atau tidak sama sekali. Baris yang nilainya
 di luar aturan tetap disimpan dan dicantumkan di bagian "perlu dicek".
 
+Harga yang sudah diganti atau dihapus admin tidak dimasukkan lagi oleh impor ulang, karena skripnya mengenali harga itu
+dari riwayat harga. Pengecualiannya harga yang diubah sebelum riwayat ada: nilai lamanya tidak pernah tercatat, jadi
+impor ulang masih bisa memasukkannya.
+
 ## Riwayat harga
 
 `prices` berisi harga terkini, jadi barisnya bisa diubah dan dihapus. `price_history` menyimpan semua harga yang pernah

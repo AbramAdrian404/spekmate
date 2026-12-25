@@ -90,6 +90,39 @@ def test_an_import_records_every_price_with_its_own_date(admin):
     assert rows(admin) == before
 
 
+def reimport(admin: Admin, raw: dict | None = None, **options):
+    with admin.app.state.db.begin() as conn:
+        return importer.import_dataset(conn, raw or load_raw(), **options)
+
+
+@pytest.mark.parametrize("update_existing", [False, True])
+def test_a_reimport_does_not_bring_back_replaced_or_deleted_prices(admin, update_existing):
+    body = form(admin)
+    first = body["variants"][0]["prices"]
+    first[0].update(low=7_000_000, high=7_000_000, mid=7_000_000, checked_on="2026-12-20")
+    first.pop()
+    save(admin, body)
+    before = rows(admin), content(rows(admin, prices))
+    assert reimport(admin, update_existing=update_existing).tables["prices"].added == 0
+    assert (rows(admin), content(rows(admin, prices))) == before
+
+
+def test_a_reimport_still_adds_a_price_that_is_new_in_the_spreadsheet(admin):
+    raw = load_raw()
+    raw["prices"] = [*raw["prices"], {**raw["prices"][0], "checked_on": "2026-12-20"}]
+    assert reimport(admin, raw).tables["prices"].added == 1
+    assert reimport(admin, raw).tables["prices"].added == 0
+
+
+def test_a_laptop_that_was_deleted_and_imported_again_has_its_prices(admin):
+    before = content(rows(admin, prices))
+    admin.delete(f"/api/admin/models/{MODEL}")
+    admin.delete(f"/api/admin/models/{MODEL}", params={"permanent": "true"})
+    assert content(rows(admin, prices)) != before
+    reimport(admin)
+    assert content(rows(admin, prices)) == before
+
+
 def test_a_dry_run_leaves_no_history(url, tmp_path):
     app = build(url, tmp_path)
     importer.run_import(app.state.db, load_raw(), dry_run=True)
