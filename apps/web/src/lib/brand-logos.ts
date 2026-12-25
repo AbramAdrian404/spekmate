@@ -1,5 +1,6 @@
 /**
- * The brands whose official logo file is in public/brands, named by slug: "asus" means public/brands/asus.svg.
+ * The brands whose official logo file is in public/brands, named by slug: "asus" means public/brands/asus.svg
+ * (or .png, see PNG_BRAND_LOGOS).
  *
  * The logos are not drawn or generated here. Each file is the brand's own artwork as published on Wikimedia Commons
  * (public domain as artwork; the marks stay trademarks of their owners), copied byte for byte or, for ASUS, with
@@ -9,14 +10,14 @@
 export const BRAND_LOGOS: ReadonlySet<string> = new Set<string>(["acer", "advan", "apple", "asus", "axioo", "dell", "hp", "infinix", "lenovo", "msi"]);
 
 /**
- * Logos served from their source rather than from public/brands, for brands with no vector file:
- * - Advan: the public-domain PNG on Wikimedia Commons (2818x375 original; the 960 px rendition is plenty for a tile).
- * - Axioo: the logo file on Axioo's own site. It is the only official one published and it is small (149x34), so the
- *   tile shows it at its own size instead of stretching it.
+ * Logos kept as PNG because no official vector file is published:
+ * - Advan: the public-domain file on Wikimedia Commons, 960 px wide.
+ * - Axioo: the logo file from Axioo's own site. It is small (149x34), so the tile shows it at its own size instead of
+ *   stretching it.
  */
-export const REMOTE_BRAND_LOGOS: Readonly<Record<string, { src: string; maxHeight?: number }>> = {
-  advan: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Advan_%282024%29.png/960px-Advan_%282024%29.png" },
-  axioo: { src: "https://axiooworld.com/img/logo.png", maxHeight: 34 },
+export const PNG_BRAND_LOGOS: Readonly<Record<string, { maxHeight?: number }>> = {
+  advan: {},
+  axioo: { maxHeight: 34 },
 };
 
 /**
@@ -25,7 +26,7 @@ export const REMOTE_BRAND_LOGOS: Readonly<Record<string, { src: string; maxHeigh
  */
 export const BRAND_COLORS: Readonly<Record<string, string>> = {
   acer: "#83b81a",
-  advan: "#e30613",
+  advan: "#fa008a",
   apple: "#8e8e93",
   asus: "#00539b",
   axioo: "#1d4ed8",

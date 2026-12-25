@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from functools import lru_cache
 from typing import Any
 
-from . import __version__, engine, texts
+from . import __version__, engine, portability, texts
 from . import schemas as S
 from .store import Dataset, Need, Row, get_dataset
 
@@ -95,6 +95,10 @@ class Catalog:
         lookup does."""
         return engine.assess_combined(self.ds, v, need_ids)
 
+    def portability(self, v: Row) -> S.PortabilityOut:
+        p = portability.assess(v, self.ds.model(v["model_id"]) if v.get("model_id") else None)
+        return S.PortabilityOut(verdict=p.verdict, label=p.label, reason=p.reason, criteria=self.criteria_out(p))
+
     def warnings(self, v: Row) -> list[engine.GeneralWarning]:
         return self._warnings[v["id"].lower()]
 
@@ -163,7 +167,7 @@ class Catalog:
             battery_warranty_months=v.get("battery_warranty_months"),
         )
 
-    def criteria_out(self, a: engine.Assessment) -> list[S.CriterionOut]:
+    def criteria_out(self, a: engine.Assessment | portability.Portability) -> list[S.CriterionOut]:
         return [
             S.CriterionOut(key=c.key, label=c.label, status=c.status, status_label=engine.STATUS_LABELS[c.status],
                            value_text=c.value_text, minimum_text=c.minimum_text, comfortable_text=c.comfortable_text)
@@ -203,6 +207,7 @@ class Catalog:
             upgrade_source=v.get("upgrade_source"), editor_note=v.get("editor_note"),
             available_new=_clean(v.get("available_new")), available_used=_clean(v.get("available_used")),
             assessments=[self.assessment_out(a) for a in self.assessments(v)],
+            portability=self.portability(v),
             warnings=[S.WarningOut(code=w.code, text=w.text) for w in self.warnings(v)],
             price_summaries=self.price_summaries(v), prices=self.price_observations(v))
 
@@ -219,7 +224,7 @@ class Catalog:
                                 source_name=img.get("source_name"), source_url=img.get("source_url"))
                 for img in self.ds.images_of(model["id"])]
 
-    def _highlights(self, variants: list[Row]) -> S.SpecHighlights:
+    def _highlights(self, model: Row, variants: list[Row]) -> S.SpecHighlights:
         cpus: dict[str, S.PartBrief] = {}
         gpus: dict[str, S.PartBrief] = {}
         ram: set[float] = set()
@@ -235,9 +240,15 @@ class Catalog:
                 ram.add(specs.ram.gb)
             if specs.storage.gb:
                 storage.add(specs.storage.gb)
+        weights = [v["weight_kg"] for v in variants if texts.is_number(v.get("weight_kg"))]
+        batteries = [v["battery_wh"] for v in variants if texts.is_number(v.get("battery_wh"))]
+        carry = [portability.assess(v, model).verdict for v in variants]
         best_first = lambda p: (-(p.tier or 0), p.name)  # noqa: E731
         return S.SpecHighlights(cpus=sorted(cpus.values(), key=best_first), gpus=sorted(gpus.values(), key=best_first),
-                                ram_gb=sorted(ram), storage_gb=sorted(storage))
+                                ram_gb=sorted(ram), storage_gb=sorted(storage),
+                                weight_kg=min(weights, default=None), battery_wh=max(batteries, default=None),
+                                screen_inches=model.get("screen_inches"),
+                                portability=min(carry, key=lambda x: engine.VERDICT_RANK[x], default=None))
 
     def model_summary(self, model: Row) -> S.ModelSummaryOut:
         variants = self.ds.variants_of(model["id"])
@@ -252,7 +263,7 @@ class Catalog:
             best.append(S.NeedVerdictOut(need_id=need.id, short_name=texts.need_short_name(need.id, need.name),
                                          verdict=top, verdict_label=engine.VERDICT_LABELS[top]))  # type: ignore[arg-type]
         photos = self.images(model)
-        highlights = self._highlights(variants)
+        highlights = self._highlights(model, variants)
         return S.ModelSummaryOut(
             id=model["id"], brand=model.get("brand"), series=model.get("series"), name=self.model_name(model),
             year=model.get("year"), sales_status=_clean(model.get("sales_status")), summary=model.get("summary"),
@@ -344,6 +355,11 @@ class Catalog:
             warnings=[S.WarningRuleOut(**w) for w in rules["warnings"]],
             tiers=[S.TierOut(**t) for t in rules["tiers"]],
             not_scored=[S.NotScoredOut(**n) for n in rules["not_scored"]],
+            portability=S.PortabilityRulesOut(note=portability.NOTE, criteria=[
+                S.CriterionRuleOut(key=r.key, label=r.label, unit=r.unit, assessed=True,
+                                   minimum_text=portability.limit_text(r, r.limit),
+                                   comfortable_text=portability.limit_text(r, r.comfortable), reason=r.reason)
+                for r in portability.RULES]),
             ranking_steps=list(texts.RANKING_STEPS), multi_need_note=texts.MULTI_NEED_NOTE)
 
 

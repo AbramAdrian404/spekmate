@@ -212,6 +212,7 @@ class VariantOut(BaseModel):
     available_new: str | None = None
     available_used: str | None = None
     assessments: list[AssessmentOut]
+    portability: PortabilityOut
     warnings: list[WarningOut]
     price_summaries: list[PriceSummaryOut]
     prices: list[PriceObservationOut]
@@ -232,6 +233,15 @@ class ModelImageOut(BaseModel):
     source_url: str | None = Field(None, description="The page the photo was found on.")
 
 
+class PortabilityOut(BaseModel):
+    """How easy it is to carry every day. Stands next to the verdicts per need and never changes them."""
+
+    verdict: VerdictCode
+    label: str = Field(description="E.g. 'Enak dibawa tiap hari'.")
+    reason: str
+    criteria: list[CriterionOut] = Field(description="Weight, battery capacity and screen size.")
+
+
 class PartBrief(BaseModel):
     """A processor or graphics chip as the catalog card shows it: the name and, when known, its 1-5 tier."""
     name: str
@@ -245,6 +255,10 @@ class SpecHighlights(BaseModel):
     gpus: list[PartBrief] = Field(default=[], description="Distinct graphics chips, best tier first.")
     ram_gb: list[Number] = Field(default=[], description="Distinct RAM sizes, ascending.")
     storage_gb: list[Number] = Field(default=[], description="Distinct storage sizes, ascending.")
+    weight_kg: Number | None = Field(None, description="Lightest configuration, when known.")
+    battery_wh: Number | None = Field(None, description="Largest battery, when known.")
+    screen_inches: Number | None = None
+    portability: VerdictCode | None = Field(None, description="Best everyday-carry verdict among the configurations.")
 
 
 class ModelSummaryOut(BaseModel):
@@ -299,6 +313,7 @@ class RecommendationRequest(BaseModel):
     budget_max: int = Field(gt=0, le=1_000_000_000, description="Maximum budget in rupiah.")
     storage_min_gb: int | None = Field(None, ge=0, le=16000, description="Smallest storage wanted, in GB.")
     condition: ConditionFilter = "semua"
+    portable: bool = Field(False, description="Carried around a lot: easier-to-carry laptops go first among equals.")
     limit: int = Field(5, ge=1, le=10)
 
 
@@ -332,6 +347,7 @@ class RecommendationItem(BaseModel):
                     "'nyaman' entries are this laptop's strengths for the combination, 'kurang' its weak points.")
     need_fit: list[NeedVerdictOut] = Field(
         description="How this laptop scores on each requested need on its own, before combining them.")
+    portability: PortabilityOut
     warnings: list[WarningOut]
     upgrade: UpgradeBrief
     storage_note: str | None = Field(None, description="Set when storage is below the request but can be replaced.")
@@ -407,6 +423,11 @@ class NotScoredOut(BaseModel):
     reason: str | None = None
 
 
+class PortabilityRulesOut(BaseModel):
+    criteria: list[CriterionRuleOut]
+    note: str
+
+
 class MethodologyOut(BaseModel):
     data_last_checked: date | None = None
     statuses: list[MeaningOut]
@@ -417,4 +438,5 @@ class MethodologyOut(BaseModel):
     tiers: list[TierOut]
     not_scored: list[NotScoredOut]
     ranking_steps: list[str]
+    portability: PortabilityRulesOut = Field(description="Limits for everyday carry; separate from the needs.")
     multi_need_note: str = Field(description="How several needs picked at once are combined into one set of limits.")

@@ -63,7 +63,7 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
           ) : (
             <p className="flex items-center gap-2 text-sm font-semibold text-ink">
               <Tag className="size-4 text-accent" />
-              Harga bertanggal, ada sumbernya
+              Harga acuan
             </p>
           )}
         </div>
@@ -83,7 +83,7 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
           ) : (
             <p className="flex items-center gap-2 text-sm font-semibold text-ink">
               <ListChecks className="size-4 text-accent" />
-              Aturan penilaian terbuka
+              Hasil penilaian
             </p>
           )}
         </div>

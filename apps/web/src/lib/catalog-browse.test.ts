@@ -21,7 +21,7 @@ const cheap = model({
   year: 2022,
   price_ranges: [{ condition: "baru", low: 5_000_000, high: 6_000_000 }],
   best_verdicts: [{ need_id: "kuliah", short_name: "Kuliah", verdict: "cocok", verdict_label: "Cocok" }],
-  highlights: { cpus: [{ name: "AMD Ryzen 3 7320U", tier: 2 }], gpus: [{ name: "Radeon", tier: 1, kind: "bawaan" }], ram_gb: [8], storage_gb: [256] },
+  highlights: { cpus: [{ name: "AMD Ryzen 3 7320U", tier: 2 }], gpus: [{ name: "AMD Radeon 610M", tier: 1, kind: "bawaan" }], ram_gb: [8], storage_gb: [256] },
 });
 const gamer = model({
   id: "gamer",
@@ -33,8 +33,12 @@ const gamer = model({
     { condition: "bekas", low: 11_000_000, high: 12_000_000 },
   ],
   best_verdicts: [{ need_id: "game", short_name: "Game", verdict: "bisa_dengan_catatan", verdict_label: "Bisa" }],
-  highlights: { cpus: [{ name: "Intel Core i7", tier: 4 }], gpus: [{ name: "RTX", tier: 3, kind: "terpisah" }], ram_gb: [16, 32], storage_gb: [512] },
+  highlights: { cpus: [{ name: "Intel Core i7", tier: 4 }], gpus: [{ name: "NVIDIA GeForce RTX 5050 Laptop", tier: 3, kind: "terpisah" }], ram_gb: [16, 32], storage_gb: [512] },
 });
+const empty = { cpus: [], gpus: [], ram_gb: [], storage_gb: [] };
+const small = model({ id: "kecil", highlights: { ...empty, screen_inches: 14, weight_kg: 1.3, portability: "cocok" } });
+const big = model({ id: "besar", highlights: { ...empty, screen_inches: 15.6, weight_kg: 2.4, portability: "kurang_cocok" } });
+const unknown = model({ id: "kosong", highlights: { ...empty, portability: "data_belum_lengkap" } });
 const nameless = model({ id: "tanpa-harga", brand: "Axioo", highlights: { cpus: [], gpus: [], ram_gb: [], storage_gb: [] } });
 const all = [gamer, nameless, cheap];
 const ids = (state: Partial<typeof EMPTY_STATE>) => browse(all, { ...EMPTY_STATE, ...state }).map((m) => m.id);
@@ -48,13 +52,13 @@ describe("parseBrowse and browseQuery", () => {
   });
 
   it("ignores values it does not know", () => {
-    const state = parseBrowse({ kebutuhan: "main", kondisi: "rusak", maks: "-4", ram: "abc", gpu: "ajaib", urut: "acak" }, ["game"]);
+    const state = parseBrowse({ kebutuhan: "main", kondisi: "rusak", maks: "-4", ram: "abc", gpu: "bawaan", urut: "acak" }, ["game"]);
     expect(state).toEqual(EMPTY_STATE);
   });
 
   it("counts the active filters", () => {
     expect(activeCount(EMPTY_STATE)).toBe(0);
-    expect(activeCount({ ...EMPTY_STATE, q: "a", maxPrice: 1, gpu: "bawaan" })).toBe(3);
+    expect(activeCount({ ...EMPTY_STATE, q: "a", maxPrice: 1, gpus: ["AMD Radeon"] })).toBe(3);
   });
 });
 
@@ -74,8 +78,13 @@ describe("filters", () => {
   it("filters by RAM reached, processor maker and graphics kind", () => {
     expect(ids({ minRam: 16 })).toEqual(["gamer"]);
     expect(ids({ makers: ["AMD"] })).toEqual(["murah"]);
-    expect(ids({ gpu: "terpisah" })).toEqual(["gamer"]);
-    expect(ids({ gpu: "bawaan" })).toEqual(["murah"]);
+    expect(ids({ gpus: ["GeForce RTX"] })).toEqual(["gamer"]);
+    expect(ids({ gpus: ["AMD Radeon"] })).toEqual(["murah"]);
+    expect(browse([small, big, unknown], { ...EMPTY_STATE, screen: "14" }).map((m) => m.id)).toEqual(["kecil"]);
+    expect(browse([small, big, unknown], { ...EMPTY_STATE, screen: "15" }).map((m) => m.id)).toEqual(["besar"]);
+    expect(browse([small, big, unknown], { ...EMPTY_STATE, carry: true }).map((m) => m.id)).toEqual(["kecil"]);
+    expect(browse([big, unknown, small], { ...EMPTY_STATE, sort: "ringan" }).map((m) => m.id)).toEqual(["kecil", "besar", "kosong"]);
+    expect(ids({ q: "rtx 5050" })).toEqual(["gamer"]);
   });
 
   it("searches name and summary words", () => {

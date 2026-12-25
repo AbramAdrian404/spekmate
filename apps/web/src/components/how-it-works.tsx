@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { ChatIcon, TargetIcon, WalletIcon } from "./icons/spek-icons";
 
 /**
@@ -9,19 +8,19 @@ import { ChatIcon, TargetIcon, WalletIcon } from "./icons/spek-icons";
 const STEPS = [
   {
     title: "Pilih kebutuhan",
-    text: "Kuliah, desain, pemrograman, atau game. Boleh lebih dari satu.",
+    text: "Boleh lebih dari satu.",
     Icon: TargetIcon,
     tone: "blue",
   },
   {
     title: "Isi anggaran",
-    text: "Tulis angkanya saja, misalnya 8.000.000, atau geser slidernya.",
+    text: "Batas paling tinggi yang mau dikeluarkan.",
     Icon: WalletIcon,
     tone: "violet",
   },
   {
     title: "Baca alasannya",
-    text: "Tiap laptop disertai apa yang sudah nyaman, apa yang pas-pasan, dan apa yang perlu diketahui.",
+    text: "Tiap laptop ada keterangan bagian mana yang cukup dan mana yang kurang.",
     Icon: ChatIcon,
     tone: "mint",
   },
@@ -31,25 +30,16 @@ export function HowItWorks() {
   return (
     <section id="cara-kerja" aria-labelledby="cara-kerja-judul" className="steps-section relative overflow-hidden py-20 sm:py-28">
       <div className="container-page relative">
-        <h2 id="cara-kerja-judul" className="reveal section-title">
-          Cara kerjanya.
+        <h2 id="cara-kerja-judul" className="section-title">
+          Cara kerjanya
         </h2>
-        <p className="reveal section-lead" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
-          Tiga langkah, tanpa mendaftar akun.
-        </p>
 
         <ol className="steps-podium mt-16 grid items-end gap-6 lg:grid-cols-3 lg:gap-5">
           {STEPS.map(({ title, text, Icon, tone }, index) => (
             <li
               key={title}
-              className={`tone-${tone} reveal step-card relative`}
+              className={`tone-${tone} step-card relative`}
               data-step={index + 1}
-              style={
-                {
-                  "--reveal-delay": `${index * 110}ms`,
-                  "--float-delay": `${index * -1.3}s`,
-                } as CSSProperties
-              }
             >
               <span aria-hidden="true" className="step-number">
                 {index + 1}

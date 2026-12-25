@@ -6,14 +6,14 @@ import { MobileMenu } from "./mobile-menu";
 import { isCurrent } from "./nav-links";
 
 let path = "/laptop";
-vi.mock("next/navigation", () => ({ usePathname: () => path }));
+vi.mock("next/navigation", () => ({ usePathname: () => path, useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("next/form", () => ({ default: (props: React.ComponentProps<"form">) => <form {...props} /> }));
 vi.mock("next/link", () => ({ default: ({ href, ...rest }: React.ComponentProps<"a"> & { href: string }) => <a href={href} {...rest} /> }));
 
 describe("MobileMenu", () => {
   it("is closed to begin with: the button says so and the sheet is hidden", () => {
     path = "/laptop";
-    render(<MobileMenu />);
+    render(<MobileMenu entries={[]} />);
     const button = screen.getByRole("button", { name: "Buka menu" });
     expect(button).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByRole("link", { name: "Beranda" })).toBeNull();
@@ -24,7 +24,7 @@ describe("MobileMenu", () => {
     render(
       <div>
         <p>di luar</p>
-        <MobileMenu />
+        <MobileMenu entries={[]} />
       </div>,
     );
     const user = userEvent.setup();
@@ -51,7 +51,7 @@ describe("MobileMenu", () => {
 
   it("marks the current page, and only that one", async () => {
     path = "/laptop/asus-m1405ya";
-    render(<MobileMenu />);
+    render(<MobileMenu entries={[]} />);
     await userEvent.click(screen.getByRole("button", { name: "Buka menu" }));
     const current = screen.getAllByRole("link").filter((a) => a.getAttribute("aria-current") === "page");
     expect(current.map((a) => a.textContent)).toEqual(["Daftar laptop"]);

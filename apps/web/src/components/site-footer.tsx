@@ -26,13 +26,11 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
         <div className="grid gap-8 py-10 sm:grid-cols-2 md:grid-cols-[1.2fr_0.8fr_0.8fr_0.9fr]">
           <div className="space-y-3">
             <p className="measure text-sm text-ink-2">
-              Rekomendasi dipilih dari database kami sendiri, bukan dari seluruh pasar, dan database ini masih kecil. Harga dan stok
-              berubah. Periksa kembali di toko sebelum membeli.
+              Harga dan stok bisa berubah. Cek lagi di toko sebelum beli.
             </p>
             {meta ? (
               <p className="text-sm text-ink-3">
-                Isi database: {meta.counts.models} model, {meta.counts.variants} konfigurasi, {meta.counts.prices} catatan
-                harga.
+                {meta.counts.models} model, {meta.counts.variants} konfigurasi, {meta.counts.prices} harga.
                 {checked ? <> Terakhir dicek {checked}.</> : null}
               </p>
             ) : (

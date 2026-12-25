@@ -22,7 +22,7 @@ export default async function KonsultasiPage({ searchParams }: { searchParams: P
   if (!needs.ok) {
     return (
       <>
-        <PageHeader title="Temukan laptop yang pas" />
+        <PageHeader title="Temukan laptop" />
         <div className="container-page py-10">
           <ApiProblem error={needs.error} retryHref="/konsultasi" />
         </div>
@@ -35,8 +35,8 @@ export default async function KonsultasiPage({ searchParams }: { searchParams: P
 
   return (
     <>
-      <PageHeader title="Temukan laptop yang pas">
-        <p>Empat langkah singkat. Hasilnya lengkap dengan alasan, harga bertanggal, dan jujur soal upgrade RAM dan SSD.</p>
+      <PageHeader title="Temukan laptop">
+        <p>Isi kebutuhan dan anggaran. Pertanyaan lainnya boleh dilewati.</p>
       </PageHeader>
 
       <div className="container-page py-8 sm:py-10">

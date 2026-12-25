@@ -1,7 +1,6 @@
 import { ArrowRight, CircleCheck } from "lucide-react";
 import { RamIcon as MemoryStick, StorageIcon as HardDrive, StoreIcon as Store } from "./icons/spek-icons";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { formatDate, formatRupiah, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL, priceFitLabel, sentenceCase } from "@/lib/labels";
 import type { ConditionFilter, Recommendation } from "@/lib/types";
@@ -33,31 +32,30 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
       <div className="container-page">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <h2 id="contoh-judul" className="reveal section-title">
-              Contoh hasil rekomendasi.
+            <h2 id="contoh-judul" className="section-title">
+              Contoh hasil
             </h2>
-            <p className="reveal section-lead" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
-              Bukan tampilan rekaan. Ini jawaban sungguhan dari database untuk satu pertanyaan contoh.
+            <p className="section-lead">
+              Tiga teratas dari satu pencarian.
             </p>
           </div>
           <p
-            className="reveal tag w-fit max-w-full self-start !rounded-2xl py-2 text-[0.8rem] lg:max-w-sm lg:self-end"
-            style={{ "--reveal-delay": "140ms" } as CSSProperties}
+            className="tag w-fit max-w-full self-start !rounded-2xl py-2 text-[0.8rem] lg:max-w-sm lg:self-end"
           >
             <span>
-              <span className="font-semibold text-ink">Contoh nyata:</span> {needName.toLowerCase()}{condition && condition !== "semua" ? `, laptop ${condition}` : null}, anggaran {formatRupiah(budget)}
-              {checkedText ? `, data dicek ${checkedText}` : null}
+              <span className="font-semibold text-ink">Pencarian:</span> {needName.toLowerCase()}{condition && condition !== "semua" ? `, laptop ${condition}` : null}, anggaran {formatRupiah(budget)}
+              {checkedText ? `, harga dicek ${checkedText}` : null}
             </span>
           </p>
         </div>
 
         <ul className="mt-10 grid gap-5 lg:grid-cols-3">
-          {results.map((item, index) => {
+          {results.map((item) => {
             const href = `/laptop/${encodeURIComponent(item.model_id)}#${encodeURIComponent(item.variant_id)}`;
             const assessed = item.criteria.filter((criterion) => criterion.status !== "tidak_dinilai");
             const headingId = `contoh-${item.rank}`;
             return (
-              <li key={item.variant_id} className="reveal flex" style={{ "--reveal-delay": `${index * 110}ms` } as CSSProperties}>
+              <li key={item.variant_id} className="flex">
                 <article
                   aria-labelledby={headingId}
                   data-verdict={item.verdict}
@@ -142,7 +140,7 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
                       </p>
                     </div>
                     <Link href={href} className="btn btn-secondary w-full">
-                      Lihat alasan lengkapnya
+                      Lihat detail
                       <ArrowRight aria-hidden="true" className="size-4" />
                     </Link>
                   </div>
@@ -152,12 +150,12 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
           })}
         </ul>
 
-        <div className="reveal mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
+        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="measure text-sm text-ink-2">
-            Dihitung dengan aturan yang sama seperti di halaman Temukan laptop. Harga berubah dan stok berbeda-beda. Periksa kembali di toko sebelum membeli.
+            Harga dan stok bisa berubah. Cek lagi di toko sebelum beli.
           </p>
           <a href="#mulai" className="btn btn-primary shrink-0">
-            Coba dengan kebutuhan sendiri
+            Cari dengan kebutuhan lain
             <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>

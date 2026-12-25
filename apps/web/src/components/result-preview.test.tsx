@@ -20,13 +20,13 @@ const RESULTS = [
 describe("ResultPreview", () => {
   it("says plainly that this is a real sample question run on the database, with its budget and date", () => {
     render(<ResultPreview results={RESULTS} needName="Kuliah dan kantor" budget={9_000_000} checked="2026-10-08" />);
-    expect(screen.getByRole("heading", { name: "Contoh hasil rekomendasi." })).toBeInTheDocument();
-    expect(screen.getByText(/Contoh nyata:/).closest("p")).toHaveTextContent("Contoh nyata: kuliah dan kantor, anggaran Rp9.000.000, data dicek 8 Okt 2026");
+    expect(screen.getByRole("heading", { name: "Contoh hasil" })).toBeInTheDocument();
+    expect(screen.getByText(/Pencarian:/).closest("p")).toHaveTextContent("Pencarian: kuliah dan kantor, anggaran Rp9.000.000, harga dicek 8 Okt 2026");
   });
 
   it("says when the sample was asked for new laptops only", () => {
     render(<ResultPreview results={RESULTS} needName="Kuliah dan kantor" budget={9_000_000} condition="baru" checked={null} />);
-    expect(screen.getByText(/Contoh nyata:/).closest("p")).toHaveTextContent("Contoh nyata: kuliah dan kantor, laptop baru, anggaran Rp9.000.000");
+    expect(screen.getByText(/Pencarian:/).closest("p")).toHaveTextContent("Pencarian: kuliah dan kantor, laptop baru, anggaran Rp9.000.000");
   });
 
   it("shows one card per result, each linking to that laptop's own page", () => {
@@ -57,6 +57,6 @@ describe("ResultPreview", () => {
 
   it("offers to try the form with the visitor's own needs", () => {
     render(<ResultPreview results={RESULTS} needName="Kuliah dan kantor" budget={9_000_000} checked={null} />);
-    expect(screen.getByRole("link", { name: /Coba dengan kebutuhan sendiri/ })).toHaveAttribute("href", "#mulai");
+    expect(screen.getByRole("link", { name: /Cari dengan kebutuhan lain/ })).toHaveAttribute("href", "#mulai");
   });
 });

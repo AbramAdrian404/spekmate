@@ -1,6 +1,17 @@
 /** Small, readable stand-ins for API answers. Tests change only the fields they care about. */
 import type { Assessment, ModelSummary, NeedInfo, Recommendation } from "@/lib/types";
 
+export const PORTABILITY: Recommendation["portability"] = {
+  verdict: "cocok",
+  label: "Enak dibawa tiap hari",
+  reason: "Bobot 1,4 kg, baterai 50 Wh, ukuran layar 14 inci.",
+  criteria: [
+    { key: "weight", label: "Bobot", status: "nyaman", status_label: "Nyaman", value_text: "1,4 kg" },
+    { key: "battery", label: "Baterai", status: "nyaman", status_label: "Nyaman", value_text: "50 Wh" },
+    { key: "screen", label: "Ukuran layar", status: "nyaman", status_label: "Nyaman", value_text: "14 inci" },
+  ],
+};
+
 export function recommendation(overrides: Partial<Recommendation> = {}): Recommendation {
   return {
     rank: 1,
@@ -19,6 +30,7 @@ export function recommendation(overrides: Partial<Recommendation> = {}): Recomme
       { key: "ram", label: "RAM", status: "nyaman", status_label: "Nyaman", value_text: "16 GB", minimum_text: "8 GB", comfortable_text: "16 GB" },
     ],
     need_fit: [{ need_id: "pemrograman", short_name: "Pemrograman", verdict: "cocok", verdict_label: "Cocok" }],
+    portability: PORTABILITY,
     warnings: [],
     upgrade: {
       ram: { label: "Sebagian menempel, sebagian lewat slot", note: "sebagian menempel, sudah di batas maksimal 16 GB" },

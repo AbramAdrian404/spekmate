@@ -2,9 +2,9 @@
 
 Folder ini berisi logo resmi merek laptop untuk bagian "Jelajahi menurut merek" di beranda.
 
-Logo tidak digambar atau dibuat ulang di proyek ini. Setiap berkas adalah karya resmi merek itu seperti yang
-dipublikasikan di Wikimedia Commons. Sebagai karya, logo-logo ini berstatus domain publik di sana, tetapi tetap merek
-dagang pemiliknya. Logo di sini hanya dipakai untuk menunjuk merek yang modelnya ada di database.
+Logo tidak digambar atau dibuat ulang di proyek ini. Kecuali Axioo, setiap berkas adalah karya resmi merek itu
+seperti yang dipublikasikan di Wikimedia Commons, dan berstatus domain publik di sana. Semuanya tetap merek dagang
+pemiliknya. Logo di sini hanya dipakai untuk menunjuk merek yang modelnya ada di database.
 
 | Berkas | Sumber |
 | --- | --- |
@@ -16,10 +16,10 @@ dagang pemiliknya. Logo di sini hanya dipakai untuk menunjuk merek yang modelnya
 | `infinix.svg` | https://commons.wikimedia.org/wiki/File:Infinix_logo.svg |
 | `lenovo.svg` | https://commons.wikimedia.org/wiki/File:Lenovo_logo_2015.svg |
 | `msi.svg` | https://commons.wikimedia.org/wiki/File:Micro-Star_International_logo2020.svg |
-| Advan (tidak disimpan di sini) | https://commons.wikimedia.org/wiki/File:Advan_(2024).png, ditampilkan langsung dari Wikimedia (domain publik) |
-| Axioo (tidak disimpan di sini) | https://axiooworld.com/img/logo.png, logo di situs resmi Axioo, ditampilkan langsung dari sana |
+| `advan.png` | https://commons.wikimedia.org/wiki/File:Advan_(2024).png (domain publik, versi lebar 960 piksel) |
+| `axioo.png` | https://axiooworld.com/img/logo.png (situs resmi Axioo, bukan dari Wikimedia Commons) |
 
-Logo Advan dan Axioo belum berupa SVG. Advan memakai PNG 2818×375 dari Wikimedia Commons. Axioo memakai satu-satunya
+Logo Advan dan Axioo belum berupa SVG. Axioo memakai satu-satunya
 berkas resmi di situsnya, berukuran 149×34 piksel, jadi ditampilkan seukuran aslinya. Ganti dengan SVG resmi bila ada.
 
 ## Cara menambah logo
