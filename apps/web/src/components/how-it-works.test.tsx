@@ -22,7 +22,7 @@ describe("HowItWorks", () => {
 
   it("marks every step for the scroll observer, so each fades in when it comes into view", () => {
     const { container } = render(<HowItWorks />);
-    expect(container.querySelectorAll("li.reveal")).toHaveLength(3);
+    expect(container.querySelectorAll("li.step-card")).toHaveLength(3);
   });
 
   it("writes in plain standard Indonesian: no long dashes and no curly quotes", () => {

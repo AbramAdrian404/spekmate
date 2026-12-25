@@ -146,7 +146,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
           <fieldset id="kebutuhan" aria-required="true" aria-describedby={errors.kebutuhan ? "kebutuhan-error" : "kebutuhan-hint"}>
             <legend className="text-2xl font-semibold text-ink sm:text-3xl">Untuk apa laptopnya?</legend>
             <p id="kebutuhan-hint" className="mt-1.5 text-ink-2">
-              Boleh pilih lebih dari satu. Laptop yang direkomendasikan harus cocok untuk semuanya sekaligus.
+              Boleh lebih dari satu. Yang ditampilkan nanti harus cocok untuk semuanya.
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {needs.map((need) => {

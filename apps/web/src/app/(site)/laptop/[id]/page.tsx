@@ -118,7 +118,7 @@ export default async function ModelPage({ params }: Props) {
                 </div>
               ))}
             </dl>
-            <p className="text-xs text-ink-3">Diambil dari konfigurasi terbaik untuk tiap kebutuhan.</p>
+            <p className="text-xs text-ink-3">Menurut konfigurasi terbaiknya.</p>
           </section>
 
           {model.price_ranges.length > 0 ? (

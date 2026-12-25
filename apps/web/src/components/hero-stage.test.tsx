@@ -32,8 +32,8 @@ describe("HeroStage", () => {
 
   it("without a result, names what the site checks and shows no number at all", () => {
     const { container } = render(<HeroStage featured={null} needName={null} />);
-    expect(screen.getByText("Harga bertanggal, ada sumbernya")).toBeInTheDocument();
-    expect(screen.getByText("Aturan penilaian terbuka")).toBeInTheDocument();
+    expect(screen.getByText("Harga acuan")).toBeInTheDocument();
+    expect(screen.getByText("Hasil penilaian")).toBeInTheDocument();
     expect(screen.getByText("Info upgrade RAM dan SSD")).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/Rp\d/);
   });

@@ -12,8 +12,8 @@ const SQUARE_MARKS = new Set(["apple", "hp", "dell"]);
 export function BrandGrid({ brands }: { brands: BrandEntry[] }) {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-      {brands.map((brand, index) => (
-        <li key={brand.slug} className="reveal" style={{ "--reveal-delay": `${(index % 5) * 60}ms` } as CSSProperties}>
+      {brands.map((brand) => (
+        <li key={brand.slug} >
           <Link
             href={`/laptop?merek=${encodeURIComponent(brand.name)}`}
             className="brand-tile group flex h-full min-h-44 flex-col rounded-3xl p-5 text-ink no-underline"

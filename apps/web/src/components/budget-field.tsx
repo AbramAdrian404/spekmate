@@ -69,7 +69,7 @@ export function BudgetField({ defaultValue = "", error, id: fixedId, name = "ang
         </p>
       ) : null}
       <p id={hintId} className="field-hint">
-        Tulis angkanya saja, titiknya mengikuti otomatis. Contoh: 8.000.000.
+        Batas paling tinggi, dalam rupiah.
       </p>
       {suggestions ? (
         <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Pilih anggaran cepat">

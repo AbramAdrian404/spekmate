@@ -54,24 +54,24 @@ export function VariantSection({ variant, model }: { variant: Variant; model: Mo
         </p>
       </header>
 
-      <Subsection id={`${variant.id}-harga`} title="Harga" hint="Dikumpulkan dari toko dan marketplace, selalu dengan tanggal.">
+      <Subsection id={`${variant.id}-harga`} title="Harga" hint="Dari toko dan marketplace.">
         <PriceSummaries summaries={variant.price_summaries} />
       </Subsection>
 
       <Subsection
         id={`${variant.id}-cocok`}
         title="Cocok untuk apa?"
-        hint="Buka tiap baris untuk melihat alasan dan angka di baliknya."
+        hint="Klik untuk melihat alasannya."
       >
         <NeedMatrix assessments={variant.assessments} idPrefix={variant.id} />
         <WarningList warnings={variant.warnings} />
       </Subsection>
 
-      <Subsection id={`${variant.id}-upgrade`} title="Bisa ditingkatkan nanti?">
+      <Subsection id={`${variant.id}-upgrade`} title="Bisa di-upgrade?">
         <UpgradePanel variant={variant} />
       </Subsection>
 
-      <Subsection id={`${variant.id}-spek`} title="Spesifikasi dalam bahasa biasa">
+      <Subsection id={`${variant.id}-spek`} title="Spesifikasi">
         <SpecGroups groups={groups} idPrefix={variant.id} />
       </Subsection>
 
@@ -88,7 +88,7 @@ export function VariantSection({ variant, model }: { variant: Variant; model: Mo
         <Subsection
           id={`${variant.id}-catatan-harga`}
           title="Semua catatan harga"
-          hint="Harga bisa sudah berubah. Cek tautan sumber untuk harga terbaru."
+          hint="Harga terbaru ada di tautan sumbernya."
         >
           <PriceList prices={variant.prices} />
           <p className="flex items-center gap-2 text-sm text-ink-3">

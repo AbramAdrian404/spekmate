@@ -15,7 +15,7 @@ export function QuickCompare({ results }: { results: Recommendation[] }) {
   const rows = results[0].criteria.filter((criterion) => criterion.status !== "tidak_dinilai");
 
   return (
-    <section aria-labelledby="banding-cepat" className="reveal card space-y-6 p-5 sm:p-7">
+    <section aria-labelledby="banding-cepat" className="card space-y-6 p-5 sm:p-7">
       <div>
         <h2 id="banding-cepat" className="text-xl font-semibold sm:text-2xl">
           Perbandingan sekilas
