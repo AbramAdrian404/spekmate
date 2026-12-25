@@ -3,6 +3,7 @@
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import type { SearchEntry } from "@/lib/laptop-search";
 import { HeaderSearch } from "./header-search";
 import { NavLinks } from "./nav-links";
 
@@ -11,7 +12,7 @@ import { NavLinks } from "./nav-links";
  * A disclosure, not a modal: Tab can leave it, Escape closes it and returns focus to the button, a tap outside closes
  * it, and so does following a link (also when the page changes by other means, such as the back button).
  */
-export function MobileMenu() {
+export function MobileMenu({ entries }: { entries: SearchEntry[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const root = useRef<HTMLDivElement>(null);
@@ -45,7 +46,7 @@ export function MobileMenu() {
   }, [open]);
 
   return (
-    <div ref={root} className="ml-auto md:hidden">
+    <div ref={root} className="md:hidden">
       <button
         ref={button}
         type="button"
@@ -59,7 +60,7 @@ export function MobileMenu() {
       </button>
       <div id={sheetId} hidden={!open} className="nav-sheet">
         <NavLinks orientation="column" onNavigate={() => setOpen(false)} />
-        <HeaderSearch variant="menu" className="mt-2 border-t border-line px-2 pt-3 pb-1" />
+        <HeaderSearch entries={entries} variant="menu" className="mt-2 border-t border-line px-2 pt-3 pb-1" />
       </div>
     </div>
   );

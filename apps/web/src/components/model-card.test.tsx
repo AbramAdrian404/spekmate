@@ -79,7 +79,7 @@ describe("ModelCard", () => {
     expect(screen.getByText("Core i5-8350U +1")).toBeInTheDocument();
     expect(screen.getByText("8–16 GB")).toBeInTheDocument();
     expect(screen.getByText("256 GB–512 GB")).toBeInTheDocument();
-    expect(screen.getByText("GPU bawaan")).toBeInTheDocument();
+    expect(screen.getByText("Intel UHD Graphics 620")).toBeInTheDocument();
   });
 
   it("leaves out a chip when the data for it is missing, rather than inventing one", () => {

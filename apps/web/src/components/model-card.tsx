@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { CpuIcon as Cpu, GpuIcon as MonitorPlay, RamIcon as MemoryStick, StorageIcon as HardDrive } from "./icons/spek-icons";
 import Link from "next/link";
+import { shortGpu } from "@/lib/gpu-name";
 import { highlightsOf, modelLowPrice } from "@/lib/catalog-browse";
 import { formatRupiahCompact, formatStorage } from "@/lib/format";
 import { CONDITION_LABEL, salesStatusLabel } from "@/lib/labels";
@@ -102,8 +103,9 @@ export function ModelCard({ model }: { model: ModelSummary }) {
             {ram_gb.length ? <SpecChip Icon={MemoryStick}>{sizeSpread(ram_gb)}</SpecChip> : null}
             {storage ? <SpecChip Icon={HardDrive}>{storage}</SpecChip> : null}
             {topGpu ? (
-              <SpecChip Icon={MonitorPlay} title={topGpu.name}>
-                {topGpu.kind === "terpisah" ? "GPU terpisah" : "GPU bawaan"}
+              <SpecChip Icon={MonitorPlay} title={gpus.map((gpu) => gpu.name).join(", ")}>
+                {shortGpu(topGpu.name)}
+                {gpus.length > 1 ? ` +${gpus.length - 1}` : ""}
               </SpecChip>
             ) : null}
           </div>

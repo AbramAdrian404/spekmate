@@ -13,6 +13,7 @@ import { getMeta, getModels, getNeeds, getRecommendationsCached } from "@/lib/ap
 import { brandsFrom } from "@/lib/brands";
 import { needCoverage } from "@/lib/catalog-browse";
 import { formatDate, formatDateLong } from "@/lib/format";
+import { searchEntries } from "@/lib/laptop-search";
 import { heroSampleRequests, homeSampleRequest, pickHeroSlides } from "@/lib/home-sample";
 
 export default async function HomePage() {
@@ -47,8 +48,8 @@ export default async function HomePage() {
             Pilih kebutuhan dan isi anggaran. Nanti muncul laptop yang cocok, harganya, dan bagian mana yang kurang.
           </p>
 
-          <div className="rise-in mt-9" style={rise(200)}>
-            <HeroSearch />
+          <div className="rise-in relative z-10 mt-9" style={rise(200)}>
+            <HeroSearch entries={searchEntries(models.items)} />
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/konsultasi" className="btn btn-primary btn-lg">
                 Temukan laptop

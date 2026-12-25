@@ -817,9 +817,7 @@
     padding: 0.5rem;
     border: 1px solid var(--line);
     border-radius: 1.5rem;
-    background: color-mix(in srgb, var(--surface) 97%, transparent);
-    -webkit-backdrop-filter: saturate(1.6) blur(18px);
-    backdrop-filter: saturate(1.6) blur(18px);
+    background: var(--surface);
     box-shadow: 0 24px 48px -24px rgb(36 59 83 / 0.45);
   }
 }
@@ -1155,6 +1153,26 @@
   }
   .search-field input:focus-visible {
     outline: none;
+  }
+
+  /* What the search box finds, on a sheet under the field. In the header the field is narrow, so the sheet hangs from
+     its right edge and may be wider than it. */
+  .search-results {
+    @apply absolute right-0 top-full z-30 mt-2 max-h-[60vh] min-w-full overflow-y-auto rounded-2xl border border-line-strong bg-surface p-1.5 text-left;
+    width: min(24rem, 100%);
+    box-shadow: 0 16px 32px -18px rgb(36 59 83 / 0.35);
+  }
+  .nav-pill .search-results {
+    width: 24rem;
+  }
+  .nav-sheet .search-results {
+    width: 100%;
+  }
+  .search-result {
+    @apply flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3 py-2.5;
+  }
+  .search-result[aria-selected="true"] {
+    background: var(--surface-2);
   }
 
   /* Headings of the home page's sections: large, plain, sentence case, a hair tighter only because they are large. */
