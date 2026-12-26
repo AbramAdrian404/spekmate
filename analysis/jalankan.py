@@ -1,40 +1,40 @@
 """Run one of the queries in analysis/sql on the local database, which is opened read-only.
 
-    python analysis/jalankan.py 01
+    python analysis/jalankan.py 02
 """
 from __future__ import annotations
 
 import sqlite3
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 DB = HERE.parent / "apps" / "api" / ".data" / "spekmate.db"
+STALE_DAYS = 60
+
+
+def read(number: str, today: date | None = None) -> pd.DataFrame:
+    """The result of query `number` ("01" to "05")."""
+    [path] = (HERE / "sql").glob(f"{number}_*.sql")
+    if not DB.is_file():
+        raise SystemExit("Database lokal belum ada. Jalankan apps/api/scripts/import_data.py dulu.")
+    limit = (today or date.today()) - timedelta(days=STALE_DAYS)
+    conn = sqlite3.connect(f"{DB.as_uri()}?mode=ro", uri=True)
+    try:
+        return pd.read_sql_query(path.read_text(encoding="utf-8"), conn, params={"batas_tanggal": limit.isoformat()})
+    finally:
+        conn.close()
 
 
 def main() -> int:
-    found = sorted((HERE / "sql").glob(f"{sys.argv[1]}*.sql")) if len(sys.argv) == 2 else []
-    if len(found) != 1:
-        print("Pakai: python analysis/jalankan.py 01")
+    if len(sys.argv) != 2 or not list((HERE / "sql").glob(f"{sys.argv[1]}_*.sql")):
+        print("Pakai: python analysis/jalankan.py 02   (01 sampai 05)")
         return 2
-    query = found[0].read_text(encoding="utf-8")
-    if "___" in query:
-        print(f"{found[0].name} masih punya bagian kosong (___). Isi dulu, ya.")
-        return 1
-    if not DB.is_file():
-        print("Database lokal belum ada. Jalankan apps/api/scripts/import_data.py dulu.")
-        return 1
-    conn = sqlite3.connect(f"{DB.as_uri()}?mode=ro", uri=True)
-    try:
-        result = pd.read_sql_query(query, conn)
-    except pd.errors.DatabaseError as exc:
-        print(f"Query-nya belum jalan: {exc}")
-        return 1
-    finally:
-        conn.close()
-    print(result.to_string(index=False) if len(result) else "Query jalan, tetapi hasilnya 0 baris.")
+    result = read(sys.argv[1])
+    print(result.to_string(index=False) if len(result) else "Hasilnya 0 baris.")
     return 0
 
 

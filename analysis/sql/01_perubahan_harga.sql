@@ -1,8 +1,7 @@
 -- Pertanyaan 1: harga mana yang paling banyak turun atau naik di antara dua pengecekan?
--- Isi enam bagian kosong, (a) sampai (f).
 
--- Langkah 1 (sudah jadi): buang baris tanpa harga (stok habis), lalu beri nomor kalau satu toko dicek
--- beberapa kali di tanggal yang sama. Nomor 1 adalah catatan terbaru.
+-- Kalau satu toko dicek beberapa kali di tanggal yang sama (misalnya salah ketik lalu dikoreksi),
+-- yang dipakai cuma catatan terakhir. Baris tanpa harga (stok habis) dibuang.
 WITH bernomor AS (
     SELECT h.*,
            ROW_NUMBER() OVER (
@@ -13,28 +12,31 @@ WITH bernomor AS (
     WHERE mid IS NOT NULL AND checked_on IS NOT NULL
 ),
 
--- Langkah 2: di samping tiap harga, taruh harga dari pengecekan sebelumnya.
+-- LAG mengambil harga dari baris sebelumnya. PARTITION BY menjaga supaya "sebelumnya" selalu berarti
+-- konfigurasi, kondisi, dan toko yang sama. Baru tidak pernah dibandingkan dengan bekas.
 berurutan AS (
     SELECT variant_id, condition, source, checked_on,
            mid AS harga,
            LAG(mid) OVER (
-               PARTITION BY ___      -- (a) kolom apa saja yang menandai "barang yang sama di toko yang sama"?
-               ORDER BY ___          -- (b) diurutkan menurut apa?
+               PARTITION BY variant_id, condition, source
+               ORDER BY checked_on
            ) AS harga_sebelum
     FROM bernomor
     WHERE nomor = 1
 )
 
--- Langkah 3: hitung perubahannya dan ambil nama laptopnya.
+-- LEFT JOIN, karena riwayat tetap ada walau konfigurasinya sudah dihapus. Dengan JOIN biasa baris itu hilang.
+-- 100.0 (bukan 100) supaya pembagiannya tidak dibulatkan ke bawah.
 SELECT m.brand || ' ' || m.series AS laptop,
        b.condition,
        b.source,
        b.checked_on,
        b.harga_sebelum,
        b.harga,
-       ___ AS persen                 -- (c) perubahan dalam persen; turun = minus
+       ROUND(100.0 * (b.harga - b.harga_sebelum) / b.harga_sebelum, 1) AS persen
 FROM berurutan AS b
-LEFT JOIN variants AS v ON ___       -- (d) kolom apa yang menghubungkan dua tabel ini?
+LEFT JOIN variants AS v ON v.id = b.variant_id
 LEFT JOIN models AS m ON m.id = v.model_id
-WHERE ___                            -- (e) buang pengecekan pertama dan harga yang tidak berubah
-ORDER BY b.condition, ___ DESC;      -- (f) perubahan terbesar dulu, baik turun maupun naik
+WHERE b.harga_sebelum IS NOT NULL
+  AND b.harga <> b.harga_sebelum
+ORDER BY b.condition, ABS(100.0 * (b.harga - b.harga_sebelum) / b.harga_sebelum) DESC;
