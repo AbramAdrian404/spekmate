@@ -418,5 +418,152 @@
     "alt": "Lenovo ThinkPad T480s",
     "source_name": "Lenovo PSREF (situs resmi Lenovo)",
     "source_url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T480s"
+  },
+  {
+    "model_id": "lenovo-ideapad-slim-3-14abr8",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_Slim_3_14ABR8/Compressedimage/IdeaPad_Slim_3_14ABR8_CT1_01.png",
+    "alt": "Lenovo IdeaPad Slim 3 14ABR8",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_14ABR8"
+  },
+  {
+    "model_id": "lenovo-ideapad-slim-3-14irh10",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_Slim_3_14IRH10/Compressedimage/IdeaPad_Slim_3_14IRH10_CT1_01.png",
+    "alt": "Lenovo IdeaPad Slim 3 14IRH10",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_14IRH10"
+  },
+  {
+    "model_id": "lenovo-ideapad-slim-5-14akp10",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_Slim_5_14AKP10/Compressedimage/IdeaPad_Slim_5_14AKP10_CT1_01.png",
+    "alt": "Lenovo IdeaPad Slim 5 14AKP10",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_5_14AKP10"
+  },
+  {
+    "model_id": "lenovo-legion-5-15ahp11",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/Legion/Legion_5_15AHP11/Compressedimage/Legion_5_15AHP11_CT1_01.png",
+    "alt": "Lenovo Legion 5 15AHP11",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/Legion/Legion_5_15AHP11"
+  },
+  {
+    "model_id": "lenovo-loq-15ahp11",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/LOQ/LOQ_15AHP11/Compressedimage/LOQ_15AHP11_CT1_01.png",
+    "alt": "Lenovo LOQ 15AHP11",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/LOQ/LOQ_15AHP11"
+  },
+  {
+    "model_id": "lenovo-loq-15ahp10",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/LOQ/LOQ_15AHP10/Compressedimage/LOQ_15AHP10_CT1_01.png",
+    "alt": "Lenovo LOQ 15AHP10",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/LOQ/LOQ_15AHP10"
+  },
+  {
+    "model_id": "lenovo-v14-g4-iru",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/Lenovo/Lenovo_V14_G4_IRU/Compressedimage/Lenovo_V14_G4_IRU_CT1_01.png",
+    "alt": "Lenovo V14 G4 IRU",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/Lenovo/Lenovo_V14_G4_IRU"
+  },
+  {
+    "model_id": "lenovo-ideapad-5-2in1-14irh9",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_5_2_in_1_14IRH9/Compressedimage/IdeaPad_5_2_in_1_14IRH9_CT1_01.png",
+    "alt": "Lenovo IdeaPad 5 2-in-1 14IRH9",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_5_2_in_1_14IRH9"
+  },
+  {
+    "model_id": "lenovo-ideapad-flex-5i-14iau7",
+    "url": "https://psrefstuff.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_Flex_5_14IAU7/Compressedimage/IdeaPad_Flex_5_14IAU7_CT1_01.png",
+    "alt": "Lenovo IdeaPad Flex 5i 14IAU7",
+    "source_name": "Lenovo PSREF (situs resmi Lenovo)",
+    "source_url": "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Flex_5_14IAU7"
+  },
+  {
+    "model_id": "acer-aspire-go-14-ag14-72p",
+    "url": "https://images.acer.com/is/image/acer/acer-aspire-go-14-ag14-72p-non-fingerprint-non-backlit-wp-pure-silver-01?wid=1000&fmt=png-alpha",
+    "alt": "Acer Aspire Go 14 AG14-72P",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/id-id/laptops/aspire/aspire-go-intel/pdp/NX.JSBSN.001"
+  },
+  {
+    "model_id": "acer-aspire-go-14-ag14-71m",
+    "url": "https://images.acer.com/is/image/acer/acer-aspire-go-14-ag14-71m-non-fingerprint-with-backlit-wp-steel-gray-01?wid=1000&fmt=png-alpha",
+    "alt": "Acer Aspire Go 14 AG14-71M",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/id-id/laptops/aspire/aspire-go-intel/pdp/NX.JFWSN.001"
+  },
+  {
+    "model_id": "acer-nitro-lite-16-nl16-71g",
+    "url": "https://images.acer.com/is/image/acer/acer-nitro-lite-16-nl16-71g-non-fingerprint-with-backlit-on-wp-black-01?wid=1000&fmt=png-alpha",
+    "alt": "Acer Nitro Lite 16 NL16-71G",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/id-id/laptops/nitro/nitro-lite/pdp/NH.DAGSN.002"
+  },
+  {
+    "model_id": "acer-nitro-v-16-anv16-71",
+    "url": "https://images.acer.com/is/image/acer/nitro-v-16-anv16-71-non-fingerprint-with-backlit-on-wp-obsidian-black-01?wid=1000&fmt=png-alpha",
+    "alt": "Acer Nitro V 16 ANV16-71",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/ae-en/laptops/nitro/nitro-v-16/pdp/NH.QTREM.001"
+  },
+  {
+    "model_id": "acer-aspire-14-ai-a14-61mt",
+    "url": "https://images.acer.com/is/image/acer/acer-aspire-14-ai-a14-61mt-non-fingerprint-with-backlit-on-wp-pure-silver-01?wid=1000&fmt=png-alpha",
+    "alt": "Acer Aspire 14 AI A14-61MT",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/id-id/laptops/aspire/aspire-14-16-ai-amd/pdp/NX.JMSSN.003"
+  },
+  {
+    "model_id": "acer-aspire-spin-14-asp14-51mtn",
+    "url": "https://images.acer.com/is/image/acer/acer-aspire-spin-14-asp14-51mtn-with-fingerprint-with-backlit-on-wp-steel-gray-01?wid=1000&fmt=png-alpha",
+    "alt": "Acer Aspire Spin 14 ASP14-51MTN",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/id-id/laptops/aspire/aspire-spin-14/pdp/NX.KT3SN.002"
+  },
+  {
+    "model_id": "acer-aspire-5-spin-14-a5sp14-51mtn",
+    "url": "https://images.acer.com/is/image/acer/acer-aspire-5-spin-14-a5sp14-51mtn-with-fingerprint-with-backlit-on-wallpaper-steel-gray-01-1?wid=1000&fmt=png-alpha",
+    "alt": "Acer Aspire 5 Spin 14 A5SP14-51MTN",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/id-id/laptops/aspire/aspire-5-spin-14/pdp/NX.KHKSN.003"
+  },
+  {
+    "model_id": "acer-predator-helios-neo-16-phn16-72",
+    "url": "https://images.acer.com/is/image/acer/predator-helios-neo-16-phn16-72-4zone-backlit-on-wallpaper-black-01-1?wid=1000&fmt=png-alpha",
+    "alt": "Acer Predator Helios Neo 16 PHN16-72",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/ph-en/predator/laptops/helios/helios-neo-16/pdp/NH.QNNSP.006"
+  },
+  {
+    "model_id": "acer-aspire-lite-14-al14-37p",
+    "url": "https://global-download.acer.com/Image/ModelPictures/Notebook/Aspire%20AL14-37P.png",
+    "alt": "Acer Aspire Lite 14 AL14-37P",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/id-id/support/product-support/AL14-37P"
+  },
+  {
+    "model_id": "acer-aspire-lite-14-al14-36p",
+    "url": "https://global-download.acer.com/Image/ModelPictures/Notebook/Aspire%20AL14-36P.png",
+    "alt": "Acer Aspire Lite 14 AL14-36P",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/id-id/support/product-support/AL14-36P"
+  },
+  {
+    "model_id": "acer-aspire-lite-14-al14-53m",
+    "url": "https://global-download.acer.com/Image/ModelPictures/Notebook/Aspire%20AL14-53M.png",
+    "alt": "Acer Aspire Lite 14 AL14-53M",
+    "source_name": "Situs resmi Acer",
+    "source_url": "https://www.acer.com/id-id/support/product-support/AL14-53M"
+  },
+  {
+    "model_id": "acer-swift-go-14-ai-sfg14-73t",
+    "url": "https://static-ecpa.acer.com/media/catalog/product/a/c/acer-swift-go-14-sfg14-73-with-fingerprint-with-backlit-on-wp-start-screen-pure-silver-01-1000x1000_nx.ksmaa.002.png?optimize=high&bg-color=255,255,255&fit=bounds&height=500&width=500&canvas=500:500&format=jpeg",
+    "alt": "Acer Swift Go 14 AI SFG14-73T (prosesor Intel)",
+    "source_name": "Acer Store (situs resmi Acer)",
+    "source_url": "https://store.acer.com/en-us/swift-go-14-laptop-sfg14-73t-78yk"
   }
 ]
