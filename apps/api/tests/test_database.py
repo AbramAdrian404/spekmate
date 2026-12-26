@@ -670,7 +670,7 @@ def test_upload_shows_on_the_public_pages_and_serves_the_file(admin):
 
 
 def test_recommendation_results_carry_the_main_photo(admin):
-    body = {"needs": ["kuliah-dan-kantor"], "budget_max": 20_000_000, "condition": "baru"}
+    body = {"needs": ["kuliah-dan-kantor"], "budget_max": 20_000_000, "condition": "baru", "limit": 10}
     public = TestClient(admin.app)
     before = {item["model_id"]: item["image"] for item in public.post("/api/recommendations", json=body).json()["results"]}
     assert "asus-m1405ya" in before
