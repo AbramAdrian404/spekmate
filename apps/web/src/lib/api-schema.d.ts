@@ -1950,6 +1950,17 @@ export interface components {
             display: components["schemas"]["DisplayOut"];
             /** Battery Wh */
             battery_wh?: number | null;
+            /**
+             * Battery Options Wh
+             * @description Every size, smallest first, when the laptop is sold with more than one battery.
+             * @default []
+             */
+            battery_options_wh: (number)[];
+            /**
+             * Battery Note
+             * @description Which size to expect, when there is more than one.
+             */
+            battery_note?: string | null;
             /** Charger W */
             charger_w?: number | null;
             /** Weight Kg */

@@ -10,6 +10,7 @@ a running time: the same capacity lasts much shorter on a gaming laptop.
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
 
@@ -66,6 +67,11 @@ def number_text(value: float, unit: str) -> str:
     return f"{texts.fmt(value).replace('.', ',')} {unit}"
 
 
+def sizes_text(values: Sequence[float], unit: str) -> str:
+    """'50 Wh', or '42 atau 50 Wh' for more than one."""
+    return " atau ".join(texts.fmt(v).replace(".", ",") for v in values) + f" {unit}"
+
+
 def classify(rule: Rule, value: float | None) -> engine.StatusCode:
     if value is None:
         return "belum_ada_data"
@@ -78,15 +84,20 @@ def limit_text(rule: Rule, value: float) -> str:
     return f"{'maksimal' if rule.smaller_is_better else 'minimal'} {number_text(value, rule.unit)}"
 
 
-def assess(variant: Row, model: Row | None) -> Portability:
+def assess(variant: Row, model: Row | None, battery_sizes: Sequence[float] = ()) -> Portability:
+    """`battery_sizes`: every size when the laptop is sold with more than one. The smallest one is judged, so nobody
+    is promised the larger battery."""
     raw = {"weight": variant.get("weight_kg"), "battery": variant.get("battery_wh"),
            "screen": (model or {}).get("screen_inches")}
+    if battery_sizes:
+        raw["battery"] = min(battery_sizes)
     criteria = []
     for rule in RULES:
         value = raw[rule.key] if texts.is_number(raw[rule.key]) else None
+        sizes = battery_sizes if rule.key == "battery" and battery_sizes else [value]
         criteria.append(engine.CriterionResult(
             key=rule.key, label=rule.label, status=classify(rule, value), value=value,
-            value_text=None if value is None else number_text(value, rule.unit),
+            value_text=None if value is None else sizes_text(sizes, rule.unit),
             minimum=rule.limit, comfortable=rule.comfortable,
             minimum_text=limit_text(rule, rule.limit), comfortable_text=limit_text(rule, rule.comfortable)))
     verdict = engine.decide([c.status for c in criteria])

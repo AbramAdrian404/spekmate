@@ -19,7 +19,7 @@ from sqlalchemy import func, select
 from . import repo
 from .catalog import Catalog, get_catalog
 from .db import Database, DatabaseUnavailable, read_version
-from .store import Dataset, load_rules, load_shipped_photos, with_shipped_photos
+from .store import Dataset, load_battery_options, load_rules, load_shipped_photos, with_shipped_photos
 from .tables import price_history, variants
 
 log = logging.getLogger("spekmate.datasource")
@@ -73,6 +73,7 @@ class DbSource:
             version = read_version(conn)
             raw = repo.load_raw(conn, self._rules)
         raw["images"] = with_shipped_photos(raw.get("images", []), load_shipped_photos())
+        raw["battery_options"] = load_battery_options()
         return Catalog(Dataset(raw)), version
 
     def catalog(self) -> Catalog:
