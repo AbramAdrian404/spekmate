@@ -680,10 +680,10 @@
   },
   {
     "model_id": "apple-macbook-neo-13",
-    "url": "https://res.cloudinary.com/dbuug9eey/image/upload/v1797065266/products/tebaujn9n6vcau4fgih4.jpg",
-    "alt": "MacBook Neo 13 inci warna silver",
-    "source_name": "Toko Agres",
-    "source_url": "https://www.agres.id/products/apple-macbook-neo-13-a18-pro-6c-cpu-8gb-256gb-130-silver-112566"
+    "url": "https://cdnpro.eraspace.com/media/catalog/product/a/p/apple_macbook_neo_magic_keyboard_indigo_1__1.webp",
+    "alt": "MacBook Neo 13 inci warna indigo",
+    "source_name": "iBox (Apple Authorized Reseller)",
+    "source_url": "https://ibox.co.id/product/13-inch-macbook-neo"
   },
   {
     "model_id": "msi-cyborg-15-b2rwekg",
@@ -691,5 +691,12 @@
     "alt": "MSI Cyborg 15 B2RW",
     "source_name": "Toko ComputerDealsDirect",
     "source_url": "https://computerdealsdirect.com/msi-computer-msi-cyborg-15-15-6in-144hz-gaming-laptop-intel-core-5-210h-rtx-5050-16gb-1tb-nvm/"
+  },
+  {
+    "model_id": "apple-macbook-air-15-m5",
+    "url": "https://cdnpro.eraspace.com/media/catalog/product/a/p/apple_macbook_air_15_inci_m5_2026_sky_blue_1_.webp",
+    "alt": "MacBook Air 15 inci M5 warna sky blue",
+    "source_name": "iBox (Apple Authorized Reseller)",
+    "source_url": "https://ibox.co.id/product/apple-macbook-air-15-inci-m5-2026-10c-cpu-10c-gpu-16gb-512gb-sky-blue"
   }
 ]
