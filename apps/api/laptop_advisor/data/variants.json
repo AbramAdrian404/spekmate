@@ -3924,7 +3924,7 @@
     "resolution": "1920x1080",
     "refresh_hz": null,
     "touch": "tidak",
-    "battery_wh": null,
+    "battery_wh": 50,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -3939,7 +3939,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Bobot dan port dari LaptopMedia (lewat hasil pencarian, halamannya tidak dibuka). Baterai dikosongkan karena ASUS menulis angka yang berbeda-beda."
+    "editor_note": "Bobot dan port dari LaptopMedia (lewat hasil pencarian, halamannya tidak dibuka). Baterai 50 Wh dari megacom.id untuk kode ini."
   },
   {
     "id": "asus-expertbook-p3-pm3406cka-ai5-330-16-512",
@@ -3978,7 +3978,7 @@
     "resolution": "2560x1600",
     "refresh_hz": 144,
     "touch": "tidak",
-    "battery_wh": null,
+    "battery_wh": 70,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -3993,7 +3993,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Bobot dari lembar data Bechtle, layar 144 Hz dari ASUS untuk panel 2,5K (lewat hasil pencarian, halamannya tidak dibuka)."
+    "editor_note": "Bobot dari lembar data Bechtle, layar 144 Hz dari ASUS untuk panel 2,5K (lewat hasil pencarian, halamannya tidak dibuka). Baterai 70 Wh dari megacom.id untuk kode ini."
   },
   {
     "id": "asus-vivobook-s14-s3407va-core5-210h-16-512",
@@ -4140,7 +4140,7 @@
     "resolution": "1920x1200",
     "refresh_hz": 60,
     "touch": "tidak",
-    "battery_wh": null,
+    "battery_wh": 42,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -4155,7 +4155,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Layar dan slot dari ASUS, bobot dan port dari LaptopMedia (lewat hasil pencarian, halamannya tidak dibuka)."
+    "editor_note": "Layar dan slot dari ASUS, bobot dan port dari LaptopMedia (lewat hasil pencarian, halamannya tidak dibuka). Baterai 42 Wh dari Astrindo dan beberapa toko lain; ASUS juga membuat versi 70 Wh."
   },
   {
     "id": "asus-vivobook-go-15-e1504fa-r3-7320u-16-512",
@@ -4194,7 +4194,7 @@
     "resolution": "1920x1080",
     "refresh_hz": 60,
     "touch": "unknown",
-    "battery_wh": null,
+    "battery_wh": 42,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -4209,7 +4209,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Bobot, slot, dan port dari ASUS (lewat hasil pencarian, halamannya tidak dibuka). Baterai dikosongkan karena ada versi 42 Wh dan 50 Wh."
+    "editor_note": "Bobot, slot, dan port dari ASUS (lewat hasil pencarian, halamannya tidak dibuka). Baterai 42 Wh dari ASUS Indonesia dan megacom.id untuk kode ini; ASUS juga membuat versi 50 Wh."
   },
   {
     "id": "asus-vivobook-go-15-e1504fa-r5-7520u-16-512",
@@ -4248,7 +4248,7 @@
     "resolution": "1920x1080",
     "refresh_hz": 60,
     "touch": "unknown",
-    "battery_wh": null,
+    "battery_wh": 42,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -4263,7 +4263,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Bobot, slot, dan port dari ASUS (lewat hasil pencarian, halamannya tidak dibuka). Baterai dikosongkan karena ada versi 42 Wh dan 50 Wh."
+    "editor_note": "Bobot, slot, dan port dari ASUS (lewat hasil pencarian, halamannya tidak dibuka). Baterai 42 Wh dari ASUS Indonesia dan megacom.id untuk kode ini; ASUS juga membuat versi 50 Wh."
   },
   {
     "id": "asus-tuf-gaming-f16-fx608jh-i5-13450hx-rtx5050-16-512",
@@ -4302,7 +4302,7 @@
     "resolution": "1920x1200",
     "refresh_hz": 165,
     "touch": "unknown",
-    "battery_wh": null,
+    "battery_wh": 90,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -4317,7 +4317,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Layar dan daya kartu grafis dari ASUS, bobot dari Tom's Hardware (lewat hasil pencarian, halamannya tidak dibuka)."
+    "editor_note": "Layar dan daya kartu grafis dari ASUS, bobot dari Tom's Hardware (lewat hasil pencarian, halamannya tidak dibuka). Baterai 90 Wh dari toko resmi ASUS Indonesia untuk kode ini."
   },
   {
     "id": "asus-tuf-gaming-f16-fx608jmr-i7-14650hx-rtx5060-16-1tb",
@@ -4356,7 +4356,7 @@
     "resolution": "1920x1200",
     "refresh_hz": 165,
     "touch": "unknown",
-    "battery_wh": null,
+    "battery_wh": 90,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -4371,7 +4371,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Layar dan daya kartu grafis dari ASUS, bobot dari Tom's Hardware (lewat hasil pencarian, halamannya tidak dibuka)."
+    "editor_note": "Layar dan daya kartu grafis dari ASUS, bobot dari Tom's Hardware (lewat hasil pencarian, halamannya tidak dibuka). Baterai 90 Wh dari megacom.id untuk kode ini."
   },
   {
     "id": "asus-zenbook-14-um3406ka-ai7-350-32-1tb",
@@ -4950,7 +4950,7 @@
     "resolution": "1920x1080",
     "refresh_hz": null,
     "touch": "unknown",
-    "battery_wh": null,
+    "battery_wh": 52.5,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -4965,7 +4965,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Spek dari halaman produk Plaza IT. Yang tidak ditulis di sana dibiarkan kosong, bukan ditebak."
+    "editor_note": "Spek dari halaman produk Plaza IT. Yang tidak ditulis di sana dibiarkan kosong, bukan ditebak. Baterai ditulis 52,5 Wh oleh ELS Computer dan 70 Wh oleh Pusat IT Bali untuk kode yang sama, jadi keduanya ditampilkan."
   },
   {
     "id": "acer-aspire-go-14-ag14-72p-i3-1315u-8-512",
@@ -5755,12 +5755,12 @@
     "bay_25_free": "unknown",
     "upgrade_verification": "belum terverifikasi",
     "upgrade_source": "Halaman tokonya tidak menyebut slot RAM dan SSD. (https://plazait.co.id/product/asus-tuf-a15-fa506ncg-r735bxt-hm-ryzen-7-8845hs-16gb-512gb-rtx-3050-156-fhd-graphite-black)",
-    "weight_kg": null,
+    "weight_kg": 2.3,
     "panel": "unknown",
     "resolution": "1920x1080",
     "refresh_hz": null,
     "touch": "unknown",
-    "battery_wh": null,
+    "battery_wh": 48,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -5775,7 +5775,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Spek dari halaman toko. Yang tidak ditulis di sana dibiarkan kosong, bukan ditebak."
+    "editor_note": "Spek dari halaman toko. Yang tidak ditulis di sana dibiarkan kosong, bukan ditebak. Baterai 48 Wh dari megacom.id untuk kode ini, bobot dari agres.id untuk FA506NCG kode lain (R735BYT) dengan bodi yang sama."
   },
   {
     "id": "hp-omnibook-5-14-hm-ai5-430-16-512",
@@ -5868,7 +5868,7 @@
     "resolution": "unknown",
     "refresh_hz": null,
     "touch": "ya",
-    "battery_wh": null,
+    "battery_wh": 68,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -5883,7 +5883,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Spek dari halaman toko. Yang tidak ditulis di sana dibiarkan kosong, bukan ditebak."
+    "editor_note": "Spek dari halaman toko. Yang tidak ditulis di sana dibiarkan kosong, bukan ditebak. Baterai 68 Wh dari sinarmulia.com untuk 14-km0013TU dan 14-km0014TU, seri yang sama."
   },
   {
     "id": "hp-14-em0320au-r3-7320u-8-512",
@@ -5917,12 +5917,12 @@
     "bay_25_free": "unknown",
     "upgrade_verification": "belum terverifikasi",
     "upgrade_source": "Halaman tokonya tidak menyebut slot RAM dan SSD. (https://plazait.co.id/)",
-    "weight_kg": null,
+    "weight_kg": 1.4,
     "panel": "unknown",
     "resolution": "1920x1080",
     "refresh_hz": null,
     "touch": "unknown",
-    "battery_wh": null,
+    "battery_wh": 41,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -5937,7 +5937,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Spek dari halaman toko. Yang tidak ditulis di sana dibiarkan kosong, bukan ditebak."
+    "editor_note": "Spek dari halaman toko. Yang tidak ditulis di sana dibiarkan kosong, bukan ditebak. Baterai dan bobot dari agres.id untuk kode ini."
   },
   {
     "id": "lenovo-v14-g4-iru-i3-1315u-8-512",
@@ -6349,12 +6349,12 @@
     "bay_25_free": "unknown",
     "upgrade_verification": "belum terverifikasi",
     "upgrade_source": "Halaman tokonya tidak menyebut slot RAM dan SSD. (https://www.erablue.id/blog/rekomendasi-laptop-touchscreen-dibawah-10-juta-6595274)",
-    "weight_kg": null,
+    "weight_kg": 1.7,
     "panel": "unknown",
     "resolution": "unknown",
     "refresh_hz": null,
     "touch": "ya",
-    "battery_wh": null,
+    "battery_wh": 42,
     "charger_w": null,
     "wifi": "unknown",
     "bluetooth": "unknown",
@@ -6369,7 +6369,7 @@
     "battery_warranty_months": null,
     "available_new": "ya",
     "available_used": "unknown",
-    "editor_note": "Spek dari halaman toko. Yang tidak ditulis di sana dibiarkan kosong, bukan ditebak."
+    "editor_note": "Spek dari halaman toko. Yang tidak ditulis di sana dibiarkan kosong, bukan ditebak. Baterai dan bobot dari sakurakomputer.com untuk A1502ZA kode lain (VIPS552/553)."
   },
   {
     "id": "acer-aspire-lite-14-al14-53m-i3-1315u-8-512",

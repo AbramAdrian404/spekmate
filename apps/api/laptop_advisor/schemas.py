@@ -308,6 +308,9 @@ class SpecsOut(BaseModel):
     storage: StorageOut
     display: DisplayOut
     battery_wh: Number | None = None
+    battery_options_wh: list[Number] = Field(
+        default=[], description="Every size, smallest first, when the laptop is sold with more than one battery.")
+    battery_note: str | None = Field(None, description="Which size to expect, when there is more than one.")
     charger_w: Number | None = None
     weight_kg: Number | None = None
     wifi: str | None = None

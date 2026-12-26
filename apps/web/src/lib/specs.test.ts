@@ -90,6 +90,12 @@ describe("buildSpecGroups", () => {
     expect(sparse.find((g) => g.id === "battery")).toBeUndefined(); // nothing known: group disappears
   });
 
+  it("names both sizes when a laptop is sold with two batteries, and says which to expect", () => {
+    const two = buildSpecGroups(variant({ battery_options_wh: [42, 50], battery_note: "Yang dijual di Indonesia tercatat 42 Wh." }));
+    expect(rows(two, "battery")[0]).toMatchObject({ value: "42 atau 50 Wh", detail: "Yang dijual di Indonesia tercatat 42 Wh." });
+    expect(rows(groups, "battery")[0]).toMatchObject({ value: "42 Wh" });
+  });
+
   it("works without model-level data", () => {
     const noModel = buildSpecGroups(variant());
     expect(value(noModel, "display", "Ukuran")).toBeUndefined();

@@ -5,17 +5,17 @@ Membuka halaman produk sendiri di browser lalu mencatat harganya bukan pengambil
 bisa dipakai untuk semua toko.
 
 **Hasilnya: belum ada toko yang jelas mengizinkan, jadi belum ada pengambilan otomatis di proyek ini.**
-Tokopedia, sumber 149 dari 243 harga, jelas melarangnya.
+Tokopedia dan Plaza IT, sumber 204 dari 243 harga, jelas melarangnya.
 
 | Situs | Harga | Status | Dasarnya |
 |---|---:|---|---|
 | tokopedia.com | 149 | **Tidak boleh** | [Syarat](https://www.tokopedia.com/terms?lang=en) bagian B nomor 13 melarang robot, crawler, dan scraping |
+| plazait.co.id | 55 | **Tidak boleh** | [Syarat](https://plazait.co.id/syarat-dan-ketentuan) melarang scraping tanpa izin |
 | hp.com | 4 | **Tidak boleh** | [Kebijakan penggunaan](https://www.hp.com/us-en/acceptable-use-policy.html) melarang bot dan alat pengumpul data bervolume tinggi tanpa izin tertulis; [syarat HP Indonesia](https://www.hp.com/id-id/terms-of-use.html) mewajibkan kebijakan itu diikuti |
 | rog.asus.com | 1 | **Tidak boleh** | [Syarat](https://rog.asus.com/terms-of-notice/official-site/) nomor 1.8.4 melarang robot dan alat pengumpul data |
 | store.acer.com | 3 | Belum jelas | [Syarat](https://store.acer.com/en-id/terms-conditions) tidak menyebut robot, tetapi juga tidak mengizinkan. robots.txt belum terbaca |
 | axiooworld.com | 5 | Belum jelas | Hanya [kebijakan cookie](https://axiooworld.com/policy/cookie-policy) yang ditemukan |
 | blibli.com | 2 | Belum jelas | Syarat platformnya tidak ditemukan lewat pencarian |
-| plazait.co.id | 55 | Belum jelas | Syarat penggunaan tidak ditemukan |
 | erablue.id | 9 | Belum jelas | Hanya halaman aturan pengembalian uang yang ditemukan |
 | advandigital.com | 4 | Belum jelas | Syarat penggunaan tidak ditemukan |
 | digimap.co.id | 2 | Belum jelas | Syarat penggunaan tidak ditemukan |
@@ -27,9 +27,24 @@ Tokopedia, sumber 149 dari 243 harga, jelas melarangnya.
 
 Aturannya: **belum jelas dianggap tidak boleh.**
 
-`robots.txt` belum terbaca untuk satu situs pun, karena alat yang dipakai memeriksa tidak bisa membukanya. Untuk tiga
+`robots.txt` belum terbaca untuk situs di tabel ini, karena alat yang dipakai memeriksa tidak bisa membukanya. Untuk empat
 situs yang melarang, ini tidak mengubah hasil. Untuk yang lain, `robots.txt` dan syaratnya perlu dibaca dulu sebelum
 statusnya boleh diganti menjadi "boleh".
+
+## Toko yang diperiksa untuk foto dan spesifikasi
+
+Diperiksa 26 Desember 2026. Yang dipakai hanya halaman model yang dicari, dan sumbernya ditulis di `photos.json`. Ini
+bukan izin untuk mengambil harga secara rutin.
+
+| Situs | Dipakai | Dasarnya |
+|---|---|---|
+| agres.id, megacom.id, astrindo.co.id, sakurakomputer.com, computerdealsdirect.com | Ya | `robots.txt` membolehkan halaman produk, dan tidak ada larangan di syarat atau kebijakan yang ditemukan |
+| sinarmulia.com | Ya, selama nonkomersial | `robots.txt` membolehkan asisten AI, tetapi [syaratnya](https://www.sinarmulia.com/p/terms-conditions) melarang fotonya dipakai untuk kepentingan komersial tanpa izin tertulis |
+| softcom.co.id, klikgalaxy.com | Tidak | `robots.txt` menolak ClaudeBot |
+| datascripmall.id | Tidak | [Syarat](https://datascripmall.id/syarat-dan-ketentuan) melarang robot dan penyalinan konten |
+| els.id, enterkomputer.com | Tidak | Meminta verifikasi bahwa pengunjungnya manusia |
+
+Kalau SpekMate nanti menghasilkan uang, ganti dulu foto dari sinarmulia.com (HP OmniBook 5 14-hm dan 14-km).
 
 ## Kalau nanti ada yang boleh
 

@@ -1,7 +1,7 @@
 /**
- * Where product photos may come from. Each entry is a maker's own image server, used for the photos listed in the
+ * Where product photos may come from. The makers' own image servers, plus one shop's, used for the photos listed in the
  * API's photos.json (every one with its source page). Only these go through the Next.js image optimiser, which
- * resizes them to the size a card actually shows; any other address (an admin upload, say) is shown as it is.
+ * resizes them to the size a card actually shows; any other address (an admin upload, a small shop) is shown as it is.
  */
 export const PHOTO_HOSTS: ReadonlyArray<{ hostname: string; pathname: string }> = [
   { hostname: "dlcdnwebimgs.asus.com", pathname: "/gain/**" },
@@ -21,6 +21,7 @@ export const PHOTO_HOSTS: ReadonlyArray<{ hostname: string; pathname: string }> 
   { hostname: "axiooworld.com", pathname: "/uploads/**" },
   { hostname: "id.pro.infinixmobility.com", pathname: "/media/**" },
   { hostname: "d3o31au25zfcly.cloudfront.net", pathname: "/newfileadmin/usp/inbook-x2/**" }, // Infinix Indonesia's own image server
+  { hostname: "res.cloudinary.com", pathname: "/dbuug9eey/image/upload/**" }, // Agres, a shop
 ];
 
 function matches(pattern: string, pathname: string): boolean {
