@@ -147,7 +147,7 @@ def test_importing_twice_adds_nothing_and_overwrites_nothing(seeded_app):
 
 def test_dry_run_reports_everything_and_saves_nothing(empty_app):
     report = importer.run_import(empty_app.state.db, load_raw(), dry_run=True)
-    assert report.dry_run and report.tables["models"].added == 60 and report.ok
+    assert report.dry_run and report.tables["models"].added == 100 and report.ok
     with empty_app.state.db.begin() as conn:
         assert importer.database_is_empty(conn)
     importer.run_import(empty_app.state.db, load_raw())
@@ -406,7 +406,7 @@ def test_permanent_delete_only_for_archived_and_takes_children_with_it(admin):
     after = admin.get("/api/admin/dashboard").json()
     assert after["models_total"] == dash["models_total"] - 1
     assert after["variants"] < dash["variants"] and after["prices"] < dash["prices"]
-    assert TestClient(admin.app).get("/api/models").json()["total"] == after["by_status"]["published"] == 59
+    assert TestClient(admin.app).get("/api/models").json()["total"] == after["by_status"]["published"] == 99
     survivor = admin.get("/api/admin/models", params={"page_size": 100}).json()["items"][0]
     assert admin.get(f"/api/admin/models/{survivor['id']}").json()["variants"], "other laptops keep their configurations"
 
@@ -517,11 +517,11 @@ def test_a_processor_missing_from_the_table_is_a_warning_not_an_error(admin):
 # --------------------------------------------------------------------------- #
 def test_list_search_filter_sort_and_pages(admin):
     everything = admin.get("/api/admin/models", params={"page_size": 100}).json()
-    assert everything["total"] == 60 and everything["pages"] == 1
+    assert everything["total"] == 100 and everything["pages"] == 1
     assert "ASUS" in everything["brands"] and everything["ram_options"]
 
     asus = admin.get("/api/admin/models", params={"brand": "asus", "page_size": 100}).json()
-    assert 0 < asus["total"] < 60 and all(i["brand"] == "ASUS" for i in asus["items"])
+    assert 0 < asus["total"] < 100 and all(i["brand"] == "ASUS" for i in asus["items"])
 
     by_words = admin.get("/api/admin/models", params={"q": "vivobook 16 gb"}).json()
     assert by_words["total"] >= 1  # matches the series and a configuration's RAM together
@@ -536,15 +536,15 @@ def test_list_search_filter_sort_and_pages(admin):
 
     first = admin.get("/api/admin/models", params={"page_size": 10, "sort": "name", "dir": "asc"}).json()
     second = admin.get("/api/admin/models", params={"page_size": 10, "page": 2, "sort": "name", "dir": "asc"}).json()
-    assert len(first["items"]) == 10 and first["pages"] == 6
+    assert len(first["items"]) == 10 and first["pages"] == 10
     assert {i["id"] for i in first["items"]}.isdisjoint(i["id"] for i in second["items"])
     assert [i["name"].lower() for i in first["items"]] == sorted(i["name"].lower() for i in first["items"])
 
-    assert admin.get("/api/admin/models", params={"page": 99, "page_size": 10}).json()["page"] == 6  # clamped
+    assert admin.get("/api/admin/models", params={"page": 99, "page_size": 10}).json()["page"] == 10  # clamped
     assert admin.get("/api/admin/models", params={"page_size": 3}).status_code == 422
     assert admin.get("/api/admin/models", params={"sort": "'; DROP TABLE models; --"}).status_code == 422
     assert admin.get("/api/admin/models", params={"q": "'; DROP TABLE models; --"}).json()["total"] == 0
-    assert admin.get("/api/admin/models", params={"page_size": 100}).json()["total"] == 60
+    assert admin.get("/api/admin/models", params={"page_size": 100}).json()["total"] == 100
 
 
 def test_list_can_be_narrowed_to_incomplete_laptops_and_to_photo_gaps(admin):
@@ -560,11 +560,11 @@ def test_list_can_be_narrowed_to_incomplete_laptops_and_to_photo_gaps(admin):
     assert after["total"] == incomplete["total"] + 1
 
     assert admin.get("/api/admin/models", params={"photos": "with"}).json()["total"] == 0
-    assert admin.get("/api/admin/models", params={"photos": "without", "page_size": 100}).json()["total"] == 61
+    assert admin.get("/api/admin/models", params={"photos": "without", "page_size": 100}).json()["total"] == 101
     assert upload(admin).status_code == 201
     with_photo = admin.get("/api/admin/models", params={"photos": "with"}).json()
     assert [(i["id"], i["image_count"]) for i in with_photo["items"]] == [("asus-m1405ya", 1)]
-    assert admin.get("/api/admin/models", params={"photos": "without", "page_size": 100}).json()["total"] == 60
+    assert admin.get("/api/admin/models", params={"photos": "without", "page_size": 100}).json()["total"] == 100
     assert admin.get("/api/admin/models", params={"completeness": "nonsense"}).status_code == 422
 
 
@@ -600,10 +600,10 @@ def test_dashboard_numbers_add_up(admin):
     admin.post("/api/admin/models", json=new_model())
     dash = admin.get("/api/admin/dashboard").json()
     status = dash["by_status"]
-    assert dash["models_total"] == status["published"] + status["draft"] + status["archived"] == 61
-    assert status["draft"] == 1 and status["published"] == 60
-    assert dash["variants"] == 73 and dash["prices"] == 187 and dash["images"] == 0
-    assert dash["without_images"] == 61 and sum(b["count"] for b in dash["brands"]) == 61
+    assert dash["models_total"] == status["published"] + status["draft"] + status["archived"] == 101
+    assert status["draft"] == 1 and status["published"] == 100
+    assert dash["variants"] == 121 and dash["prices"] == 244 and dash["images"] == 0
+    assert dash["without_images"] == 101 and sum(b["count"] for b in dash["brands"]) == 101
     assert dash["recent"][0]["id"] == "acme-contoh-book-14"
     assert dash["oldest_price_check"] <= dash["latest_price_check"]
 

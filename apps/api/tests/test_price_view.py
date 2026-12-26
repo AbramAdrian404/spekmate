@@ -120,10 +120,10 @@ def test_spread_new_and_used_and_age(client):
     market = price_view.market(Catalog(client.app.state.source.catalog().ds), [], date(2026, 12, 26))
     new, used = market.conditions
     assert (new.condition, used.condition) == ("baru", "bekas")
-    assert (new.shop_spread.configurations, new.shop_spread.median_percent) == (47, 10.8)
+    assert (new.shop_spread.configurations, new.shop_spread.median_percent) == (55, 9.4)
     assert new.shop_spread.examples[0].percent == max(e.percent for e in new.shop_spread.examples)
     assert len(market.new_and_used) == 2 and all(p.new and p.used for p in market.new_and_used)
-    assert market.freshness.prices == len(raw["prices"]) and market.freshness.stale == 153
+    assert market.freshness.prices == len(raw["prices"]) and market.freshness.stale == 154
     on_the_edge = price_view.market(client.app.state.source.catalog(), [], date(2026, 12, 7))
     assert on_the_edge.freshness.stale == sum(p["checked_on"] < "2026-10-08" for p in raw["prices"])
 
