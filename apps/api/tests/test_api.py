@@ -68,7 +68,8 @@ def test_cors_allows_the_local_frontend_only(client):
 def test_openapi_describes_every_endpoint(client):
     spec = client.get("/api/openapi.json").json()
     assert {"/api/health", "/api/meta", "/api/needs", "/api/models", "/api/models/{model_id}",
-            "/api/variants/{variant_id}", "/api/recommendations", "/api/methodology"} <= set(spec["paths"])
+            "/api/variants/{variant_id}", "/api/recommendations", "/api/methodology",
+            "/api/models/{model_id}/price-history", "/api/market"} <= set(spec["paths"])
     schemas = spec["components"]["schemas"]
     assert {"ModelDetailOut", "RecommendationResponse", "MethodologyOut"} <= set(schemas)
     assert set(schemas["AssessmentOut"]["properties"]["verdict"]["enum"]) == VERDICTS

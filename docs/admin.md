@@ -124,6 +124,16 @@ di transaksi yang sama dengan perubahannya. Mesin penilaian dan rekomendasi tida
   Barang habis yang harganya tidak tampil tercatat dengan harga kosong.
 - "Hanya ditambah" dijaga oleh kode dan tes, bukan oleh database. SQL manual masih bisa mengubahnya.
 
+### Yang tampil di situs
+
+Halaman tiap laptop menampilkan harga terendah yang tercatat, tanggal cek terakhir, dan grafik. Garis baru muncul kalau
+satu toko sudah dicek di tiga tanggal berbeda; sebelum itu yang tampil hanya harga dan tanggalnya. Halaman `/harga`
+merangkum semua laptop, dengan harga baru dan bekas selalu dipisah.
+
+Yang ditampilkan hanya toko yang masih ada di `prices`. Jadi kalau sebuah harga ternyata salah, hapus lewat admin:
+riwayatnya tetap tersimpan di `price_history`, tetapi tidak lagi muncul di situs. Tanpa database (mode JSON), yang
+dipakai hanya harga terkini.
+
 ### Migrasi database yang sudah berisi
 
 Jalankan **sebelum** men-deploy kode ini. Kode lama tidak terganggu oleh tabel tambahan ini.
