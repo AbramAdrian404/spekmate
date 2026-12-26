@@ -37,7 +37,8 @@ bertanggal, dan jawaban jujur soal RAM dan SSD: bisa ditambah atau tidak.
   (`/cara-menilai`). Tidak ada AI yang menentukan peringkat.
 - **Harga bertanggal dan bersumber.** Yang tampil adalah kisaran dengan tanggal cek, bukan satu angka tanpa konteks.
 - **Halaman harga** (`/harga`). Budget berapa cukup buat apa, seberapa jauh beda harga antar toko, dan harga mana yang
-  baru berubah. Riwayat harga tiap laptop ada di halamannya masing-masing.
+  baru berubah. Riwayat harga tiap laptop ada di halamannya masing-masing, bersama kisaran harga laptop baru yang
+  speknya mirip. Kisaran itu tidak memengaruhi rekomendasi.
 - **Jujur soal upgrade.** Untuk tiap konfigurasi: RAM menempel di papan, ada slot, atau setengah-setengah,
   dan SSD-nya bisa diganti atau tidak.
 - **Daftar laptop.** Semua laptop di database, dengan penilaian per kebutuhan dan rincian per konfigurasi.

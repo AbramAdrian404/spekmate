@@ -45,6 +45,7 @@ export default async function ModelPage({ params }: Props) {
   // The history is an extra: when it cannot be loaded, the page is still complete without it.
   const [model, history] = await Promise.all([fetchModel(id), load(getPriceHistory(id))]);
   const priceHistory = history.ok ? history.data.groups : [];
+  const estimates = history.ok ? (history.data.estimates ?? []) : []; // an older API does not send them yet
   const status = salesStatusLabel(model.sales_status);
   const groups = groupVerdicts(model);
   const checked = formatDate(model.checked_on);
@@ -105,7 +106,13 @@ export default async function ModelPage({ params }: Props) {
           ) : null}
 
           {model.variants.map((variant) => (
-            <VariantSection key={variant.id} variant={variant} model={model} history={priceHistory.filter((group) => group.variant_id === variant.id)} />
+            <VariantSection
+              key={variant.id}
+              variant={variant}
+              model={model}
+              history={priceHistory.filter((group) => group.variant_id === variant.id)}
+              estimate={estimates.find((item) => item.variant_id === variant.id)}
+            />
           ))}
         </div>
 

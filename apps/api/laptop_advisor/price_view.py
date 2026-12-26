@@ -14,8 +14,8 @@ from datetime import date, timedelta
 from itertools import pairwise
 from typing import Any
 
+from . import price_estimate, texts
 from . import schemas as S
-from . import texts
 from .catalog import CONDITIONS, Catalog, _is_link, _low, _mid, summarize_prices, usable
 
 Row = dict[str, Any]
@@ -86,7 +86,8 @@ def price_history(cat: Catalog, model_id: str, history: Iterable[Row]) -> S.Pric
                 lowest=S.LowestPriceOut(price=lowest.low, checked_on=lowest.checked_on, stock=lowest.stock,
                                         source=sources[index].source, source_is_link=sources[index].source_is_link),
                 last_checked=max(c.checked_on for s in sources for c in s.checks), shops=sources))
-    return S.PriceHistoryOut(model_id=model["id"], groups=groups)
+    estimates = [e for v in variants if (e := price_estimate.estimate(cat, v)) is not None]
+    return S.PriceHistoryOut(model_id=model["id"], estimates=estimates, groups=groups)
 
 
 # --------------------------------------------------------------------------- #

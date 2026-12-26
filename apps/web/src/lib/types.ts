@@ -20,6 +20,7 @@ export type PriceObservation = Schemas["PriceObservationOut"];
 export type PriceRange = Schemas["PriceRangeOut"];
 export type PriceHistory = Schemas["PriceHistoryOut"];
 export type PriceHistoryGroup = Schemas["PriceHistoryGroupOut"];
+export type PriceEstimate = Schemas["PriceEstimateOut"];
 export type ShopHistory = Schemas["ShopHistoryOut"];
 export type Market = Schemas["MarketOut"];
 export type MarketCondition = Schemas["MarketConditionOut"];

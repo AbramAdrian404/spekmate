@@ -13,6 +13,19 @@ di [analisis_harga.ipynb](analisis_harga.ipynb).
 
 Angkanya per 26 Desember 2026.
 
+## Perkiraan harga dari spek
+
+[perkiraan_harga.ipynb](perkiraan_harga.ipynb) menguji apakah harga bisa ditebak dari prosesor, grafis, RAM, dan SSD, pada
+laptop yang belum pernah dilihat modelnya.
+
+| | Median | Regresi linear | Dipasang di situs? |
+|---|---|---|---|
+| Baru (55 konfigurasi) | meleset Rp6,4 jt (54%) | meleset Rp2,9 jt (22%) | Ya, sebagai rentang |
+| Bekas (19 konfigurasi) | meleset Rp1,1 jt (19%) | meleset Rp0,7 jt (15%) | Tidak, keunggulannya hampir semua dari dua laptop |
+
+Setelah banyak harga dicek ulang, latih lagi dengan `python analysis/perkiraan_harga.py --simpan`. Skripnya menolak
+menyimpan kalau hasilnya tidak terbukti lebih baik daripada median.
+
 ## Menjalankan
 
 Dari folder utama repo. `DATABASE_URL` jangan diisi, supaya yang dipakai database lokal. Database hanya dibaca.

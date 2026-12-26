@@ -1530,6 +1530,55 @@ export interface components {
              */
             stock?: ("tersedia" | "habis") | null;
         };
+        /**
+         * PriceEstimateOut
+         * @description What laptops with these specs usually cost, as a range. Context only: ratings and recommendations ignore it.
+         */
+        PriceEstimateOut: {
+            /** Variant Id */
+            variant_id: string;
+            /**
+             * Condition
+             * @enum {string}
+             */
+            condition: "baru" | "bekas";
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+            /**
+             * Reference
+             * @description The reference price it is compared with, the same one as in price_summaries.
+             */
+            reference: number;
+            /**
+             * Position
+             * @description Where the reference price lies.
+             * @enum {string}
+             */
+            position: "di_bawah" | "di_dalam" | "di_atas";
+            /**
+             * Configurations
+             * @description How many configurations the estimate was learned from.
+             */
+            configurations: number;
+            /**
+             * Average Miss Percent
+             * @description Average miss on laptops the model had not seen.
+             */
+            average_miss_percent: number;
+            /**
+             * Coverage
+             * @description Share of unseen laptops whose price fell inside their range.
+             */
+            coverage: number;
+            /**
+             * Trained On
+             * Format: date
+             * @description Newest price the estimate was learned from.
+             */
+            trained_on: string;
+        };
         /** PriceHistoryGroupOut */
         PriceHistoryGroupOut: {
             /** Variant Id */
@@ -1552,6 +1601,11 @@ export interface components {
         PriceHistoryOut: {
             /** Model Id */
             model_id: string;
+            /**
+             * Estimates
+             * @description New configurations with common specs only.
+             */
+            estimates: components["schemas"]["PriceEstimateOut"][];
             /**
              * Groups
              * @description One per configuration and condition that has a price.

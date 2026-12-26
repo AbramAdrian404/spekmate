@@ -1,0 +1,51 @@
+{
+  "condition": "baru",
+  "trained_on": "2026-12-25",
+  "configurations": 55,
+  "models": 47,
+  "alpha": 2.1544,
+  "intercept": 16.30332,
+  "features": [
+    {
+      "name": "kelas_prosesor",
+      "mean": 2.890909,
+      "scale": 0.966206,
+      "coefficient": 0.183637,
+      "min": 1.0,
+      "max": 5.0
+    },
+    {
+      "name": "kelas_grafis",
+      "mean": 2.109091,
+      "scale": 0.730448,
+      "coefficient": 0.102469,
+      "min": 1.0,
+      "max": 4.0
+    },
+    {
+      "name": "ram_log2",
+      "mean": 3.551634,
+      "scale": 0.61248,
+      "coefficient": 0.14556,
+      "min": 3.0,
+      "max": 5.0
+    },
+    {
+      "name": "ssd_log2",
+      "mean": 8.745455,
+      "scale": 0.813928,
+      "coefficient": 0.096156,
+      "min": 7.0,
+      "max": 10.0
+    }
+  ],
+  "low": -0.363006,
+  "high": 0.395917,
+  "evaluation": {
+    "mae": 2901196,
+    "mape": 22.0,
+    "median_mae": 6365818,
+    "median_mape": 53.6,
+    "coverage": 0.818
+  }
+}
