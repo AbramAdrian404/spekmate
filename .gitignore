@@ -30,5 +30,9 @@ Thumbs.db
 ~$*
 .~lock.*#
 
+# Price check lists and history exports: working files, made by scripts in apps/api/scripts
+cek-harga-*.csv
+price_history-*.csv
+
 # Local database, uploaded photos and other machine-specific data of the API
 apps/api/.data/

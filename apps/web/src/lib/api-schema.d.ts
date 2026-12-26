@@ -88,6 +88,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/models/{model_id}/price-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every price check of one model, per configuration, condition and shop */
+        get: operations["get_price_history_api_models__model_id__price_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/market": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What laptops in this database cost, new and used apart */
+        get: operations["market_api_market_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/variants/{variant_id}": {
         parameters: {
             query?: never;
@@ -665,6 +699,19 @@ export interface components {
              */
             over_budget: number;
         };
+        /** FreshnessOut */
+        FreshnessOut: {
+            /** Prices */
+            prices: number;
+            /** Oldest */
+            oldest?: string | null;
+            /** Newest */
+            newest?: string | null;
+            /** Stale After Days */
+            stale_after_days: number;
+            /** Stale */
+            stale: number;
+        };
         /** GpuIn */
         GpuIn: {
             /** Name */
@@ -807,6 +854,73 @@ export interface components {
              */
             expires_at: string;
             user: components["schemas"]["AdminUserOut"];
+        };
+        /** LowestPriceOut */
+        LowestPriceOut: {
+            /** Price */
+            price: number;
+            /**
+             * Checked On
+             * Format: date
+             */
+            checked_on: string;
+            /** Stock */
+            stock?: ("tersedia" | "habis") | null;
+            /** Source */
+            source?: string | null;
+            /**
+             * Source Is Link
+             * @default false
+             */
+            source_is_link: boolean;
+        };
+        /** MarketConditionOut */
+        MarketConditionOut: {
+            /**
+             * Condition
+             * @enum {string}
+             */
+            condition: "baru" | "bekas";
+            /** Configurations */
+            configurations: number;
+            /** Bands */
+            bands: components["schemas"]["PriceBandOut"][];
+            shop_spread?: components["schemas"]["ShopSpreadOut"] | null;
+            /**
+             * Rechecked
+             * @description Shop prices seen on at least two days, so a change could have been noticed.
+             */
+            rechecked: number;
+            /**
+             * Changes
+             * @description Same shop, newest price against the one before. Largest first.
+             */
+            changes: components["schemas"]["PriceChangeOut"][];
+        };
+        /** MarketLaptopOut */
+        MarketLaptopOut: {
+            /** Model Id */
+            model_id: string;
+            /** Variant Id */
+            variant_id: string;
+            /** Name */
+            name: string;
+            /** Title */
+            title: string;
+        };
+        /**
+         * MarketOut
+         * @description New and used are never mixed. All figures are about the laptops in this database, not the whole market.
+         */
+        MarketOut: {
+            /** Conditions */
+            conditions: components["schemas"]["MarketConditionOut"][];
+            /**
+             * New And Used
+             * @description Configurations that have both a new and a used price.
+             */
+            new_and_used: components["schemas"]["NewUsedOut"][];
+            freshness: components["schemas"]["FreshnessOut"];
         };
         /** MeaningOut */
         MeaningOut: {
@@ -1201,6 +1315,23 @@ export interface components {
             image?: components["schemas"]["ModelImageOut"] | null;
             highlights?: components["schemas"]["SpecHighlights"];
         };
+        /** NeedCountOut */
+        NeedCountOut: {
+            /** Need Id */
+            need_id: string;
+            /** Short Name */
+            short_name: string;
+            /**
+             * Suitable
+             * @description Configurations in this price band rated Cocok for the need.
+             */
+            suitable: number;
+            /**
+             * With Notes
+             * @description Configurations in this price band rated Bisa, dengan catatan.
+             */
+            with_notes: number;
+        };
         /** NeedInfo */
         NeedInfo: {
             /**
@@ -1234,6 +1365,16 @@ export interface components {
             verdict: "cocok" | "bisa_dengan_catatan" | "data_belum_lengkap" | "kurang_cocok" | "tidak_dinilai";
             /** Verdict Label */
             verdict_label: string;
+        };
+        /** NewUsedOut */
+        NewUsedOut: {
+            laptop: components["schemas"]["MarketLaptopOut"];
+            /** New */
+            new: number;
+            /** Used */
+            used: number;
+            /** Percent */
+            percent: number;
         };
         /** NotScoredOut */
         NotScoredOut: {
@@ -1321,6 +1462,155 @@ export interface components {
             sd_card?: string | null;
             /** Lan */
             lan?: string | null;
+        };
+        /** PriceBandOut */
+        PriceBandOut: {
+            /**
+             * Low
+             * @description Inclusive. Null for the first band.
+             */
+            low?: number | null;
+            /**
+             * High
+             * @description Exclusive. Null for the last band.
+             */
+            high?: number | null;
+            /** Configurations */
+            configurations: number;
+            /** Needs */
+            needs: components["schemas"]["NeedCountOut"][];
+        };
+        /** PriceChangeOut */
+        PriceChangeOut: {
+            laptop: components["schemas"]["MarketLaptopOut"];
+            /** Before */
+            before: number;
+            /**
+             * Before On
+             * Format: date
+             */
+            before_on: string;
+            /** After */
+            after: number;
+            /**
+             * After On
+             * Format: date
+             */
+            after_on: string;
+            /** Percent */
+            percent: number;
+            /** Source */
+            source?: string | null;
+            /**
+             * Source Is Link
+             * @default false
+             */
+            source_is_link: boolean;
+        };
+        /** PriceCheckOut */
+        PriceCheckOut: {
+            /**
+             * Checked On
+             * Format: date
+             */
+            checked_on: string;
+            /**
+             * Price
+             * @description Null when the shop was checked but showed no price.
+             */
+            price?: number | null;
+            /**
+             * Low
+             * @description The lower end when the page listed a range, else the same as price.
+             */
+            low?: number | null;
+            /**
+             * Stock
+             * @description Null when nobody noted it.
+             */
+            stock?: ("tersedia" | "habis") | null;
+        };
+        /**
+         * PriceEstimateOut
+         * @description What laptops with these specs usually cost, as a range. Context only: ratings and recommendations ignore it.
+         */
+        PriceEstimateOut: {
+            /** Variant Id */
+            variant_id: string;
+            /**
+             * Condition
+             * @enum {string}
+             */
+            condition: "baru" | "bekas";
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+            /**
+             * Reference
+             * @description The reference price it is compared with, the same one as in price_summaries.
+             */
+            reference: number;
+            /**
+             * Position
+             * @description Where the reference price lies.
+             * @enum {string}
+             */
+            position: "di_bawah" | "di_dalam" | "di_atas";
+            /**
+             * Configurations
+             * @description How many configurations the estimate was learned from.
+             */
+            configurations: number;
+            /**
+             * Average Miss Percent
+             * @description Average miss on laptops the model had not seen.
+             */
+            average_miss_percent: number;
+            /**
+             * Coverage
+             * @description Share of unseen laptops whose price fell inside their range.
+             */
+            coverage: number;
+            /**
+             * Trained On
+             * Format: date
+             * @description Newest price the estimate was learned from.
+             */
+            trained_on: string;
+        };
+        /** PriceHistoryGroupOut */
+        PriceHistoryGroupOut: {
+            /** Variant Id */
+            variant_id: string;
+            /**
+             * Condition
+             * @enum {string}
+             */
+            condition: "baru" | "bekas";
+            lowest: components["schemas"]["LowestPriceOut"];
+            /**
+             * Last Checked
+             * Format: date
+             */
+            last_checked: string;
+            /** Shops */
+            shops: components["schemas"]["ShopHistoryOut"][];
+        };
+        /** PriceHistoryOut */
+        PriceHistoryOut: {
+            /** Model Id */
+            model_id: string;
+            /**
+             * Estimates
+             * @description New configurations with common specs only.
+             */
+            estimates: components["schemas"]["PriceEstimateOut"][];
+            /**
+             * Groups
+             * @description One per configuration and condition that has a price.
+             */
+            groups: components["schemas"]["PriceHistoryGroupOut"][];
         };
         /** PriceIn */
         PriceIn: {
@@ -1570,6 +1860,41 @@ export interface components {
             data_last_checked?: string | null;
         };
         /**
+         * ShopHistoryOut
+         * @description One shop's price for one configuration, one entry per day it was checked, oldest first.
+         */
+        ShopHistoryOut: {
+            /** Source */
+            source?: string | null;
+            /**
+             * Source Is Link
+             * @default false
+             */
+            source_is_link: boolean;
+            /** Checks */
+            checks: components["schemas"]["PriceCheckOut"][];
+            /**
+             * Enough For Line
+             * @description At least three days with a price. Fewer must not be drawn as a trend.
+             */
+            enough_for_line: boolean;
+        };
+        /**
+         * ShopSpreadOut
+         * @description How far apart shops are for exactly the same configuration, as a percentage of the cheapest.
+         */
+        ShopSpreadOut: {
+            /** Configurations */
+            configurations: number;
+            /** Median Percent */
+            median_percent: number;
+            /**
+             * Examples
+             * @description The widest gaps.
+             */
+            examples: components["schemas"]["SpreadExampleOut"][];
+        };
+        /**
          * SpecHighlights
          * @description What a model's configurations offer, for catalog cards and filters. Only values that exist in the data.
          */
@@ -1651,6 +1976,16 @@ export interface components {
             warranty_months?: number | null;
             /** Battery Warranty Months */
             battery_warranty_months?: number | null;
+        };
+        /** SpreadExampleOut */
+        SpreadExampleOut: {
+            laptop: components["schemas"]["MarketLaptopOut"];
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+            /** Percent */
+            percent: number;
         };
         /** StatusCounts */
         StatusCounts: {
@@ -2169,6 +2504,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_price_history_api_models__model_id__price_history_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceHistoryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    market_api_market_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketOut"];
                 };
             };
         };

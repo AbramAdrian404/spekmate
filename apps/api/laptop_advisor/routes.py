@@ -1,11 +1,13 @@
 """HTTP endpoints. Everything lives under /api so the frontend can proxy a single prefix."""
 from __future__ import annotations
 
+from datetime import date
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 
+from . import price_view
 from . import schemas as S
 from .catalog import Catalog
 from .recommend import UnknownNeed, recommend
@@ -70,6 +72,21 @@ def get_model(model_id: str, cat: CatalogDep) -> S.ModelDetailOut:
     if detail is None:
         raise HTTPException(status_code=404, detail=f"Model '{model_id}' tidak ditemukan.")
     return detail
+
+
+@router.get("/models/{model_id}/price-history", response_model=S.PriceHistoryOut, tags=["catalog"],
+            summary="Every price check of one model, per configuration, condition and shop")
+def get_price_history(model_id: str, request: Request, cat: CatalogDep) -> S.PriceHistoryOut:
+    out = price_view.price_history(cat, model_id, request.app.state.source.price_history(model_id))
+    if out is None:
+        raise HTTPException(status_code=404, detail=f"Model '{model_id}' tidak ditemukan.")
+    return out
+
+
+@router.get("/market", response_model=S.MarketOut, tags=["catalog"],
+            summary="What laptops in this database cost, new and used apart")
+def market(request: Request, cat: CatalogDep) -> S.MarketOut:
+    return price_view.market(cat, request.app.state.source.price_history(), date.today())
 
 
 @router.get("/variants/{variant_id}", response_model=S.VariantOut, tags=["catalog"], summary="One configuration")

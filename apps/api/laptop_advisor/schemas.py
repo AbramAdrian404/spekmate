@@ -106,6 +106,138 @@ class PriceRangeOut(BaseModel):
     high: int
 
 
+class PriceCheckOut(BaseModel):
+    checked_on: date
+    price: int | None = Field(None, description="Null when the shop was checked but showed no price.")
+    low: int | None = Field(None, description="The lower end when the page listed a range, else the same as price.")
+    stock: Literal["tersedia", "habis"] | None = Field(None, description="Null when nobody noted it.")
+
+
+class ShopHistoryOut(BaseModel):
+    """One shop's price for one configuration, one entry per day it was checked, oldest first."""
+
+    source: str | None = None
+    source_is_link: bool = False
+    checks: list[PriceCheckOut]
+    enough_for_line: bool = Field(description="At least three days with a price. Fewer must not be drawn as a trend.")
+
+
+class LowestPriceOut(BaseModel):
+    price: int
+    checked_on: date
+    stock: Literal["tersedia", "habis"] | None = None
+    source: str | None = None
+    source_is_link: bool = False
+
+
+class PriceHistoryGroupOut(BaseModel):
+    variant_id: str
+    condition: Condition
+    lowest: LowestPriceOut
+    last_checked: date
+    shops: list[ShopHistoryOut]
+
+
+class PriceEstimateOut(BaseModel):
+    """What laptops with these specs usually cost, as a range. Context only: ratings and recommendations ignore it."""
+
+    variant_id: str
+    condition: Condition
+    low: int
+    high: int
+    reference: int = Field(description="The reference price it is compared with, the same one as in price_summaries.")
+    position: Literal["di_bawah", "di_dalam", "di_atas"] = Field(description="Where the reference price lies.")
+    configurations: int = Field(description="How many configurations the estimate was learned from.")
+    average_miss_percent: float = Field(description="Average miss on laptops the model had not seen.")
+    coverage: float = Field(description="Share of unseen laptops whose price fell inside their range.")
+    trained_on: date = Field(description="Newest price the estimate was learned from.")
+
+
+class PriceHistoryOut(BaseModel):
+    model_id: str
+    estimates: list[PriceEstimateOut] = Field(description="New configurations with common specs only.")
+    groups: list[PriceHistoryGroupOut] = Field(description="One per configuration and condition that has a price.")
+
+
+class MarketLaptopOut(BaseModel):
+    model_id: str
+    variant_id: str
+    name: str
+    title: str
+
+
+class NeedCountOut(BaseModel):
+    need_id: str
+    short_name: str
+    suitable: int = Field(description="Configurations in this price band rated Cocok for the need.")
+    with_notes: int = Field(description="Configurations in this price band rated Bisa, dengan catatan.")
+
+
+class PriceBandOut(BaseModel):
+    low: int | None = Field(None, description="Inclusive. Null for the first band.")
+    high: int | None = Field(None, description="Exclusive. Null for the last band.")
+    configurations: int
+    needs: list[NeedCountOut]
+
+
+class SpreadExampleOut(BaseModel):
+    laptop: MarketLaptopOut
+    low: int
+    high: int
+    percent: float
+
+
+class ShopSpreadOut(BaseModel):
+    """How far apart shops are for exactly the same configuration, as a percentage of the cheapest."""
+
+    configurations: int
+    median_percent: float
+    examples: list[SpreadExampleOut] = Field(description="The widest gaps.")
+
+
+class PriceChangeOut(BaseModel):
+    laptop: MarketLaptopOut
+    before: int
+    before_on: date
+    after: int
+    after_on: date
+    percent: float
+    source: str | None = None
+    source_is_link: bool = False
+
+
+class MarketConditionOut(BaseModel):
+    condition: Condition
+    configurations: int
+    bands: list[PriceBandOut]
+    shop_spread: ShopSpreadOut | None = None
+    rechecked: int = Field(description="Shop prices seen on at least two days, so a change could have been noticed.")
+    changes: list[PriceChangeOut] = Field(description="Same shop, newest price against the one before. Largest first.")
+
+
+class NewUsedOut(BaseModel):
+    laptop: MarketLaptopOut
+    new: int
+    used: int
+    percent: float
+
+
+class FreshnessOut(BaseModel):
+    prices: int
+    oldest: date | None = None
+    newest: date | None = None
+    stale_after_days: int
+    stale: int
+
+
+class MarketOut(BaseModel):
+    """New and used are never mixed. All figures are about the laptops in this database, not the whole market."""
+
+    conditions: list[MarketConditionOut]
+    new_and_used: list[NewUsedOut] = Field(description="Configurations that have both a new and a used price.")
+    freshness: FreshnessOut
+
+
 # --------------------------------------------------------------------------- #
 # Specs
 # --------------------------------------------------------------------------- #

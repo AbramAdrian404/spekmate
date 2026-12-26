@@ -19,7 +19,7 @@ describe("MobileMenu", () => {
     expect(screen.queryByRole("link", { name: "Beranda" })).toBeNull();
   });
 
-  it("opens with the four links, and closes with the button, Escape, a tap outside, or a link", async () => {
+  it("opens with the menu links, and closes with the button, Escape, a tap outside, or a link", async () => {
     path = "/laptop";
     render(
       <div>
@@ -30,7 +30,7 @@ describe("MobileMenu", () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Buka menu" }));
     const nav = screen.getByRole("navigation", { name: "Menu utama" });
-    expect(Array.from(nav.querySelectorAll("a")).map((a) => a.textContent)).toEqual(["Beranda", "Temukan laptop", "Daftar laptop", "Cara menilai"]);
+    expect(Array.from(nav.querySelectorAll("a")).map((a) => a.textContent)).toEqual(["Beranda", "Temukan laptop", "Daftar laptop", "Harga", "Cara menilai"]);
     expect(screen.getByRole("button", { name: "Tutup menu" })).toHaveAttribute("aria-expanded", "true");
 
     await user.click(screen.getByRole("button", { name: "Tutup menu" }));

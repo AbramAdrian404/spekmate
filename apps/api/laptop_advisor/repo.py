@@ -6,7 +6,8 @@ configurations and prices are saved together or not at all.
 Reads return plain dictionaries with the same keys as the JSON the rule engine always used. Writes validate
 relationships (a price belongs to a configuration of *this* model) because the request models only check single
 fields. Nothing here deletes anything on its own: a configuration or a price disappears only when the admin's form
-no longer contains it, and a whole model is removed only after it was archived first.
+no longer contains it, and a whole model is removed only after it was archived first. A price that is added, changed or
+removed is also written to the price history, in the same transaction.
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ from typing import Any
 from sqlalchemy import Connection, delete, func, insert, select, update
 
 from . import fields as F
+from . import history
 from .db import bump_version
 from .tables import cpus, gpus, images, models, prices, variants
 
@@ -197,10 +199,11 @@ def _model_row(conn: Connection, model_id: str) -> Any:
 def _insert_price(conn: Connection, variant_id: str, data: Row, now: datetime) -> None:
     values = values_for(F.PRICE_FIELDS, data, skip=("variant_id",))
     conn.execute(insert(prices).values(variant_id=variant_id, created_at=now, updated_at=now, **values))
+    history.record(conn, {"variant_id": variant_id, **values}, now)
 
 
 def _sync_prices(conn: Connection, variant_id: str, payload: list[Row], now: datetime, where: tuple) -> None:
-    existing = {r["id"] for r in conn.execute(select(prices.c.id).where(prices.c.variant_id == variant_id)).mappings()}
+    existing = {r["id"]: r for r in conn.execute(select(prices).where(prices.c.variant_id == variant_id)).mappings()}
     keep: set[int] = set()
     for index, item in enumerate(payload):
         price_id = item.get("id")
@@ -212,8 +215,14 @@ def _sync_prices(conn: Connection, variant_id: str, payload: list[Row], now: dat
         keep.add(price_id)
         values = values_for(F.PRICE_FIELDS, item, skip=("variant_id",))
         conn.execute(update(prices).where(prices.c.id == price_id).values(updated_at=now, **values))
-    gone = existing - keep
+        # The form sends every price on every save, so only the ones that really changed are history.
+        before, after = existing[price_id], {**existing[price_id], **values}
+        if history.differs(before, after):
+            history.record(conn, before, now)
+            history.record(conn, after, now)
+    gone = existing.keys() - keep
     if gone:
+        history.record_stored(conn, prices.c.id.in_(gone), now)
         conn.execute(delete(prices).where(prices.c.id.in_(gone)))
 
 
@@ -257,6 +266,7 @@ def _sync_variants(conn: Connection, model_id: str, payload: list[Row], now: dat
         if item.get("prices") is not None:
             _sync_prices(conn, variant_id, item["prices"], now, (*where, "prices"))
     for variant_id in existing - keep:
+        history.record_stored(conn, prices.c.variant_id == variant_id, now)
         conn.execute(delete(prices).where(prices.c.variant_id == variant_id))
         conn.execute(delete(variants).where(variants.c.id == variant_id))
 
@@ -315,6 +325,7 @@ def delete_permanently(conn: Connection, model_id: str) -> list[tuple[str, str]]
     keys = [(r["storage_key"], r["url"]) for r in
             conn.execute(select(images.c.storage_key, images.c.url).where(images.c.model_id == real_id)).mappings()]
     if variant_ids:
+        history.record_stored(conn, prices.c.variant_id.in_(variant_ids), now_utc())
         conn.execute(delete(prices).where(prices.c.variant_id.in_(variant_ids)))
     conn.execute(delete(variants).where(variants.c.model_id == real_id))
     conn.execute(delete(images).where(images.c.model_id == real_id))

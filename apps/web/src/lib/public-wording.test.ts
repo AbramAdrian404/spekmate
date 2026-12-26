@@ -30,7 +30,7 @@ function visibleLines(source: string): string[] {
 
 describe("public wording", () => {
   it("names the main page 'Temukan laptop' in the menu, in this order", () => {
-    expect(NAV.map((item) => item.label)).toEqual(["Beranda", "Temukan laptop", "Daftar laptop", "Cara menilai"]);
+    expect(NAV.map((item) => item.label)).toEqual(["Beranda", "Temukan laptop", "Daftar laptop", "Harga", "Cara menilai"]);
     expect(NAV.find((item) => item.label === "Temukan laptop")?.href).toBe("/konsultasi");
   });
 

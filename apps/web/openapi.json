@@ -240,6 +240,69 @@
         }
       }
     },
+    "/api/models/{model_id}/price-history": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Every price check of one model, per configuration, condition and shop",
+        "operationId": "get_price_history_api_models__model_id__price_history_get",
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceHistoryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/market": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "What laptops in this database cost, new and used apart",
+        "operationId": "market_api_market_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/variants/{variant_id}": {
       "get": {
         "tags": [
@@ -2395,6 +2458,53 @@
         "title": "Exclusions",
         "description": "How many options were filtered out, and why. Shown so the visitor can see nothing is hidden."
       },
+      "FreshnessOut": {
+        "properties": {
+          "prices": {
+            "type": "integer",
+            "title": "Prices"
+          },
+          "oldest": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oldest"
+          },
+          "newest": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newest"
+          },
+          "stale_after_days": {
+            "type": "integer",
+            "title": "Stale After Days"
+          },
+          "stale": {
+            "type": "integer",
+            "title": "Stale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prices",
+          "stale_after_days",
+          "stale"
+        ],
+        "title": "FreshnessOut"
+      },
       "GpuIn": {
         "properties": {
           "name": {
@@ -2980,6 +3090,169 @@
           "user"
         ],
         "title": "LoginOut"
+      },
+      "LowestPriceOut": {
+        "properties": {
+          "price": {
+            "type": "integer",
+            "title": "Price"
+          },
+          "checked_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Checked On"
+          },
+          "stock": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "tersedia",
+                  "habis"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "source_is_link": {
+            "type": "boolean",
+            "title": "Source Is Link",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "price",
+          "checked_on"
+        ],
+        "title": "LowestPriceOut"
+      },
+      "MarketConditionOut": {
+        "properties": {
+          "condition": {
+            "type": "string",
+            "enum": [
+              "baru",
+              "bekas"
+            ],
+            "title": "Condition"
+          },
+          "configurations": {
+            "type": "integer",
+            "title": "Configurations"
+          },
+          "bands": {
+            "items": {
+              "$ref": "#/components/schemas/PriceBandOut"
+            },
+            "type": "array",
+            "title": "Bands"
+          },
+          "shop_spread": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShopSpreadOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rechecked": {
+            "type": "integer",
+            "title": "Rechecked",
+            "description": "Shop prices seen on at least two days, so a change could have been noticed."
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/PriceChangeOut"
+            },
+            "type": "array",
+            "title": "Changes",
+            "description": "Same shop, newest price against the one before. Largest first."
+          }
+        },
+        "type": "object",
+        "required": [
+          "condition",
+          "configurations",
+          "bands",
+          "rechecked",
+          "changes"
+        ],
+        "title": "MarketConditionOut"
+      },
+      "MarketLaptopOut": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "variant_id": {
+            "type": "string",
+            "title": "Variant Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "variant_id",
+          "name",
+          "title"
+        ],
+        "title": "MarketLaptopOut"
+      },
+      "MarketOut": {
+        "properties": {
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/MarketConditionOut"
+            },
+            "type": "array",
+            "title": "Conditions"
+          },
+          "new_and_used": {
+            "items": {
+              "$ref": "#/components/schemas/NewUsedOut"
+            },
+            "type": "array",
+            "title": "New And Used",
+            "description": "Configurations that have both a new and a used price."
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/FreshnessOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "conditions",
+          "new_and_used",
+          "freshness"
+        ],
+        "title": "MarketOut",
+        "description": "New and used are never mixed. All figures are about the laptops in this database, not the whole market."
       },
       "MeaningOut": {
         "properties": {
@@ -4433,6 +4706,36 @@
         ],
         "title": "ModelSummaryOut"
       },
+      "NeedCountOut": {
+        "properties": {
+          "need_id": {
+            "type": "string",
+            "title": "Need Id"
+          },
+          "short_name": {
+            "type": "string",
+            "title": "Short Name"
+          },
+          "suitable": {
+            "type": "integer",
+            "title": "Suitable",
+            "description": "Configurations in this price band rated Cocok for the need."
+          },
+          "with_notes": {
+            "type": "integer",
+            "title": "With Notes",
+            "description": "Configurations in this price band rated Bisa, dengan catatan."
+          }
+        },
+        "type": "object",
+        "required": [
+          "need_id",
+          "short_name",
+          "suitable",
+          "with_notes"
+        ],
+        "title": "NeedCountOut"
+      },
       "NeedInfo": {
         "properties": {
           "id": {
@@ -4522,6 +4825,33 @@
           "verdict_label"
         ],
         "title": "NeedVerdictOut"
+      },
+      "NewUsedOut": {
+        "properties": {
+          "laptop": {
+            "$ref": "#/components/schemas/MarketLaptopOut"
+          },
+          "new": {
+            "type": "integer",
+            "title": "New"
+          },
+          "used": {
+            "type": "integer",
+            "title": "Used"
+          },
+          "percent": {
+            "type": "number",
+            "title": "Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "laptop",
+          "new",
+          "used",
+          "percent"
+        ],
+        "title": "NewUsedOut"
       },
       "NotScoredOut": {
         "properties": {
@@ -4791,6 +5121,306 @@
         },
         "type": "object",
         "title": "PortsOut"
+      },
+      "PriceBandOut": {
+        "properties": {
+          "low": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low",
+            "description": "Inclusive. Null for the first band."
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High",
+            "description": "Exclusive. Null for the last band."
+          },
+          "configurations": {
+            "type": "integer",
+            "title": "Configurations"
+          },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/NeedCountOut"
+            },
+            "type": "array",
+            "title": "Needs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "configurations",
+          "needs"
+        ],
+        "title": "PriceBandOut"
+      },
+      "PriceChangeOut": {
+        "properties": {
+          "laptop": {
+            "$ref": "#/components/schemas/MarketLaptopOut"
+          },
+          "before": {
+            "type": "integer",
+            "title": "Before"
+          },
+          "before_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Before On"
+          },
+          "after": {
+            "type": "integer",
+            "title": "After"
+          },
+          "after_on": {
+            "type": "string",
+            "format": "date",
+            "title": "After On"
+          },
+          "percent": {
+            "type": "number",
+            "title": "Percent"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "source_is_link": {
+            "type": "boolean",
+            "title": "Source Is Link",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "laptop",
+          "before",
+          "before_on",
+          "after",
+          "after_on",
+          "percent"
+        ],
+        "title": "PriceChangeOut"
+      },
+      "PriceCheckOut": {
+        "properties": {
+          "checked_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Checked On"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price",
+            "description": "Null when the shop was checked but showed no price."
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low",
+            "description": "The lower end when the page listed a range, else the same as price."
+          },
+          "stock": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "tersedia",
+                  "habis"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock",
+            "description": "Null when nobody noted it."
+          }
+        },
+        "type": "object",
+        "required": [
+          "checked_on"
+        ],
+        "title": "PriceCheckOut"
+      },
+      "PriceEstimateOut": {
+        "properties": {
+          "variant_id": {
+            "type": "string",
+            "title": "Variant Id"
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "baru",
+              "bekas"
+            ],
+            "title": "Condition"
+          },
+          "low": {
+            "type": "integer",
+            "title": "Low"
+          },
+          "high": {
+            "type": "integer",
+            "title": "High"
+          },
+          "reference": {
+            "type": "integer",
+            "title": "Reference",
+            "description": "The reference price it is compared with, the same one as in price_summaries."
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "di_bawah",
+              "di_dalam",
+              "di_atas"
+            ],
+            "title": "Position",
+            "description": "Where the reference price lies."
+          },
+          "configurations": {
+            "type": "integer",
+            "title": "Configurations",
+            "description": "How many configurations the estimate was learned from."
+          },
+          "average_miss_percent": {
+            "type": "number",
+            "title": "Average Miss Percent",
+            "description": "Average miss on laptops the model had not seen."
+          },
+          "coverage": {
+            "type": "number",
+            "title": "Coverage",
+            "description": "Share of unseen laptops whose price fell inside their range."
+          },
+          "trained_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Trained On",
+            "description": "Newest price the estimate was learned from."
+          }
+        },
+        "type": "object",
+        "required": [
+          "variant_id",
+          "condition",
+          "low",
+          "high",
+          "reference",
+          "position",
+          "configurations",
+          "average_miss_percent",
+          "coverage",
+          "trained_on"
+        ],
+        "title": "PriceEstimateOut",
+        "description": "What laptops with these specs usually cost, as a range. Context only: ratings and recommendations ignore it."
+      },
+      "PriceHistoryGroupOut": {
+        "properties": {
+          "variant_id": {
+            "type": "string",
+            "title": "Variant Id"
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "baru",
+              "bekas"
+            ],
+            "title": "Condition"
+          },
+          "lowest": {
+            "$ref": "#/components/schemas/LowestPriceOut"
+          },
+          "last_checked": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Checked"
+          },
+          "shops": {
+            "items": {
+              "$ref": "#/components/schemas/ShopHistoryOut"
+            },
+            "type": "array",
+            "title": "Shops"
+          }
+        },
+        "type": "object",
+        "required": [
+          "variant_id",
+          "condition",
+          "lowest",
+          "last_checked",
+          "shops"
+        ],
+        "title": "PriceHistoryGroupOut"
+      },
+      "PriceHistoryOut": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "estimates": {
+            "items": {
+              "$ref": "#/components/schemas/PriceEstimateOut"
+            },
+            "type": "array",
+            "title": "Estimates",
+            "description": "New configurations with common specs only."
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/PriceHistoryGroupOut"
+            },
+            "type": "array",
+            "title": "Groups",
+            "description": "One per configuration and condition that has a price."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "estimates",
+          "groups"
+        ],
+        "title": "PriceHistoryOut"
       },
       "PriceIn": {
         "properties": {
@@ -5612,6 +6242,73 @@
         ],
         "title": "RecommendationResponse"
       },
+      "ShopHistoryOut": {
+        "properties": {
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "source_is_link": {
+            "type": "boolean",
+            "title": "Source Is Link",
+            "default": false
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/PriceCheckOut"
+            },
+            "type": "array",
+            "title": "Checks"
+          },
+          "enough_for_line": {
+            "type": "boolean",
+            "title": "Enough For Line",
+            "description": "At least three days with a price. Fewer must not be drawn as a trend."
+          }
+        },
+        "type": "object",
+        "required": [
+          "checks",
+          "enough_for_line"
+        ],
+        "title": "ShopHistoryOut",
+        "description": "One shop's price for one configuration, one entry per day it was checked, oldest first."
+      },
+      "ShopSpreadOut": {
+        "properties": {
+          "configurations": {
+            "type": "integer",
+            "title": "Configurations"
+          },
+          "median_percent": {
+            "type": "number",
+            "title": "Median Percent"
+          },
+          "examples": {
+            "items": {
+              "$ref": "#/components/schemas/SpreadExampleOut"
+            },
+            "type": "array",
+            "title": "Examples",
+            "description": "The widest gaps."
+          }
+        },
+        "type": "object",
+        "required": [
+          "configurations",
+          "median_percent",
+          "examples"
+        ],
+        "title": "ShopSpreadOut",
+        "description": "How far apart shops are for exactly the same configuration, as a percentage of the cheapest."
+      },
       "SpecHighlights": {
         "properties": {
           "cpus": {
@@ -5940,6 +6637,33 @@
           "display"
         ],
         "title": "SpecsOut"
+      },
+      "SpreadExampleOut": {
+        "properties": {
+          "laptop": {
+            "$ref": "#/components/schemas/MarketLaptopOut"
+          },
+          "low": {
+            "type": "integer",
+            "title": "Low"
+          },
+          "high": {
+            "type": "integer",
+            "title": "High"
+          },
+          "percent": {
+            "type": "number",
+            "title": "Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "laptop",
+          "low",
+          "high",
+          "percent"
+        ],
+        "title": "SpreadExampleOut"
       },
       "StatusCounts": {
         "properties": {

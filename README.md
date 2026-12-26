@@ -36,6 +36,9 @@ bertanggal, dan jawaban jujur soal RAM dan SSD: bisa ditambah atau tidak.
 - **Aturan yang terbuka.** Tiap laptop dinilai dari ambang batas yang bisa dibaca di halaman *Cara menilai*
   (`/cara-menilai`). Tidak ada AI yang menentukan peringkat.
 - **Harga bertanggal dan bersumber.** Yang tampil adalah kisaran dengan tanggal cek, bukan satu angka tanpa konteks.
+- **Halaman harga** (`/harga`). Budget berapa cukup buat apa, seberapa jauh beda harga antar toko, dan harga mana yang
+  baru berubah. Riwayat harga tiap laptop ada di halamannya masing-masing, bersama kisaran harga laptop baru yang
+  speknya mirip. Kisaran itu tidak memengaruhi rekomendasi.
 - **Jujur soal upgrade.** Untuk tiap konfigurasi: RAM menempel di papan, ada slot, atau setengah-setengah,
   dan SSD-nya bisa diganti atau tidak.
 - **Daftar laptop.** Semua laptop di database, dengan penilaian per kebutuhan dan rincian per konfigurasi.
@@ -262,8 +265,14 @@ Tidak ada rahasia di proyek ini; semua nilai di atas aman dilihat orang lain.
 ## Dashboard admin
 
 Data laptop dikelola lewat panel di `/admin` (login, tabel, form, foto), bukan dengan mengedit spreadsheet.
-Cara menyiapkan, prosedur masuk, struktur halaman, skema database, hasil migrasi Excel, dan catatan keamanan ada di
+Cara menyiapkan, prosedur masuk, struktur halaman, skema database, riwayat harga, hasil migrasi Excel, dan catatan keamanan ada di
 [docs/admin.md](docs/admin.md).
+
+Hasil membaca data harganya (beda harga antar toko, spek yang paling berhubungan dengan harga) ada di
+[analysis](analysis/README.md).
+
+Cara memeriksa harga yang sudah lama lewat CSV, dan toko mana yang melarang pengambilan otomatis, ada di
+[docs/sumber-harga.md](docs/sumber-harga.md).
 
 ## Memperbarui data
 

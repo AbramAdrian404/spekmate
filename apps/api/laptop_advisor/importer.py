@@ -4,6 +4,8 @@ Rules:
   * Nothing existing is overwritten or deleted. A row whose id/name is already in the database is skipped, so running
     the import twice changes nothing, and an admin's edits are never undone. `update_existing=True` is the one,
     explicit way to overwrite.
+  * A price the admin replaced or deleted does not come back. The price history still knows it, which tells it apart
+    from a price that is new in the spreadsheet. A configuration this import adds gets all its prices.
   * Nothing is invented. A blank stays blank, "unknown" stays "unknown".
   * The whole import is one transaction: it is complete or it did not happen. `dry_run` does everything and rolls back.
   * The report says what was added, skipped, added-but-worth-checking, and what could not be added (and why).
@@ -19,9 +21,10 @@ from typing import Any
 from sqlalchemy import Connection, func, insert, select, update
 
 from . import fields as F
+from . import history
 from .db import bump_version
 from .repo import Row, _next_position, now_utc, values_for
-from .tables import cpus, gpus, models, prices, variants
+from .tables import cpus, gpus, models, price_history, prices, variants
 
 
 @dataclass
@@ -133,6 +136,7 @@ def import_dataset(conn: Connection, raw: dict[str, Any], *, update_existing: bo
             if value and str(value).lower() not in names:
                 report.review.append(f"variants {row.get('id')}: {label} '{value}' belum ada di tabel {column}s, "
                                      "jadi tingkatnya belum diketahui.")
+    old_variants = set(_names(conn, variants, "id"))
     variant_ids = {v.lower() for v in put("variants", variants, F.VARIANT_FIELDS, "id", usable_variants, "variants")}
 
     stats = report.table("prices")
@@ -142,6 +146,7 @@ def import_dataset(conn: Connection, raw: dict[str, Any], *, update_existing: bo
                     "checked_on": r["checked_on"].isoformat() if r["checked_on"] else None})
         for r in conn.execute(select(prices)).mappings()
     }
+    seen_before = set(conn.execute(select(price_history.c.fingerprint)).scalars())
     for index, row in enumerate(raw["prices"], start=1):
         where = f"prices #{index} ({row.get('variant_id')})"
         if str(row.get("variant_id") or "").lower() not in variant_ids:
@@ -153,11 +158,14 @@ def import_dataset(conn: Connection, raw: dict[str, Any], *, update_existing: bo
             report.failed.append(f"{where}: tidak ada harga terendah maupun tertinggi.")
             continue
         key = _price_key(row)
-        if key in existing:
+        values = values_for(F.PRICE_FIELDS, row)
+        withdrawn = str(row["variant_id"]).lower() in old_variants and history.fingerprint(values) in seen_before
+        if key in existing or withdrawn:
             stats.skipped += 1
             continue
         existing.add(key)
-        conn.execute(insert(prices).values(created_at=now, updated_at=now, **values_for(F.PRICE_FIELDS, row)))
+        conn.execute(insert(prices).values(created_at=now, updated_at=now, **values))
+        history.record(conn, values, now)
         stats.added += 1
         problems = _problems(F.PRICE_FIELDS, row)
         if problems:

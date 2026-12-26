@@ -11,6 +11,7 @@ The database is the one in DATABASE_URL (see laptop_advisor/config.py); without 
 What it promises:
   * Rows already in the database are skipped, not overwritten, so running it twice changes nothing and an admin's
     edits are never undone. --update-existing is the one deliberate way to overwrite, and it asks first.
+  * A price the admin replaced or deleted stays gone, also with --update-existing.
   * Nothing is invented: a blank stays blank, "unknown" stays "unknown".
   * It is one transaction. It finishes completely or not at all.
   * The report lists what was added, skipped, kept but worth checking, and what could not be added, and why.

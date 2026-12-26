@@ -30,12 +30,12 @@ from sqlalchemy import (
     true,
 )
 
-from .fields import CPU_FIELDS, GPU_FIELDS, MODEL_FIELDS, PRICE_FIELDS, VARIANT_FIELDS, Field
+from .fields import CPU_FIELDS, GPU_FIELDS, HISTORY_FIELDS, MODEL_FIELDS, PRICE_FIELDS, VARIANT_FIELDS, Field
 
 metadata = MetaData()
 
 # Bumped whenever the table layout changes, so a future migration knows where a database stands.
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 def _column(field: Field, *, primary_key: bool = False, nullable: bool = True, money: bool = False) -> Column:
@@ -53,10 +53,11 @@ def _column(field: Field, *, primary_key: bool = False, nullable: bool = True, m
 
 
 def _columns(fields: tuple[Field, ...], key: str | None, *, money: tuple[str, ...] = (),
-             fks: dict | None = None) -> list:
+             fks: dict | None = None, required: tuple[str, ...] = ()) -> list:
     cols = []
     for field in fields:
-        col = _column(field, primary_key=field.name == key, money=field.name in money)
+        col = _column(field, primary_key=field.name == key, money=field.name in money,
+                      nullable=field.name not in required)
         if fks and field.name in fks:
             col = Column(field.name, col.type, ForeignKey(fks[field.name]), nullable=False, index=True)
         cols.append(col)
@@ -96,6 +97,18 @@ prices = Table(
     *_columns(PRICE_FIELDS, None, money=("low", "high", "mid"), fks={"variant_id": "variants.id"}),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# Every price ever seen, one row per check. Rows are only added (see history.py), so what `prices` replaces or
+# deletes stays readable here. `variant_id` has no foreign key on purpose: the history outlives a deleted
+# configuration. `fingerprint` is what stops the same check from being written twice.
+price_history = Table(
+    "price_history",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    *_columns(HISTORY_FIELDS, None, money=("low", "high", "mid"), required=("variant_id", "condition")),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("fingerprint", String(64), nullable=False, unique=True),
 )
 
 # Several photos per model. Only the URL and a storage key are kept, never the file itself.
@@ -151,6 +164,7 @@ app_state = Table(
 )
 
 Index("ix_prices_variant_condition", prices.c.variant_id, prices.c.condition)
+Index("ix_price_history_series", price_history.c.variant_id, price_history.c.condition, price_history.c.checked_on)
 Index("ix_variants_model_position", variants.c.model_id, variants.c.position)
 UniqueConstraint(images.c.model_id, images.c.storage_key, name="uq_images_model_key")
 

@@ -1,0 +1,5 @@
+-r ../apps/api/requirements-dev.txt
+pandas
+matplotlib
+jupyterlab
+scikit-learn
