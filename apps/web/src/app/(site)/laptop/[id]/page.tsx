@@ -9,7 +9,7 @@ import { PhotoCredit } from "@/components/photo-credit";
 import { ShopLinks } from "@/components/shop-links";
 import { VariantSection } from "@/components/variant-section";
 import { VerdictBadge } from "@/components/verdict-badge";
-import { ApiError, getModel, getModels } from "@/lib/api";
+import { ApiError, getModel, getModels, getPriceHistory, load } from "@/lib/api";
 import { formatDate, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL, salesStatusLabel } from "@/lib/labels";
 import type { ModelDetail } from "@/lib/types";
@@ -42,7 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ModelPage({ params }: Props) {
   const { id } = await params;
-  const model = await fetchModel(id);
+  // The history is an extra: when it cannot be loaded, the page is still complete without it.
+  const [model, history] = await Promise.all([fetchModel(id), load(getPriceHistory(id))]);
+  const priceHistory = history.ok ? history.data.groups : [];
   const status = salesStatusLabel(model.sales_status);
   const groups = groupVerdicts(model);
   const checked = formatDate(model.checked_on);
@@ -103,7 +105,7 @@ export default async function ModelPage({ params }: Props) {
           ) : null}
 
           {model.variants.map((variant) => (
-            <VariantSection key={variant.id} variant={variant} model={model} />
+            <VariantSection key={variant.id} variant={variant} model={model} history={priceHistory.filter((group) => group.variant_id === variant.id)} />
           ))}
         </div>
 

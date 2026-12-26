@@ -39,6 +39,8 @@ const STORE_NAMES: Record<string, string> = {
   "axiooworld.com": "Situs Axioo",
   "advandigital.com": "Situs Advan",
   "els.id": "ELS Computer",
+  "poinxtra.cimbniaga.co.id": "Poin Xtra",
+  "ekatalog.its.ac.id": "E-katalog ITS",
 };
 
 const CONDITION_ORDER: Condition[] = ["baru", "bekas"];
@@ -72,6 +74,12 @@ export function storeName(url: URL): string {
     return seller ? `${name} · ${seller}` : name;
   }
   return name;
+}
+
+/** What to call the place a price came from: the shop's name, or the note itself when it is not a link. */
+export function sourceName(source: string | null | undefined): string {
+  const url = parse(source);
+  return url ? storeName(url) : source || "sumber belum dicatat";
 }
 
 export function shopLinks(variants: Priced[]): ShopLink[] {

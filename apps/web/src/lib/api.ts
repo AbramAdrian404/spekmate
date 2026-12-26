@@ -3,11 +3,13 @@ import "server-only";
 import { resolveApiUrl } from "./api-url";
 import type {
   ConditionFilter,
+  Market,
   Meta,
   Methodology,
   ModelDetail,
   ModelList,
   NeedInfo,
+  PriceHistory,
   RecommendationRequest,
   RecommendationResponse,
 } from "./types";
@@ -160,6 +162,14 @@ export function getModels(filters: ModelFilters = {}): Promise<ModelList> {
 
 export function getModel(id: string): Promise<ModelDetail> {
   return request<ModelDetail>(`/api/models/${encodeURIComponent(id)}`, CACHED);
+}
+
+export function getPriceHistory(id: string): Promise<PriceHistory> {
+  return request<PriceHistory>(`/api/models/${encodeURIComponent(id)}/price-history`, CACHED);
+}
+
+export function getMarket(): Promise<Market> {
+  return request<Market>("/api/market", CACHED);
 }
 
 export function getMethodology(): Promise<Methodology> {
