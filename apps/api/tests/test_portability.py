@@ -31,6 +31,29 @@ def test_unknown_values_are_named_and_never_guessed():
     assert [c.status for c in result.criteria] == ["belum_ada_data", "nyaman", "nyaman"]
 
 
+def test_two_battery_sizes_are_both_named_and_the_smaller_one_is_judged():
+    result = portability.assess({"weight_kg": 1.4, "battery_wh": 42}, {"screen_inches": 14}, [42, 50])
+    battery = result.criteria[1]
+    assert (battery.value_text, battery.status) == ("42 atau 50 Wh", "cukup")
+    assert "Baterai" not in result.reason and "baterai 42 atau 50 Wh" in result.reason
+
+
+def test_battery_sizes_come_from_a_file_with_sources(tmp_path):
+    from laptop_advisor.store import DatasetError, load_battery_options
+
+    rows = load_battery_options()
+    ds = get_catalog().ds
+    for row in rows:
+        assert row["source_url"].startswith("https://") and row["source_name"]
+        variants = ds.variants_of(row["model_id"])
+        assert variants and all(ds.battery_sizes(v) == row["options_wh"] for v in variants)
+        assert all(ds.battery_sizes({**v, "battery_wh": 1}) == [] for v in variants)  # corrected by an admin
+    assert load_battery_options(tmp_path) == []
+    (tmp_path / "battery_options.json").write_text('[{"model_id": "a", "note": "x", "options_wh": [50, 42]}]')
+    with pytest.raises(DatasetError):
+        load_battery_options(tmp_path)
+
+
 def ask(**kw):
     body = {"needs": ["kuliah-dan-kantor"], "budget_max": 15_000_000, "limit": 10, **kw}
     return recommend(get_catalog(), S.RecommendationRequest(**body))

@@ -65,6 +65,7 @@ class Dataset:
         self._images_by_model: dict[str, list[Row]] = {}
         for img in self.images:
             self._images_by_model.setdefault(_key(img["model_id"]), []).append(img)
+        self._battery_options = {_key(o["model_id"]): o for o in raw.get("battery_options", [])}
         self._warning_text = {w["code"]: w["text"] for w in self.rules["warnings"]}
         self._tier_meaning = {t["tier"]: t for t in self.rules["tiers"]}
 
@@ -98,6 +99,16 @@ class Dataset:
 
     def gpu(self, name: str | None) -> Row | None:
         return self._gpu_by_name.get(_key(name)) if name else None
+
+    def battery_sizes(self, variant: Row) -> list[int | float]:
+        """The battery sizes this laptop is sold with, smallest first. Empty when there is only one.
+
+        Ignored when the size on record is not one of them, e.g. after an admin corrected it."""
+        found = self._battery_options.get(_key(variant.get("model_id")))
+        return found["options_wh"] if found and variant.get("battery_wh") in found["options_wh"] else []
+
+    def battery_note(self, variant: Row) -> str | None:
+        return self._battery_options[_key(variant["model_id"])]["note"] if self.battery_sizes(variant) else None
 
     # --- derived lookups used by the rules ------------------------------------
     def cpu_tier(self, name: str | None) -> int | float | None:
@@ -143,6 +154,7 @@ def load_raw(path: Path | None = None) -> dict[str, Any]:
             raise DatasetError(f"{file} is missing. Run: python scripts/export_data.py")
         raw[name] = json.loads(file.read_text(encoding="utf-8"))
     raw["images"] = load_shipped_photos(folder)
+    raw["battery_options"] = load_battery_options(folder)
     return raw
 
 
@@ -168,6 +180,23 @@ def with_shipped_photos(uploaded: list[dict[str, Any]], shipped: list[dict[str, 
     """Uploaded photos win; shipped photos fill in only for models that have no upload."""
     has_upload = {_key(img["model_id"]) for img in uploaded}
     return [*uploaded, *(img for img in shipped if _key(img["model_id"]) not in has_upload)]
+
+
+def load_battery_options(path: Path | None = None) -> list[dict[str, Any]]:
+    """Laptops sold with more than one battery size, each with its source. Optional file.
+
+    Kept next to the photos rather than in a column, so a site that runs on the database needs no migration for it.
+    """
+    file = (path or DATA_DIR) / "battery_options.json"
+    if not file.exists():
+        return []
+    rows = json.loads(file.read_text(encoding="utf-8"))
+    for position, row in enumerate(rows, start=1):
+        sizes = row.get("options_wh") or []
+        if not row.get("model_id") or not row.get("note") or len(sizes) < 2 or sizes != sorted(set(sizes)):
+            raise DatasetError(f"battery_options.json row {position} needs model_id, note and two or more sizes, "
+                               "smallest first")
+    return rows
 
 
 def load_rules(path: Path | None = None) -> dict[str, Any]:

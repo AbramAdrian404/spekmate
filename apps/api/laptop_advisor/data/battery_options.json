@@ -1,0 +1,32 @@
+[
+  {
+    "model_id": "asus-vivobook-go-15-e1504fa",
+    "options_wh": [
+      42,
+      50
+    ],
+    "note": "Yang dijual di Indonesia tercatat 42 Wh. ASUS juga membuat versi 50 Wh.",
+    "source_name": "Situs resmi ASUS",
+    "source_url": "https://www.asus.com/laptops/for-home/vivobook/vivobook-go-15-oled-e1504f/techspec/"
+  },
+  {
+    "model_id": "asus-vivobook-14-m1407ka",
+    "options_wh": [
+      42,
+      70
+    ],
+    "note": "Yang dijual di Indonesia tercatat 42 Wh. ASUS juga membuat versi 70 Wh.",
+    "source_name": "Situs resmi ASUS",
+    "source_url": "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-14-m1407/techspec/"
+  },
+  {
+    "model_id": "hp-victus-15-fa2883tx",
+    "options_wh": [
+      52.5,
+      70
+    ],
+    "note": "Toko menulis ukuran yang berbeda untuk laptop ini. Tanyakan ke penjual sebelum membeli.",
+    "source_name": "Toko ELS Computer (52,5 Wh) dan Pusat IT Bali (70 Wh)",
+    "source_url": "https://pusatitbali.com/product/hp-victus-gaming-15-fa2883tx-b7nl5pa/"
+  }
+]

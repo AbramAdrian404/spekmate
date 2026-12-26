@@ -96,7 +96,7 @@ class Catalog:
         return engine.assess_combined(self.ds, v, need_ids)
 
     def portability(self, v: Row) -> S.PortabilityOut:
-        p = portability.assess(v, self.ds.model(v["model_id"]) if v.get("model_id") else None)
+        p = portability.assess(v, self.ds.model(v["model_id"]) if v.get("model_id") else None, self.ds.battery_sizes(v))
         return S.PortabilityOut(verdict=p.verdict, label=p.label, reason=p.reason, criteria=self.criteria_out(p))
 
     def warnings(self, v: Row) -> list[engine.GeneralWarning]:
@@ -159,7 +159,8 @@ class Catalog:
                                  m2_slots_free=v.get("m2_slots_free"), bay_25_free=_clean(v.get("bay_25_free"))),
             display=S.DisplayOut(panel=panel, panel_note=ds.panel_note(panel), resolution=_clean(v.get("resolution")),
                                  refresh_hz=v.get("refresh_hz"), touch=_clean(v.get("touch"))),
-            battery_wh=v.get("battery_wh"), charger_w=v.get("charger_w"), weight_kg=v.get("weight_kg"),
+            battery_wh=v.get("battery_wh"), battery_options_wh=self.ds.battery_sizes(v),
+            battery_note=self.ds.battery_note(v), charger_w=v.get("charger_w"), weight_kg=v.get("weight_kg"),
             wifi=_clean(v.get("wifi")), bluetooth=_clean(v.get("bluetooth")), fingerprint=_clean(v.get("fingerprint")),
             backlit_keyboard=_clean(v.get("backlit_keyboard")), webcam=_clean(v.get("webcam")),
             os=_clean(v.get("os")), os_edition=_clean(v.get("os_edition")), office=_clean(v.get("office")),
@@ -242,7 +243,7 @@ class Catalog:
                 storage.add(specs.storage.gb)
         weights = [v["weight_kg"] for v in variants if texts.is_number(v.get("weight_kg"))]
         batteries = [v["battery_wh"] for v in variants if texts.is_number(v.get("battery_wh"))]
-        carry = [portability.assess(v, model).verdict for v in variants]
+        carry = [portability.assess(v, model, self.ds.battery_sizes(v)).verdict for v in variants]
         best_first = lambda p: (-(p.tier or 0), p.name)  # noqa: E731
         return S.SpecHighlights(cpus=sorted(cpus.values(), key=best_first), gpus=sorted(gpus.values(), key=best_first),
                                 ram_gb=sorted(ram), storage_gb=sorted(storage),

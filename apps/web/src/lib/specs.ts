@@ -58,6 +58,7 @@ export function portsText(ports: ModelDetail["ports"]): { value: string | null; 
 export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "screen_inches" | "body_material" | "ports">): SpecGroup[] {
   const { specs } = variant;
   const { cpu, gpu, ram, storage, display } = specs;
+  const batteries = specs.battery_options_wh ?? [];
   const ports = model ? portsText(model.ports) : { value: null, missing: null };
 
   const groups: SpecGroup[] = [
@@ -139,7 +140,11 @@ export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "scr
       title: "Baterai dan bodi",
       icon: "battery",
       rows: [
-        { label: "Baterai", value: present(specs.battery_wh) ? `${formatNumber(specs.battery_wh)} Wh` : null },
+        {
+          label: "Baterai",
+          value: batteries.length > 1 ? `${batteries.map(formatNumber).join(" atau ")} Wh` : present(specs.battery_wh) ? `${formatNumber(specs.battery_wh)} Wh` : null,
+          detail: specs.battery_note,
+        },
         { label: "Pengisi daya", value: present(specs.charger_w) ? `${formatNumber(specs.charger_w)} W` : null },
         { label: "Bobot", value: present(specs.weight_kg) ? `${formatNumber(specs.weight_kg)} kg` : null },
         { label: "Bahan bodi", value: model?.body_material ?? null },

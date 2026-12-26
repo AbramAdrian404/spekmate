@@ -6474,6 +6474,34 @@
             ],
             "title": "Battery Wh"
           },
+          "battery_options_wh": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Battery Options Wh",
+            "description": "Every size, smallest first, when the laptop is sold with more than one battery.",
+            "default": []
+          },
+          "battery_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Battery Note",
+            "description": "Which size to expect, when there is more than one."
+          },
           "charger_w": {
             "anyOf": [
               {
