@@ -12,12 +12,15 @@ from __future__ import annotations
 import logging
 import threading
 import time
-from typing import Protocol
+from typing import Any, Protocol
+
+from sqlalchemy import func, select
 
 from . import repo
 from .catalog import Catalog, get_catalog
 from .db import Database, DatabaseUnavailable, read_version
 from .store import Dataset, load_rules, load_shipped_photos, with_shipped_photos
+from .tables import price_history, variants
 
 log = logging.getLogger("spekmate.datasource")
 CHECK_EVERY = 2.0
@@ -30,6 +33,10 @@ class Source(Protocol):
 
     def invalidate(self) -> None: ...
 
+    def price_history(self, model_id: str | None = None) -> list[dict[str, Any]]:
+        """Rows of price_history, oldest entry first: of one model, or all of them."""
+        ...
+
 
 class JsonSource:
     is_database = False
@@ -39,6 +46,9 @@ class JsonSource:
 
     def invalidate(self) -> None:  # nothing to refresh: the files only change on deploy
         return None
+
+    def price_history(self, model_id: str | None = None) -> list[dict[str, Any]]:
+        return []  # the files only hold current prices
 
 
 class DbSource:
@@ -86,3 +96,11 @@ class DbSource:
                 log.error("database unreachable, serving the previous catalog: %s", exc)
                 self._checked_at = now - self.check_every + 1.0
             return self._catalog
+
+    def price_history(self, model_id: str | None = None) -> list[dict[str, Any]]:
+        query = select(price_history).order_by(price_history.c.created_at, price_history.c.id)
+        if model_id is not None:
+            query = query.join(variants, variants.c.id == price_history.c.variant_id).where(
+                func.lower(variants.c.model_id) == model_id.lower())
+        with self.db.begin() as conn:
+            return [dict(row) for row in conn.execute(query).mappings()]

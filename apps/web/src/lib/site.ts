@@ -11,6 +11,7 @@ export const NAV = [
   { href: "/", label: "Beranda" },
   { href: "/konsultasi", label: "Temukan laptop" },
   { href: "/laptop", label: "Daftar laptop" },
+  { href: "/harga", label: "Harga" },
   { href: "/cara-menilai", label: "Cara menilai" },
 ] as const;
 
