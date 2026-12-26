@@ -206,9 +206,9 @@ def test_import_script_fills_an_empty_database_then_changes_nothing(local_db, ca
     assert script.main([]) == 0
     out = capsys.readouterr().out
     assert "Impor selesai." in out and "gagal" in out
-    assert [count(local_db, t) for t in (cpus, gpus, models, variants, prices)] == [46, 35, 60, 72, 186]
+    assert [count(local_db, t) for t in (cpus, gpus, models, variants, prices)] == [59, 42, 100, 120, 243]
     assert script.main([]) == 0
-    assert [count(local_db, t) for t in (cpus, gpus, models, variants, prices)] == [46, 35, 60, 72, 186]
+    assert [count(local_db, t) for t in (cpus, gpus, models, variants, prices)] == [59, 42, 100, 120, 243]
     assert "dilewati" in capsys.readouterr().out
 
 

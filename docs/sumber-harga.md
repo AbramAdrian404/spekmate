@@ -5,7 +5,7 @@ Membuka halaman produk sendiri di browser lalu mencatat harganya bukan pengambil
 bisa dipakai untuk semua toko.
 
 **Hasilnya: belum ada toko yang jelas mengizinkan, jadi belum ada pengambilan otomatis di proyek ini.**
-Tokopedia, sumber 149 dari 186 harga, jelas melarangnya.
+Tokopedia, sumber 149 dari 243 harga, jelas melarangnya.
 
 | Situs | Harga | Status | Dasarnya |
 |---|---:|---|---|
@@ -14,15 +14,16 @@ Tokopedia, sumber 149 dari 186 harga, jelas melarangnya.
 | rog.asus.com | 1 | **Tidak boleh** | [Syarat](https://rog.asus.com/terms-of-notice/official-site/) nomor 1.8.4 melarang robot dan alat pengumpul data |
 | store.acer.com | 3 | Belum jelas | [Syarat](https://store.acer.com/en-id/terms-conditions) tidak menyebut robot, tetapi juga tidak mengizinkan. robots.txt belum terbaca |
 | axiooworld.com | 5 | Belum jelas | Hanya [kebijakan cookie](https://axiooworld.com/policy/cookie-policy) yang ditemukan |
-| blibli.com | 1 | Belum jelas | Syarat platformnya tidak ditemukan lewat pencarian |
-| plazait.co.id | 7 | Belum jelas | Syarat penggunaan tidak ditemukan |
-| erablue.id | 4 | Belum jelas | Hanya halaman aturan pengembalian uang yang ditemukan |
+| blibli.com | 2 | Belum jelas | Syarat platformnya tidak ditemukan lewat pencarian |
+| plazait.co.id | 55 | Belum jelas | Syarat penggunaan tidak ditemukan |
+| erablue.id | 9 | Belum jelas | Hanya halaman aturan pengembalian uang yang ditemukan |
 | advandigital.com | 4 | Belum jelas | Syarat penggunaan tidak ditemukan |
-| digimap.co.id | 1 | Belum jelas | Syarat penggunaan tidak ditemukan |
+| digimap.co.id | 2 | Belum jelas | Syarat penggunaan tidak ditemukan |
 | rimaslaptop.com | 1 | Belum jelas | Syarat penggunaan tidak ditemukan |
 | id.store.asus.com | 1 | Belum jelas | Belum diperiksa terpisah dari syarat ASUS ROG |
 | poinxtra.cimbniaga.co.id | 3 | Belum jelas | Belum diperiksa |
 | ekatalog.its.ac.id | 2 | Belum jelas | Belum diperiksa |
+| ibox.co.id | 2 | Belum jelas | Belum diperiksa |
 
 Aturannya: **belum jelas dianggap tidak boleh.**
 
@@ -71,6 +72,7 @@ Skrip ini mengisi database. Kalau situsnya masih memakai JSON (`DATABASE_URL` ko
 
 ## Jadwal
 
-Pengingat dikirim sekali seminggu (Sabtu pagi) untuk mengecek 15 laptop, sekitar 50 link. Dengan 60 laptop, semuanya
-kebagian dalam 4 minggu, dan setelah tiga putaran (sekitar 12 minggu) tiap harga punya cukup tanggal untuk mulai
-melihat tren. Pengingatnya hanya mengirim pesan; harganya tetap dicek orang.
+Pengingat dikirim sekali seminggu (Sabtu pagi) untuk mengecek 15 laptop, sekitar 50 link. Dengan 100 laptop, semuanya
+kebagian dalam 7 minggu, dan setelah tiga putaran (sekitar 21 minggu) tiap harga punya cukup tanggal untuk mulai
+melihat tren. Kalau mau lebih cepat, tambah jumlah laptop per minggunya. Pengingatnya hanya mengirim pesan; harganya
+tetap dicek orang.
