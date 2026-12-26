@@ -1,0 +1,30 @@
+# Analisis harga
+
+Membaca data harga SpekMate dengan SQL dan pandas. Harga baru dan bekas selalu dipisah. Hasil lengkap dan grafiknya ada
+di [analisis_harga.ipynb](analisis_harga.ipynb).
+
+| No | Pertanyaan | Jawaban singkat | Query |
+|---|---|---|---|
+| 1 | Harga mana yang paling banyak turun atau naik? | Belum bisa dijawab: belum ada harga yang dicek dua kali | [01](sql/01_perubahan_harga.sql) |
+| 2 | Seberapa jauh beda harga antar toko? | Biasanya sekitar 10%. Yang sampai 57% termurahnya barang habis | [02](sql/02_beda_harga_antar_toko.sql) |
+| 3 | Spek apa yang paling berhubungan dengan harga? | Prosesor, RAM, SSD, dan grafis. Urutannya tidak bisa dipastikan | [03](sql/03_spek_dan_harga.sql) |
+| 4 | Berapa selisih baru dan bekas? | Belum bisa dijawab: cuma 2 konfigurasi yang punya keduanya | [04](sql/04_baru_dan_bekas.sql) |
+| 5 | Data mana yang kosong, lama, atau aneh? | 153 dari 186 harga sudah lewat 60 hari | [05](sql/05_data_perlu_dicek.sql) |
+
+Angkanya per 26 Desember 2026.
+
+## Menjalankan
+
+Dari folder utama repo. `DATABASE_URL` jangan diisi, supaya yang dipakai database lokal. Database hanya dibaca.
+
+```bash
+pip install -r analysis/requirements.txt
+python apps/api/scripts/import_data.py
+python apps/api/scripts/migrate_price_history.py
+
+python analysis/jalankan.py 02       # satu query, hasilnya di terminal
+jupyter lab analysis                 # notebook
+python -m pytest analysis            # tes query
+```
+
+Tesnya memakai data contoh yang jawabannya sudah diketahui. Data itu hanya ada di `tests` dan tidak pernah masuk database.

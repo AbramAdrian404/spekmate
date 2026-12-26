@@ -265,6 +265,9 @@ Data laptop dikelola lewat panel di `/admin` (login, tabel, form, foto), bukan d
 Cara menyiapkan, prosedur masuk, struktur halaman, skema database, riwayat harga, hasil migrasi Excel, dan catatan keamanan ada di
 [docs/admin.md](docs/admin.md).
 
+Hasil membaca data harganya (beda harga antar toko, spek yang paling berhubungan dengan harga) ada di
+[analysis](analysis/README.md).
+
 Cara memeriksa harga yang sudah lama lewat CSV, dan toko mana yang melarang pengambilan otomatis, ada di
 [docs/sumber-harga.md](docs/sumber-harga.md).
 
