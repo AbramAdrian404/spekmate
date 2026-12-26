@@ -2,9 +2,10 @@ import { CalendarClock } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import { CONDITION_LABEL, salesStatusLabel, yesNo } from "@/lib/labels";
 import { buildSpecGroups } from "@/lib/specs";
-import type { ModelDetail, PriceHistoryGroup, Variant } from "@/lib/types";
+import type { ModelDetail, PriceEstimate as Estimate, PriceHistoryGroup, Variant } from "@/lib/types";
 import { NeedMatrix } from "./need-matrix";
 import { PortabilityFacts } from "./portability-facts";
+import { PriceEstimate } from "./price-estimate";
 import { PriceHistory } from "./price-history";
 import { PriceList, PriceSummaries } from "./price-list";
 import { SpecGroups } from "./spec-groups";
@@ -26,7 +27,7 @@ function Subsection({ id, title, hint, children }: { id: string; title: string; 
 }
 
 /** One configuration of a model: verdicts first, then upgrade facts, specs, and every recorded price. */
-export function VariantSection({ variant, model, history = [] }: { variant: Variant; model: ModelDetail; history?: PriceHistoryGroup[] }) {
+export function VariantSection({ variant, model, history = [], estimate }: { variant: Variant; model: ModelDetail; history?: PriceHistoryGroup[]; estimate?: Estimate }) {
   const headingId = `${variant.id}-judul`;
   const status = salesStatusLabel(variant.sales_status);
   const groups = buildSpecGroups(variant, model);
@@ -58,6 +59,7 @@ export function VariantSection({ variant, model, history = [] }: { variant: Vari
 
       <Subsection id={`${variant.id}-harga`} title="Harga" hint="Dari toko dan marketplace.">
         <PriceSummaries summaries={variant.price_summaries} />
+        {estimate ? <PriceEstimate estimate={estimate} /> : null}
         <PriceHistory groups={history} idPrefix={variant.id} />
       </Subsection>
 

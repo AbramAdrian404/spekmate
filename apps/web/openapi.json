@@ -5276,6 +5276,81 @@
         ],
         "title": "PriceCheckOut"
       },
+      "PriceEstimateOut": {
+        "properties": {
+          "variant_id": {
+            "type": "string",
+            "title": "Variant Id"
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "baru",
+              "bekas"
+            ],
+            "title": "Condition"
+          },
+          "low": {
+            "type": "integer",
+            "title": "Low"
+          },
+          "high": {
+            "type": "integer",
+            "title": "High"
+          },
+          "reference": {
+            "type": "integer",
+            "title": "Reference",
+            "description": "The reference price it is compared with, the same one as in price_summaries."
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "di_bawah",
+              "di_dalam",
+              "di_atas"
+            ],
+            "title": "Position",
+            "description": "Where the reference price lies."
+          },
+          "configurations": {
+            "type": "integer",
+            "title": "Configurations",
+            "description": "How many configurations the estimate was learned from."
+          },
+          "average_miss_percent": {
+            "type": "number",
+            "title": "Average Miss Percent",
+            "description": "Average miss on laptops the model had not seen."
+          },
+          "coverage": {
+            "type": "number",
+            "title": "Coverage",
+            "description": "Share of unseen laptops whose price fell inside their range."
+          },
+          "trained_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Trained On",
+            "description": "Newest price the estimate was learned from."
+          }
+        },
+        "type": "object",
+        "required": [
+          "variant_id",
+          "condition",
+          "low",
+          "high",
+          "reference",
+          "position",
+          "configurations",
+          "average_miss_percent",
+          "coverage",
+          "trained_on"
+        ],
+        "title": "PriceEstimateOut",
+        "description": "What laptops with these specs usually cost, as a range. Context only: ratings and recommendations ignore it."
+      },
       "PriceHistoryGroupOut": {
         "properties": {
           "variant_id": {
@@ -5322,6 +5397,14 @@
             "type": "string",
             "title": "Model Id"
           },
+          "estimates": {
+            "items": {
+              "$ref": "#/components/schemas/PriceEstimateOut"
+            },
+            "type": "array",
+            "title": "Estimates",
+            "description": "New configurations with common specs only."
+          },
           "groups": {
             "items": {
               "$ref": "#/components/schemas/PriceHistoryGroupOut"
@@ -5334,6 +5417,7 @@
         "type": "object",
         "required": [
           "model_id",
+          "estimates",
           "groups"
         ],
         "title": "PriceHistoryOut"

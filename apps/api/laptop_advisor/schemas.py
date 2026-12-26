@@ -138,8 +138,24 @@ class PriceHistoryGroupOut(BaseModel):
     shops: list[ShopHistoryOut]
 
 
+class PriceEstimateOut(BaseModel):
+    """What laptops with these specs usually cost, as a range. Context only: ratings and recommendations ignore it."""
+
+    variant_id: str
+    condition: Condition
+    low: int
+    high: int
+    reference: int = Field(description="The reference price it is compared with, the same one as in price_summaries.")
+    position: Literal["di_bawah", "di_dalam", "di_atas"] = Field(description="Where the reference price lies.")
+    configurations: int = Field(description="How many configurations the estimate was learned from.")
+    average_miss_percent: float = Field(description="Average miss on laptops the model had not seen.")
+    coverage: float = Field(description="Share of unseen laptops whose price fell inside their range.")
+    trained_on: date = Field(description="Newest price the estimate was learned from.")
+
+
 class PriceHistoryOut(BaseModel):
     model_id: str
+    estimates: list[PriceEstimateOut] = Field(description="New configurations with common specs only.")
     groups: list[PriceHistoryGroupOut] = Field(description="One per configuration and condition that has a price.")
 
 

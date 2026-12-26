@@ -4,7 +4,8 @@
 WITH bernomor AS (
     SELECT variant_id, condition, mid,
            ROW_NUMBER() OVER (PARTITION BY variant_id, condition ORDER BY mid) AS urutan,
-           COUNT(*) OVER (PARTITION BY variant_id, condition) AS jumlah
+           COUNT(*) OVER (PARTITION BY variant_id, condition) AS jumlah,
+           MAX(checked_on) OVER (PARTITION BY variant_id, condition) AS terbaru
     FROM prices
     WHERE mid IS NOT NULL
 ),
@@ -13,7 +14,8 @@ WITH bernomor AS (
 -- rata-rata dua baris tengah kalau jumlahnya genap. Tanpa ini, konfigurasi yang dicek di 5 toko
 -- dihitung 5 kali, dan satu toko yang mahal ikut menarik angkanya.
 harga_tengah AS (
-    SELECT variant_id, condition, AVG(mid) AS harga, MAX(jumlah) AS jumlah_harga
+    SELECT variant_id, condition, AVG(mid) AS harga, MAX(jumlah) AS jumlah_harga,
+           MAX(terbaru) AS cek_terakhir
     FROM bernomor
     WHERE urutan IN ((jumlah + 1) / 2, (jumlah + 2) / 2)
     GROUP BY variant_id, condition
@@ -24,6 +26,7 @@ SELECT v.model_id,
        h.condition,
        h.harga,
        h.jumlah_harga,
+       h.cek_terakhir,
        c.tier AS kelas_prosesor,
        g.tier AS kelas_grafis,
        g.kind AS jenis_grafis,
