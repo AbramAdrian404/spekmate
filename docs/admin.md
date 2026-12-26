@@ -94,11 +94,11 @@ Hasil menjalankan `import_data.py` pada database kosong, dari `data/source/data-
 
 | Tabel | Baru | Dilewati | Perlu dicek | Gagal |
 |---|---|---|---|---|
-| cpus | 46 | 0 | 0 | 0 |
-| gpus | 35 | 0 | 0 | 0 |
-| models | 60 | 0 | 0 | 0 |
-| variants | 72 | 0 | 0 | 0 |
-| prices | 186 | 0 | 0 | 0 |
+| cpus | 59 | 0 | 0 | 0 |
+| gpus | 42 | 0 | 0 | 0 |
+| models | 100 | 0 | 0 | 0 |
+| variants | 120 | 0 | 0 | 0 |
+| prices | 243 | 0 | 0 | 0 |
 
 Dijalankan lagi: semuanya **dilewati** (idempoten, tidak ada duplikat dan tidak ada yang ditimpa). Sifat impor: tidak
 mengubah atau menghapus data yang sudah ada (kecuali `--update-existing`, yang meminta konfirmasi), tidak mengarang
