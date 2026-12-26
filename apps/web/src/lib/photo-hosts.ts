@@ -12,6 +12,7 @@ export const PHOTO_HOSTS: ReadonlyArray<{ hostname: string; pathname: string }> 
   { hostname: "i.dell.com", pathname: "/das/**" },
   { hostname: "hp.widen.net", pathname: "/content/**" },
   { hostname: "global-download.acer.com", pathname: "/Image/**" },
+  { hostname: "static-ecpa.acer.com", pathname: "/media/catalog/**" },
   { hostname: "advandigital.com", pathname: "/wp-content/uploads/**" },
   { hostname: "www.apple.com", pathname: "/v/**" },
   { hostname: "cdsassets.apple.com", pathname: "/live/**" },
