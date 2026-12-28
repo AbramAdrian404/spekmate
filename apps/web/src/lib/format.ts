@@ -5,6 +5,11 @@ const SHORT_DATE = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "sh
 const LONG_DATE = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 /** 8575750 -> "Rp8.575.750" (the same style the API uses in its sentences). */
+/** The API joins specs with dots ("8 GB RAM · 512 GB"). On the page they are a plain list with commas. */
+export function specLine(text: string): string {
+  return text.replaceAll(" · ", ", ");
+}
+
 export function formatRupiah(value: number): string {
   return `Rp${INTEGER.format(Math.round(value))}`;
 }

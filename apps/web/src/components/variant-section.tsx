@@ -1,6 +1,6 @@
 import { CalendarClock } from "lucide-react";
-import { formatDate } from "@/lib/format";
-import { CONDITION_LABEL, salesStatusLabel, yesNo } from "@/lib/labels";
+import { formatDate, specLine } from "@/lib/format";
+import { salesStatusLabel, sentenceCase, yesNo } from "@/lib/labels";
 import { buildSpecGroups } from "@/lib/specs";
 import type { ModelDetail, PriceEstimate as Estimate, PriceHistoryGroup, Variant } from "@/lib/types";
 import { NeedMatrix } from "./need-matrix";
@@ -14,14 +14,14 @@ import { WarningList } from "./warning-list";
 
 function Subsection({ id, title, hint, children }: { id: string; title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="space-y-3">
+    <section aria-labelledby={id} className="grid gap-x-10 gap-y-4 border-t border-line py-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
       <div>
         <h3 id={id} className="text-xl font-semibold">
           {title}
         </h3>
         {hint ? <p className="mt-0.5 text-sm text-ink-3">{hint}</p> : null}
       </div>
-      {children}
+      <div className="min-w-0 space-y-5">{children}</div>
     </section>
   );
 }
@@ -31,30 +31,19 @@ export function VariantSection({ variant, model, history = [], estimate }: { var
   const headingId = `${variant.id}-judul`;
   const status = salesStatusLabel(variant.sales_status);
   const groups = buildSpecGroups(variant, model);
-  const availability = [
-    yesNo(variant.available_new) === "Ya" ? "Tersedia baru" : null,
-    yesNo(variant.available_used) === "Ya" ? "Tersedia bekas" : null,
+  const facts = [
+    status,
+    yesNo(variant.available_new) === "Ya" ? "tersedia baru" : null,
+    yesNo(variant.available_used) === "Ya" ? "tersedia bekas" : null,
   ].filter(Boolean);
 
   return (
-    <section id={variant.id} aria-labelledby={headingId} className="card scroll-mt-24 space-y-8 p-5 sm:p-7">
-      <header className="space-y-2">
-        <h2 id={headingId} className="text-2xl font-semibold">
-          {variant.title}
+    <section id={variant.id} aria-labelledby={headingId} className="scroll-mt-24 border-t border-ink pt-8">
+      <header className="mb-8 space-y-1">
+        <h2 id={headingId} className="text-2xl font-semibold sm:text-4xl">
+          {specLine(variant.title)}
         </h2>
-        <p className="flex flex-wrap items-center gap-2">
-          {status ? <span className="tag">{status}</span> : null}
-          {availability.map((text) => (
-            <span key={text as string} className="tag">
-              {text}
-            </span>
-          ))}
-          {variant.price_summaries.map((summary) => (
-            <span key={summary.condition} className="tag tag-accent">
-              Ada harga {CONDITION_LABEL[summary.condition].toLowerCase()}
-            </span>
-          ))}
-        </p>
+        <p className="text-ink-3">{sentenceCase(facts.join(", "))}</p>
       </header>
 
       <Subsection id={`${variant.id}-harga`} title="Harga" hint="Dari toko dan marketplace.">
@@ -85,7 +74,7 @@ export function VariantSection({ variant, model, history = [], estimate }: { var
       </Subsection>
 
       {variant.editor_note ? (
-        <aside className="callout" data-tone="info" aria-label="Catatan kami">
+        <aside className="callout mb-8" data-tone="info" aria-label="Catatan kami">
           <div className="space-y-1">
             <p className="font-semibold">Catatan kami</p>
             <p>{variant.editor_note}</p>

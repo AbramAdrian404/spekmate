@@ -7,7 +7,7 @@ const variant = (overrides: Partial<Variant["specs"]> = {}): Variant =>
     id: "v1",
     model_id: "m1",
     model_name: "Merek Satu",
-    title: "CPU · 16 GB RAM · 512 GB",
+    title: "CPU, 16 GB RAM, 512 GB",
     code: null,
     year: 2023,
     market: "Resmi Indonesia",
@@ -54,9 +54,9 @@ describe("buildSpecGroups", () => {
     expect(value(groups, "cpu", "Inti dan thread")).toBe("6 inti, 12 thread");
     expect(value(groups, "cpu", "Windows 11")).toBe("Didukung resmi oleh Microsoft");
     expect(value(groups, "gpu", "Grafis")).toBe("Radeon Graphics (bawaan)");
-    expect(value(groups, "ram", "RAM")).toBe("16 GB · DDR4 · 3.200 MT/s");
-    expect(value(groups, "storage", "Penyimpanan")).toBe("512 GB · SSD NVMe");
-    expect(value(groups, "storage", "Sambungan")).toBe("PCIe 3.0 · M.2 2280");
+    expect(value(groups, "ram", "RAM")).toBe("16 GB, DDR4, 3.200 MT/s");
+    expect(value(groups, "storage", "Penyimpanan")).toBe("512 GB, SSD NVMe");
+    expect(value(groups, "storage", "Sambungan")).toBe("PCIe 3.0, M.2 2280");
     expect(value(groups, "display", "Refresh rate")).toBe("60 Hz");
     expect(value(groups, "display", "Ukuran")).toBe("14 inci");
     expect(value(groups, "battery", "Bobot")).toBe("1,4 kg");
@@ -104,7 +104,7 @@ describe("buildSpecGroups", () => {
 
   it("formats big storage as TB", () => {
     const big = buildSpecGroups(variant({ storage: { ...variant().specs.storage, gb: 1000 } }));
-    expect(value(big, "storage", "Penyimpanan")).toBe("1 TB · SSD NVMe");
+    expect(value(big, "storage", "Penyimpanan")).toBe("1 TB, SSD NVMe");
   });
 });
 

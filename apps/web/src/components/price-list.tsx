@@ -11,16 +11,13 @@ export function PriceSummaries({ summaries }: { summaries: PriceSummary[] }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {summaries.map((summary) => (
-        <div key={summary.condition} className="rounded-xl bg-surface-2 p-4">
-          <p className="flex items-center gap-2 text-sm font-semibold text-ink-2">
-            <span className="tag">{CONDITION_LABEL[summary.condition]}</span>
-            Harga acuan
-          </p>
-          <p className="mt-1 font-display text-3xl font-semibold tabular text-ink">{formatRupiahCompact(summary.reference)}</p>
+        <div key={summary.condition}>
+          <p className="text-ink-3">Harga acuan {CONDITION_LABEL[summary.condition].toLowerCase()}</p>
+          <p className="price text-4xl">{formatRupiahCompact(summary.reference)}</p>
           <p className="text-sm text-ink-2">
             Kisaran <span className="tabular">{formatRupiahRange(summary.low, summary.high)}</span>
           </p>
-          <p className="mt-2 text-xs leading-snug text-ink-3">
+          <p className="mt-1 text-sm text-ink-3">
             Nilai tengah dari {summary.observations} catatan harga
             {summary.last_checked ? <>, terakhir dicek {formatDate(summary.last_checked)}</> : null}.
           </p>
@@ -42,15 +39,15 @@ function rangeText(observation: PriceObservation): string {
 export function PriceList({ prices }: { prices: PriceObservation[] }) {
   if (prices.length === 0) return null;
   return (
-    <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+    <ul className="divide-y divide-line border-y border-line">
       {prices.map((price, index) => {
         const checked = formatDate(price.checked_on);
         const type = sourceTypeLabel(price.source_type);
         return (
-          <li key={index} className="space-y-1.5 px-4 py-3.5">
+          <li key={index} className="space-y-1 py-3.5">
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="tag">{CONDITION_LABEL[price.condition]}</span>
-              <span className="font-display text-lg font-semibold tabular text-ink">{rangeText(price)}</span>
+              <span className="price text-lg">{rangeText(price)}</span>
             </p>
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-2">
               <Store aria-hidden="true" className="size-4 shrink-0 text-ink-3" />
@@ -60,7 +57,7 @@ export function PriceList({ prices }: { prices: PriceObservation[] }) {
               ) : (
                 <span className="italic text-ink-3">sumber belum dicatat</span>
               )}
-              {checked ? <span className="text-ink-3">· dicek {checked}</span> : <span className="text-ink-3">· tanggal belum dicatat</span>}
+              {checked ? <span className="text-ink-3">dicek {checked}</span> : <span className="text-ink-3">tanggal belum dicatat</span>}
             </p>
             {price.note ? <p className="text-sm text-ink-3">{price.note}</p> : null}
           </li>

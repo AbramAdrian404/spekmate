@@ -1,10 +1,8 @@
 "use client";
 
 import { type ReactNode, useId, useState } from "react";
-import { needVisual } from "@/lib/need-visuals";
 import type { Methodology } from "@/lib/types";
-import { BatteryIcon, CpuIcon, DisplayIcon, GpuIcon, RamIcon, StorageIcon, WeightIcon } from "./icons/spek-icons";
-import type { IconComponent } from "@/lib/need-visuals";
+import { BatteryIcon, CpuIcon, GpuIcon, WeightIcon } from "./icons/spek-icons";
 
 /**
  * "Kenali komponennya": one tab per part of a laptop, each told as an everyday comparison and a small picture, then
@@ -14,8 +12,6 @@ import type { IconComponent } from "@/lib/need-visuals";
 type Topic = {
   key: string;
   title: string;
-  tone: string;
-  Icon: IconComponent;
   /** The part in one line, as an everyday comparison. */
   like: string;
   /** Why it matters, in two short sentences at most. */
@@ -29,8 +25,6 @@ const TOPICS: Topic[] = [
   {
     key: "cpu",
     title: "Prosesor",
-    tone: "blue",
-    Icon: CpuIcon,
     like: "Otaknya laptop. Seperti koki di dapur: makin cekatan, makin cepat semua masakan jadi.",
     why: "Menentukan seberapa cepat aplikasi terbuka dan seberapa lancar pekerjaan berat seperti ekspor video atau kompilasi kode.",
     Picture: CpuPicture,
@@ -39,8 +33,6 @@ const TOPICS: Topic[] = [
   {
     key: "ram",
     title: "RAM",
-    tone: "violet",
-    Icon: RamIcon,
     like: "Meja kerja. Makin luas mejanya, makin banyak buku yang bisa dibuka bersamaan tanpa harus disimpan dulu.",
     why: "Kalau RAM penuh, laptop mulai lambat saat banyak tab dan aplikasi terbuka.",
     Picture: RamPicture,
@@ -49,8 +41,6 @@ const TOPICS: Topic[] = [
   {
     key: "storage",
     title: "Penyimpanan",
-    tone: "amber",
-    Icon: StorageIcon,
     like: "Lemari. Kapasitasnya menentukan berapa banyak yang muat, jenisnya menentukan seberapa cepat barang diambil.",
     why: "SSD jauh lebih cepat daripada HDD: laptop menyala dan aplikasi terbuka lebih cepat.",
     Picture: StoragePicture,
@@ -59,8 +49,6 @@ const TOPICS: Topic[] = [
   {
     key: "gpu",
     title: "Kartu grafis",
-    tone: "coral",
-    Icon: GpuIcon,
     like: "Pelukis khusus gambar. Yang bawaan berbagi tenaga dengan prosesor, yang terpisah punya tenaga sendiri.",
     why: "Penting untuk game 3D dan render. Untuk mengetik dan browsing, grafis bawaan sudah cukup.",
     Picture: GpuPicture,
@@ -69,8 +57,6 @@ const TOPICS: Topic[] = [
   {
     key: "display",
     title: "Layar",
-    tone: "mint",
-    Icon: DisplayIcon,
     like: "Jendela untuk melihat pekerjaan. Jenis panel menentukan warna dan sudut pandang, refresh rate menentukan kehalusan gerak.",
     why: "Panel yang lebih baik membuat warna lebih akurat. Refresh rate tinggi membuat gerakan di game terasa lebih mulus.",
     Picture: DisplayPicture,
@@ -79,8 +65,6 @@ const TOPICS: Topic[] = [
   {
     key: "lainnya",
     title: "Baterai & bobot",
-    tone: "blue",
-    Icon: BatteryIcon,
     like: "Bekal dan beban di tas. Penting kalau laptopnya sering dibawa.",
     why: "Bobot, kapasitas baterai, dan ukuran layar dinilai terpisah dari kebutuhan. Centang \"Sering dibawa\" di Temukan laptop supaya ikut menentukan urutan.",
     Picture: CarryPicture,
@@ -96,7 +80,7 @@ export function ComponentGuide({ needs }: { needs: Methodology["needs"] }) {
 
   return (
     <div className="guide">
-      <div role="tablist" aria-label="Komponen laptop" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Komponen laptop" className="tabs">
         {TOPICS.map((item, index) => {
           const on = index === active;
           return (
@@ -108,8 +92,7 @@ export function ComponentGuide({ needs }: { needs: Methodology["needs"] }) {
               aria-selected={on}
               aria-controls={`${base}-panel`}
               tabIndex={on ? 0 : -1}
-              className={`tone-${item.tone} hero-tab`}
-              data-selected={on}
+              className="tab"
               onClick={() => setActive(index)}
               onKeyDown={(event) => {
                 if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -120,7 +103,6 @@ export function ComponentGuide({ needs }: { needs: Methodology["needs"] }) {
                 }
               }}
             >
-              <item.Icon aria-hidden="true" className="size-5" />
               {item.title}
             </button>
           );
@@ -132,18 +114,15 @@ export function ComponentGuide({ needs }: { needs: Methodology["needs"] }) {
         role="tabpanel"
         aria-labelledby={`${base}-tab-${topic.key}`}
         key={topic.key}
-        className={`tone-${topic.tone} guide-panel step-in mt-5 grid gap-6 rounded-[1.75rem] p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10`}
+        className="step-in mt-8 grid gap-8 lg:grid-cols-2 lg:gap-14"
       >
         <div className="space-y-4">
-          <span className="tone-chip grid size-16 place-items-center rounded-[1.15rem]">
-            <topic.Icon className="size-9" />
-          </span>
           <h3 className="text-2xl font-semibold">{topic.title}</h3>
           <p className="text-lg text-ink">{topic.like}</p>
           <p className="text-ink-2">{topic.why}</p>
           <Limits needs={needs} keys={topic.criteria} />
         </div>
-        <div className="guide-picture grid place-items-center rounded-3xl p-4 sm:p-6">
+        <div className="guide-picture grid place-items-center self-start rounded-2xl p-4 sm:p-6">
           <Picture />
         </div>
       </div>
@@ -161,16 +140,12 @@ function Limits({ needs, keys }: { needs: Methodology["needs"]; keys: string[] }
         return (
           <div key={key}>
             <p className="mb-2 text-sm font-semibold text-ink">{keys.length > 1 ? `Batas ${label.toLowerCase()} yang kami pakai` : "Batas yang kami pakai"}</p>
-            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface text-sm">
+            <ul className="divide-y divide-line border-y border-line">
               {needs.map(({ need, criteria }) => {
                 const criterion = criteria.find((item) => item.key === key);
-                const { Icon, tone } = needVisual(need.id);
                 return (
-                  <li key={need.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5">
-                    <span className={`tone-${tone} flex min-w-0 items-center gap-2 text-ink`}>
-                      <Icon aria-hidden="true" className="size-5 shrink-0" />
-                      <span className="truncate">{need.short_name}</span>
-                    </span>
+                  <li key={need.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2">
+                    <span className="min-w-0 truncate text-ink">{need.short_name}</span>
                     {criterion?.assessed ? (
                       <span className="text-right text-ink-2">
                         <span className="sr-only">minimal </span>
@@ -288,7 +263,7 @@ function GpuPicture() {
             <span className="grid size-12 place-items-center rounded-xl bg-surface-2">
               <CpuIcon className="size-7" />
             </span>
-            <span className="tone-chip grid size-14 place-items-center rounded-xl">
+            <span className="grid size-14 place-items-center rounded-xl bg-accent-soft text-accent">
               <GpuIcon className="size-8" />
             </span>
           </div>
@@ -324,10 +299,10 @@ function CarryPicture() {
   return (
     <figure className="w-full max-w-sm">
       <div className="flex items-center justify-center gap-6">
-        <span className="tone-chip grid size-24 place-items-center rounded-3xl">
+        <span className="grid size-24 place-items-center rounded-3xl bg-surface">
           <BatteryIcon className="size-14" />
         </span>
-        <span className="tone-chip grid size-24 place-items-center rounded-3xl">
+        <span className="grid size-24 place-items-center rounded-3xl bg-surface">
           <WeightIcon className="size-14" />
         </span>
       </div>

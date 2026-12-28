@@ -6,7 +6,7 @@ import { MarketBands } from "@/components/market-bands";
 import { PageHeader } from "@/components/page-header";
 import { ShopSpread } from "@/components/shop-spread";
 import { getMarket, load } from "@/lib/api";
-import { formatDate, formatRupiahCompact } from "@/lib/format";
+import { formatDate, formatRupiahCompact, specLine } from "@/lib/format";
 import { CONDITION_LABEL } from "@/lib/labels";
 import { budgetSentences, formatPercent } from "@/lib/market";
 import { sourceName } from "@/lib/shop-links";
@@ -73,7 +73,7 @@ function Changes({ parts }: { parts: MarketCondition[] }) {
               {change.percent < 0 ? "Turun" : "Naik"} {formatPercent(change.percent)}, dari {formatRupiahCompact(change.before)} ({formatDate(change.before_on)}) jadi{" "}
               {formatRupiahCompact(change.after)} ({formatDate(change.after_on)}) di {sourceName(change.source)}.
             </p>
-            <p className="text-sm text-ink-3">{change.laptop.title}</p>
+            <p className="text-sm text-ink-3">{specLine(change.laptop.title)}</p>
           </li>
         ))}
       </ul>
@@ -102,7 +102,7 @@ function NewAndUsed({ pairs }: { pairs: Market["new_and_used"] }) {
               Baru {formatRupiahCompact(pair.new)}, bekas {formatRupiahCompact(used)}.{" "}
               {Math.abs(percent) < 2 ? "Hampir sama." : `Bekasnya ${formatPercent(percent)} lebih ${percent < 0 ? "murah" : "mahal"}.`}
             </p>
-            <p className="text-sm text-ink-3">{laptop.title}</p>
+            <p className="text-sm text-ink-3">{specLine(laptop.title)}</p>
           </li>
         ))}
       </ul>

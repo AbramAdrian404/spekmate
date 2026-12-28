@@ -17,7 +17,7 @@ describe("RecommendationCard", () => {
     renderCard();
     const heading = screen.getByRole("heading", { level: 3, name: "ASUS Vivobook 14 M1405YA" });
     expect(within(heading).getByRole("link")).toHaveAttribute("href", "/laptop/asus-m1405ya#asus-m1405ya-16-512");
-    expect(screen.getByText("AMD Ryzen 5 7430U · 16 GB RAM · 512 GB")).toBeInTheDocument();
+    expect(screen.getByText("AMD Ryzen 5 7430U, 16 GB RAM, 512 GB")).toBeInTheDocument();
     expect(screen.getByText("Baru")).toBeInTheDocument();
   });
 

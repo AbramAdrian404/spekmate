@@ -26,7 +26,7 @@ export interface SpecGroup {
 
 const present = <T,>(value: T | null | undefined): value is T => value !== null && value !== undefined && value !== ("" as unknown as T);
 
-const join = (parts: Array<string | null | undefined | false>, separator = " · "): string | null => {
+const join = (parts: Array<string | null | undefined | false>, separator = ", "): string | null => {
   const kept = parts.filter((part): part is string => Boolean(part));
   return kept.length > 0 ? kept.join(separator) : null;
 };

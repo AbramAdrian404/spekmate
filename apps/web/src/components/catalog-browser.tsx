@@ -15,7 +15,6 @@ import {
 } from "@/lib/catalog-browse";
 import { cn } from "@/lib/cn";
 import { formatRupiah } from "@/lib/format";
-import { needVisual } from "@/lib/need-visuals";
 import type { ModelSummary, NeedInfo } from "@/lib/types";
 import { ModelCard } from "./model-card";
 
@@ -25,17 +24,14 @@ interface Props {
   initial: BrowseState;
 }
 
-/** A pill that is on or off. aria-pressed says which, so it is not color alone. */
+/** A choice that is on or off. aria-pressed says which, so it is not color alone. */
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={cn(
-        "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors",
-        on ? "border-accent bg-accent-soft text-accent-strong" : "border-line-strong bg-surface text-ink-2 hover:border-ink-3",
-      )}
+      className="option"
     >
       {children}
     </button>
@@ -46,7 +42,7 @@ function Group({ label, hint, children }: { label: string; hint?: string; childr
   return (
     <fieldset className="space-y-2.5">
       <legend className="mb-2.5 text-sm font-semibold text-ink">{label}</legend>
-      <div className="flex flex-wrap gap-2">{children}</div>
+      <div className="flex flex-wrap gap-1.5">{children}</div>
       {hint ? <p className="text-sm text-ink-3">{hint}</p> : null}
     </fieldset>
   );
@@ -75,17 +71,13 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
   const fill = price && price.max > price.min ? ((sliderValue - price.min) / (price.max - price.min)) * 100 : 100;
 
   const filters = (
-    <div className="space-y-6">
+    <div className="space-y-7 px-0.5">
       <Group label="Cocok untuk">
-        {needs.map((need) => {
-          const { Icon } = needVisual(need.id);
-          return (
+        {needs.map((need) => (
             <Chip key={need.id} on={state.need === need.id} onClick={() => set({ need: state.need === need.id ? "" : need.id })}>
-              <Icon aria-hidden="true" className="size-4" />
               {need.short_name}
             </Chip>
-          );
-        })}
+        ))}
       </Group>
 
       {price ? (
@@ -184,8 +176,8 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
   );
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[18.5rem_minmax(0,1fr)] lg:items-start">
-      <aside aria-label="Saring daftar laptop" className="lg:sticky lg:top-24">
+    <div className="grid gap-8 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-12 lg:items-start">
+      <aside aria-label="Saring daftar laptop" className="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:pb-6 lg:pr-3">
         <button
           type="button"
           className="btn btn-secondary w-full lg:hidden"
@@ -196,7 +188,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
           {open ? <X aria-hidden="true" className="size-4" /> : <SlidersHorizontal aria-hidden="true" className="size-4" />}
           {open ? "Tutup filter" : `Filter${active ? ` (${active})` : ""}`}
         </button>
-        <div id={panelId} className={cn("mt-4 rounded-3xl border border-line bg-surface p-5 lg:mt-0 lg:block", open ? "block" : "hidden")}>
+        <div id={panelId} className={cn("mt-6 lg:mt-0 lg:block", open ? "block" : "hidden")}>
           {filters}
         </div>
       </aside>
@@ -253,7 +245,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
             </p>
           </div>
         ) : (
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid gap-x-6 gap-y-12 pt-3 sm:grid-cols-2 xl:grid-cols-3">
             {shown.map((model) => (
               <ModelCard key={model.id} model={model} />
             ))}

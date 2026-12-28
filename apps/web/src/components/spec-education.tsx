@@ -1,9 +1,6 @@
 import { ChevronDown, Info, TriangleAlert } from "lucide-react";
-import type { IconComponent } from "@/lib/need-visuals";
-import { CpuIcon as Cpu, GpuIcon as Microchip, RamIcon as MemoryStick, StorageIcon as HardDrive, SystemIcon as AppWindow } from "./icons/spek-icons";
 import type { ReactNode } from "react";
 import { ComparisonScale } from "./comparison-scale";
-import type { NeedTone } from "@/lib/need-visuals";
 
 /**
  * "Belum paham istilahnya?" -- plain-language explanations of the specs the consultation asks
@@ -15,7 +12,7 @@ import type { NeedTone } from "@/lib/need-visuals";
  */
 export function SpecEducation() {
   return (
-    <section aria-labelledby="edukasi-judul" className="space-y-5 rounded-3xl bg-surface-2 p-6 sm:p-10">
+    <section aria-labelledby="edukasi-judul" className="grid gap-x-14 gap-y-6 grid-cols-[minmax(0,1fr)] border-t border-line pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       <div className="space-y-1.5">
         <h2 id="edukasi-judul" className="text-xl font-semibold sm:text-2xl">
           Belum paham istilahnya?
@@ -25,15 +22,15 @@ export function SpecEducation() {
         </p>
       </div>
 
-      <div className="space-y-3">
-        <Topic id="ram" tone="blue" Icon={MemoryStick} title="RAM" teaser="Kenapa laptop bisa lemot kalau buka banyak aplikasi">
+      <div className="border-b border-line">
+        <Topic id="ram" title="RAM" teaser="Kenapa laptop bisa lemot kalau buka banyak aplikasi">
           <p>
             RAM menyimpan data dari aplikasi yang <strong className="text-ink">sedang aktif dipakai</strong>, supaya prosesor
             dapat mengambilnya dengan cepat. Semakin banyak aplikasi dan tab yang terbuka bersamaan, semakin banyak RAM yang
             terpakai. Bila RAM penuh, laptop mulai terasa tersendat setiap berpindah aplikasi.
           </p>
           <ComparisonScale
-            tone="blue"
+           
             steps={[
               { label: "8 GB", fill: 25, note: "1 aplikasi utama + beberapa tab. Mengetik tugas, browsing, nonton video kuliah." },
               { label: "16 GB", fill: 55, note: "Banyak tab + aplikasi office + chat/meeting bersamaan. Juga cukup untuk desain ringan." },
@@ -46,18 +43,18 @@ export function SpecEducation() {
           </Caveat>
         </Topic>
 
-        <Topic id="storage" tone="violet" Icon={HardDrive} title="Penyimpanan (storage)" teaser="SSD, HDD, dan beda 256 GB / 512 GB / 1 TB">
+        <Topic id="storage" title="Penyimpanan (storage)" teaser="SSD, HDD, dan beda 256 GB / 512 GB / 1 TB">
           <p>
             RAM ibarat <strong className="text-ink">meja kerja</strong>: tempat meletakkan apa yang sedang dipakai, cepat
             dijangkau, tetapi dikosongkan setiap laptop dimatikan. Penyimpanan ibarat <strong className="text-ink">lemari arsip</strong>:
             menyimpan semua file, aplikasi, dan sistem operasi secara permanen, termasuk saat laptop mati.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <MiniCompare title="SSD" tone="violet" points={["Jauh lebih cepat: laptop nyala dan buka aplikasi hitungan detik", "Tidak ada bagian berputar, lebih tahan guncangan", "Harga per GB lebih mahal, tetapi sudah menjadi standar laptop baru"]} />
-            <MiniCompare title="HDD" tone="violet" points={["Jauh lebih lambat dari SSD", "Ada piringan berputar, lebih rentan bila terguncang", "Harga per GB jauh lebih murah, kini jarang dipakai sebagai drive utama"]} />
+            <MiniCompare title="SSD" points={["Jauh lebih cepat: laptop nyala dan buka aplikasi hitungan detik", "Tidak ada bagian berputar, lebih tahan guncangan", "Harga per GB lebih mahal, tetapi sudah menjadi standar laptop baru"]} />
+            <MiniCompare title="HDD" points={["Jauh lebih lambat dari SSD", "Ada piringan berputar, lebih rentan bila terguncang", "Harga per GB jauh lebih murah, kini jarang dipakai sebagai drive utama"]} />
           </div>
           <ComparisonScale
-            tone="violet"
+           
             steps={[
               { label: "256 GB", fill: 25, note: "Sistem + aplikasi dasar + dokumen. Cepat penuh bila sering menyimpan video atau game." },
               { label: "512 GB", fill: 50, note: "Pilihan paling umum: aplikasi + beberapa game/software desain + file pribadi." },
@@ -71,7 +68,7 @@ export function SpecEducation() {
           </Caveat>
         </Topic>
 
-        <Topic id="os" tone="mint" Icon={AppWindow} title="Sistem operasi: Windows" teaser="Beda Windows 11 Home dan Pro, dan mengapa bukan soal performa">
+        <Topic id="os" title="Sistem operasi: Windows" teaser="Beda Windows 11 Home dan Pro, dan mengapa bukan soal performa">
           <p>
             Sistem operasi adalah penghubung antara perangkat keras laptop dan aplikasi yang dipakai. Sistem operasi mengatur
             file, koneksi internet, dan tampilan, serta menjalankan semua perangkat lunak. Windows adalah sistem operasi yang
@@ -80,12 +77,12 @@ export function SpecEducation() {
           <div className="grid gap-3 sm:grid-cols-2">
             <MiniCompare
               title="Windows 11 Home"
-              tone="mint"
+             
               points={["Mencakup hampir semua kebutuhan harian: browsing, office, hiburan", "Cocok untuk pemakaian pribadi, kuliah, kerja lepas"]}
             />
             <MiniCompare
               title="Windows 11 Pro"
-              tone="mint"
+             
               points={["Menambah BitLocker (enkripsi penuh) dan Remote Desktop", "Bisa bergabung ke domain/jaringan kantor (Active Directory/Azure AD)", "Penting bila laptop dikelola tim IT perusahaan"]}
             />
           </div>
@@ -96,9 +93,9 @@ export function SpecEducation() {
           </Caveat>
         </Topic>
 
-        <Topic id="intel" tone="amber" Icon={Cpu} title="Intel Core dan Core Ultra" teaser="i3, i5, i7, i9, dan apa bedanya dengan Core Ultra">
+        <Topic id="intel" title="Intel Core dan Core Ultra" teaser="i3, i5, i7, i9, dan apa bedanya dengan Core Ultra">
           <ComparisonScale
-            tone="amber"
+           
             steps={[
               { label: "Core i3", fill: 25, note: "Tugas ringan: dokumen, browsing, video call, kuliah online dasar." },
               { label: "Core i5", fill: 55, note: "Paling umum dipakai: multitasking harian, kerja kantor, kuliah dengan banyak aplikasi." },
@@ -120,9 +117,9 @@ export function SpecEducation() {
           </Caveat>
         </Topic>
 
-        <Topic id="amd" tone="coral" Icon={Microchip} title="AMD Ryzen" teaser="Ryzen 3-9, arti U/HS/HX, dan Intel vs AMD">
+        <Topic id="amd" title="AMD Ryzen" teaser="Ryzen 3-9, arti U/HS/HX, dan Intel vs AMD">
           <ComparisonScale
-            tone="coral"
+           
             steps={[
               { label: "Ryzen 3", fill: 25, note: "Setara i3: tugas ringan, dokumen, browsing." },
               { label: "Ryzen 5", fill: 55, note: "Setara i5: paling umum, multitasking harian." },
@@ -131,9 +128,9 @@ export function SpecEducation() {
             ]}
           />
           <div className="grid gap-3 sm:grid-cols-3">
-            <MiniCompare title="Akhiran U" tone="coral" points={["Fokus efisiensi daya, baterai tahan lama", "Laptop tipis dan ringan"]} />
-            <MiniCompare title="Akhiran HS" tone="coral" points={["Keseimbangan performa dan efisiensi", "Tetap ringkas tapi lebih bertenaga dari seri U"]} />
-            <MiniCompare title="Akhiran HX" tone="coral" points={["Performa maksimal, daya lebih besar", "Laptop gaming/workstation dengan pendinginan lebih besar"]} />
+            <MiniCompare title="Akhiran U" points={["Fokus efisiensi daya, baterai tahan lama", "Laptop tipis dan ringan"]} />
+            <MiniCompare title="Akhiran HS" points={["Keseimbangan performa dan efisiensi", "Tetap ringkas tapi lebih bertenaga dari seri U"]} />
+            <MiniCompare title="Akhiran HX" points={["Performa maksimal, daya lebih besar", "Laptop gaming/workstation dengan pendinginan lebih besar"]} />
           </div>
           <p>
             Generasi dan model spesifik sangat menentukan performa. Ryzen 5 generasi lama bisa jauh lebih lemah daripada Ryzen 5
@@ -164,44 +161,37 @@ export function SpecEducation() {
 
 function Topic({
   id,
-  tone,
-  Icon,
   title,
   teaser,
   children,
 }: {
   id: string;
-  tone: NeedTone;
-  Icon: IconComponent;
   title: string;
   teaser: string;
   children: ReactNode;
 }) {
   return (
-    <details id={`edukasi-${id}`} className="group scroll-mt-24 rounded-xl border border-line bg-surface">
-      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-surface-2">
-        <span className={`tone-${tone} tone-chip flex size-12 shrink-0 items-center justify-center rounded-2xl transition-transform group-open:rotate-[-6deg]`}>
-          <Icon aria-hidden="true" className="size-7" />
-        </span>
+    <details id={`edukasi-${id}`} className="group scroll-mt-24 border-t border-line">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 py-3 hover:text-accent">
         <span className="min-w-0 flex-1">
-          <span className="block font-semibold text-ink">{title}</span>
+          <span className="block text-lg font-semibold">{title}</span>
           <span className="block truncate text-sm text-ink-2">{teaser}</span>
         </span>
         <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-ink-3 transition-transform group-open:rotate-180" />
       </summary>
-      <div className="measure space-y-4 border-t border-line px-4 py-4 sm:px-5">{children}</div>
+      <div className="measure space-y-4 pb-8 pt-2">{children}</div>
     </details>
   );
 }
 
-function MiniCompare({ title, tone, points }: { title: string; tone: NeedTone; points: string[] }) {
+function MiniCompare({ title, points }: { title: string; points: string[] }) {
   return (
-    <div className={`tone-${tone} rounded-xl border border-line bg-surface p-4`}>
+    <div className="border-t border-line pt-3">
       <p className="font-semibold text-ink">{title}</p>
       <ul className="mt-2 space-y-1.5 text-sm text-ink-2">
         {points.map((point) => (
           <li key={point} className="flex gap-2">
-            <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full" style={{ background: "var(--tone)" }} />
+            <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-ink-3" />
             <span>{point}</span>
           </li>
         ))}
@@ -212,7 +202,7 @@ function MiniCompare({ title, tone, points }: { title: string; tone: NeedTone; p
 
 function ExampleUser({ name, need }: { name: string; need: string }) {
   return (
-    <div className="rounded-xl bg-surface-2 p-3.5">
+    <div className="border-t border-line pt-3">
       <p className="text-sm font-semibold text-ink">{name}</p>
       <p className="mt-0.5 text-sm text-ink-2">{need}</p>
     </div>

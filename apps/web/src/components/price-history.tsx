@@ -8,10 +8,10 @@ import type { PriceHistoryGroup, ShopHistory } from "@/lib/types";
 /** One color per shop, in a fixed order. The dash pattern tells them apart without color. */
 const LINES = [
   { color: "var(--accent)", dash: undefined },
-  { color: "var(--coral-fg)", dash: "7 4" },
-  { color: "var(--mint-fg)", dash: "2 4" },
-  { color: "var(--violet)", dash: "10 3 2 3" },
-  { color: "var(--amber-fg)", dash: "4 2" },
+  { color: "var(--series-2)", dash: "7 4" },
+  { color: "var(--series-3)", dash: "2 4" },
+  { color: "var(--series-4)", dash: "10 3 2 3" },
+  { color: "var(--series-5)", dash: "4 2" },
 ] as const;
 
 const STOCK_TEXT = { tersedia: "ada", habis: "habis" } as const;

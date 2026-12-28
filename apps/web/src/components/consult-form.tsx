@@ -1,7 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, CircleAlert, CircleCheck, Search } from "lucide-react";
-import { SearchIcon, SlidersIcon, TargetIcon, WalletIcon } from "./icons/spek-icons";
+import { ArrowLeft, ArrowRight, Check, CircleAlert, Search } from "lucide-react";
 import Form from "next/form";
 import { useId, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
@@ -12,7 +11,6 @@ import {
   type ConsultForm as FormState,
 } from "@/lib/consult";
 import { formatRupiah, groupDigits, parseBudget } from "@/lib/format";
-import { needVisual } from "@/lib/need-visuals";
 import type { NeedInfo } from "@/lib/types";
 import { BudgetField } from "./budget-field";
 
@@ -23,10 +21,10 @@ interface ConsultFormProps {
 }
 
 const STEPS = [
-  { id: "kebutuhan", label: "Kebutuhan", Icon: TargetIcon },
-  { id: "anggaran", label: "Anggaran", Icon: WalletIcon },
-  { id: "preferensi", label: "Preferensi", Icon: SlidersIcon },
-  { id: "cari", label: "Cari", Icon: SearchIcon },
+  { id: "kebutuhan", label: "Kebutuhan" },
+  { id: "anggaran", label: "Anggaran" },
+  { id: "preferensi", label: "Preferensi" },
+  { id: "cari", label: "Cari" },
 ] as const;
 
 const LAST = STEPS.length - 1;
@@ -93,7 +91,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
     <Form
       id="konsultasi-form"
       action="/konsultasi#hasil"
-      className="rise-in card overflow-hidden"
+      className="max-w-4xl"
       aria-label="Pertanyaan untuk menemukan laptop"
       onSubmit={(event) => {
         // Enter inside a field on an early step means "next", not "search now".
@@ -104,37 +102,20 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
       }}
     >
       {ready ? (
-        <nav aria-label="Langkah" className="border-b border-line bg-surface-2/60 px-4 py-4 sm:px-7">
-          <ol className="flex items-center gap-2">
-            {STEPS.map(({ id, label, Icon }, index) => {
-              const done = index < step && stepOk[index];
+        <nav aria-label="Langkah" className="border-b border-line pb-2">
+          <ol className="flex flex-wrap gap-x-6">
+            {STEPS.map(({ id, label }, index) => {
               const current = index === step;
               return (
-                <li key={id} className="flex flex-1 items-center gap-2 last:flex-none">
+                <li key={id}>
                   <button
                     type="button"
                     onClick={() => (index <= step || stepOk.slice(0, index).every(Boolean) ? goTo(index) : advance())}
                     aria-current={current ? "step" : undefined}
-                    className={cn(
-                      "flex min-h-11 items-center gap-2 rounded-full pr-3 text-sm font-semibold transition-colors",
-                      current ? "text-ink" : done ? "text-accent" : "text-ink-3",
-                    )}
+                    className={cn("min-h-11 font-semibold tabular", current ? "text-ink" : "text-ink-3 hover:text-ink")}
                   >
-                    <span
-                      className={cn(
-                        "grid size-9 shrink-0 place-items-center rounded-full border transition-colors",
-                        current ? "border-accent bg-accent text-on-accent" : done ? "border-accent bg-accent-soft text-accent" : "border-line-strong bg-surface",
-                      )}
-                    >
-                      {done ? <CircleCheck aria-hidden="true" className="size-5" /> : <Icon aria-hidden="true" className="size-4" />}
-                    </span>
-                    <span className={cn(!current && "hidden sm:inline")}>{label}</span>
+                    {index + 1}. {label}
                   </button>
-                  {index < LAST ? (
-                    <span aria-hidden="true" className="relative h-0.5 flex-1 overflow-hidden rounded-full bg-line-strong">
-                      <span className="absolute inset-y-0 left-0 bg-accent transition-[width] duration-500 ease-out" style={{ width: index < step ? "100%" : "0%" }} />
-                    </span>
-                  ) : null}
                 </li>
               );
             })}
@@ -142,18 +123,17 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
         </nav>
       ) : null}
 
-      <div className="px-4 py-6 sm:px-7 sm:py-8">
+      <div className="py-6 sm:py-8">
         <section hidden={!show(0)} key={ready ? `s0-${step}` : "s0"} className={cn(ready && "step-in")}>
           <fieldset id="kebutuhan" aria-required="true" aria-describedby={errors.kebutuhan ? "kebutuhan-error" : "kebutuhan-hint"}>
             <legend className="text-2xl font-semibold text-ink sm:text-3xl">Untuk apa laptopnya?</legend>
             <p id="kebutuhan-hint" className="mt-1.5 text-ink-2">
               Boleh lebih dari satu. Yang ditampilkan nanti harus cocok untuk semuanya.
             </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 border-t border-line">
               {needs.map((need) => {
-                const { Icon, tone } = needVisual(need.id);
                 return (
-                  <div key={need.id} className={`tone-${tone} relative`}>
+                  <div key={need.id} className="relative border-b border-line">
                     <input
                       id={`need-${need.id}`}
                       className="choice-input sr-only"
@@ -166,16 +146,13 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                         setPicked((current) => (event.target.checked ? [...current, need.id] : current.filter((id) => id !== need.id)));
                       }}
                     />
-                    <label htmlFor={`need-${need.id}`} className="choice need-choice flex h-full flex-col gap-4 p-5">
-                      <span className="flex items-start justify-between gap-2">
-                        <span className="tone-chip flex size-14 shrink-0 items-center justify-center rounded-2xl">
-                          <Icon aria-hidden="true" className="size-8" />
-                        </span>
-                        <CircleCheck aria-hidden="true" className="choice-mark size-6 shrink-0 text-accent" />
+                    <label htmlFor={`need-${need.id}`} className="need-row">
+                      <span aria-hidden="true" className="need-check">
+                        <Check className="size-4" strokeWidth={3} />
                       </span>
                       <span>
                         <span className="block text-lg font-semibold text-ink">{need.name}</span>
-                        {need.description ? <span className="mt-1 block text-sm leading-snug text-ink-2">{need.description}</span> : null}
+                        {need.description ? <span className="block text-ink-2">{need.description}</span> : null}
                       </span>
                     </label>
                   </div>
@@ -194,10 +171,10 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
         <section hidden={!show(1)} key={ready ? `s1-${step}` : "s1"} className={cn(ready && "step-in")}>
           <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Berapa anggaranmu?</h2>
           <p className="mt-1.5 text-ink-2">Ini batas atas. Laptop yang harganya jauh di atasnya tidak akan ditampilkan.</p>
-          <p className="mt-8 text-center font-display text-5xl font-semibold tabular text-ink sm:text-6xl" aria-hidden="true">
+          <p className="price mt-8 text-5xl sm:text-6xl" aria-hidden="true">
             {parsedBudget.ok ? formatRupiah(parsedBudget.value) : "Rp0"}
           </p>
-          <div className="mx-auto mt-6 max-w-xl">
+          <div className="mt-6 max-w-xl">
             <label htmlFor={sliderId} className="sr-only">
               Geser untuk mengatur anggaran
             </label>
@@ -221,10 +198,9 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
               <span>{formatRupiah(SLIDER.max)}</span>
             </div>
           </div>
-          <div className="mx-auto mt-8 max-w-xl">
+          <div className="mt-8 max-w-xl">
             <BudgetField id="anggaran" value={budget} onValueChange={(next) => { setBlocked(null); setBudget(next); }} defaultValue={values.anggaran} error={errors.anggaran} label="Atau ketik angkanya" />
           </div>
-          
         </section>
 
         <section hidden={!show(2)} key={ready ? `s2-${step}` : "s2"} className={cn(ready && "step-in", "space-y-8")}>
@@ -295,7 +271,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
           <section hidden={step !== 3} key={`s3-${step}`} className="step-in">
             <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Siap dicari?</h2>
             <p className="mt-1.5 text-ink-2">Ini yang akan dicarikan. Ketuk satu untuk mengubahnya.</p>
-            <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+            <dl className="mt-6 max-w-2xl border-t border-line">
               {[
                 { label: "Untuk", value: needs.filter((need) => picked.includes(need.id)).map((need) => need.short_name).join(", ") || "Belum dipilih", at: 0 },
                 { label: "Anggaran sampai", value: parsedBudget.ok ? formatRupiah(parsedBudget.value) : "Belum diisi", at: 1 },
@@ -304,9 +280,9 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                 { label: "Sering dibawa", value: carried ? "Ya" : "Tidak", at: 2 },
               ].map((row) => (
                 <div key={row.label}>
-                  <button type="button" onClick={() => goTo(row.at)} className="flex w-full items-baseline justify-between gap-3 rounded-2xl border border-line bg-surface-2/50 px-4 py-3 text-left transition-colors hover:border-ink-3">
-                    <dt className="text-sm text-ink-3">{row.label}</dt>
-                    <dd className="text-right font-semibold text-ink">{row.value}</dd>
+                  <button type="button" onClick={() => goTo(row.at)} className="flex w-full items-baseline justify-between gap-3 border-b border-line py-3 text-left hover:text-accent">
+                    <dt className="text-ink-3">{row.label}</dt>
+                    <dd className="text-right font-semibold">{row.value}</dd>
                   </button>
                 </div>
               ))}
@@ -322,7 +298,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-line bg-surface-2/40 px-4 py-4 sm:px-7">
+      <div className="flex flex-wrap items-center gap-3 pb-4">
         {ready && step > 0 ? (
           <button type="button" className="btn btn-secondary" onClick={() => goTo(step - 1)}>
             <ArrowLeft aria-hidden="true" className="size-4" />

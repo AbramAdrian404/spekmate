@@ -15,7 +15,7 @@ export function LimitBar({ label, minimum, comfortable }: { label: string; minim
     <div role="img" aria-label={`${label}: kurang di bawah ${minimum ?? "batas minimal"}, cukup mulai ${minimum ?? "-"}, nyaman mulai ${comfortable ?? "-"}`}>
       <div aria-hidden="true" className="grid grid-cols-3 gap-1">
         {zones.map(({ key, name, Icon, tone }, index) => (
-          <div key={key} data-tone={tone} className={`badge h-9 w-full justify-center rounded-none ${index === 0 ? "rounded-l-full" : ""} ${index === 2 ? "rounded-r-full" : ""}`}>
+          <div key={key} data-tone={tone} className={`zone ${index === 0 ? "rounded-l-lg" : ""} ${index === 2 ? "rounded-r-lg" : ""}`}>
             <Icon className="size-4 shrink-0" />
             {name}
           </div>

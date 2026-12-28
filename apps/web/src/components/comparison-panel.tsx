@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatRupiahCompact, formatRupiahRange } from "@/lib/format";
+import { formatRupiahCompact, formatRupiahRange, specLine } from "@/lib/format";
 import { CONDITION_LABEL } from "@/lib/labels";
 import type { Recommendation } from "@/lib/types";
 import { StatusBadge, VerdictBadge } from "./verdict-badge";
@@ -44,7 +44,7 @@ export function ComparisonPanel({ results }: { results: Recommendation[] }) {
   };
 
   return (
-    <section aria-labelledby="perbandingan-judul" className="card space-y-4 p-5 sm:p-7">
+    <section aria-labelledby="perbandingan-judul" className="space-y-4 border-t border-ink pt-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="perbandingan-judul" className="text-xl font-semibold sm:text-2xl">
           Membandingkan {items.length} laptop
@@ -64,7 +64,7 @@ export function ComparisonPanel({ results }: { results: Recommendation[] }) {
                 <th scope="col" key={item.variant_id}>
                   {item.model_name}
                   <span className="mt-0.5 block font-normal normal-case tracking-normal text-ink-3">
-                    {item.variant_title} · {CONDITION_LABEL[item.condition]}
+                    {specLine(item.variant_title)}, {CONDITION_LABEL[item.condition].toLowerCase()}
                   </span>
                 </th>
               ))}

@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { HeaderSearch } from "./header-search";
 import type { SearchEntry } from "@/lib/laptop-search";
-import { HeroSearch } from "./hero-search";
+import { LaptopSearch } from "./laptop-search";
 
 const pathname = vi.hoisted(() => ({ value: "/" }));
 const push = vi.hoisted(() => vi.fn());
@@ -16,19 +16,18 @@ const entries = [
   entry("asus-vivobook-14", "ASUS Vivobook 14", "AMD Ryzen 5 7430U", 7_700_000),
 ];
 
-describe("HeroSearch", () => {
+describe("LaptopSearch", () => {
   it("is a GET search form that opens the catalog with the words typed", () => {
-    render(<HeroSearch entries={entries} />);
+    render(<LaptopSearch entries={entries} />);
     const form = screen.getByRole("search");
     expect(form).toHaveAttribute("action", "/laptop");
     const input = screen.getByLabelText("Cari laptop");
     expect(input).toHaveAttribute("name", "q");
     expect(input).toHaveAttribute("maxlength", "80");
-    expect(screen.getByRole("button", { name: "Cari" })).toHaveAttribute("type", "submit");
   });
 
   it("lists matching laptops while typing and opens the one that is clicked", () => {
-    render(<HeroSearch entries={entries} />);
+    render(<LaptopSearch entries={entries} />);
     const input = screen.getByRole("combobox", { name: "Cari laptop" });
     expect(input).toHaveAttribute("aria-expanded", "false");
     fireEvent.change(input, { target: { value: "thinkpad" } });
@@ -43,7 +42,7 @@ describe("HeroSearch", () => {
 
   it("finds a laptop by its processor, with the keyboard alone", () => {
     push.mockClear();
-    render(<HeroSearch entries={entries} />);
+    render(<LaptopSearch entries={entries} />);
     const input = screen.getByRole("combobox");
     fireEvent.change(input, { target: { value: "ryzen 5" } });
     fireEvent.keyDown(input, { key: "ArrowDown" });
@@ -52,7 +51,7 @@ describe("HeroSearch", () => {
   });
 
   it("says so when nothing matches, and Escape closes the list", () => {
-    render(<HeroSearch entries={entries} />);
+    render(<LaptopSearch entries={entries} />);
     const input = screen.getByRole("combobox");
     fireEvent.change(input, { target: { value: "toshiba" } });
     expect(screen.queryAllByRole("option")).toHaveLength(0);
@@ -67,8 +66,8 @@ describe("HeaderSearch", () => {
     pathname.value = "/";
   });
 
-  it.each(["/", "/laptop"])("keeps the field in the bar on %s, without the phone icon and menu field, because the page has its own", (path) => {
-    pathname.value = path;
+  it("keeps the field in the bar on the catalog, without the phone icon and menu field, because the page has its own", () => {
+    pathname.value = "/laptop";
     render(<HeaderSearch entries={entries} />);
     expect(screen.getByRole("search")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Cari laptop" })).toBeNull();

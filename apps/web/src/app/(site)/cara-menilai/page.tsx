@@ -5,7 +5,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { AssessmentFlow } from "@/components/assessment-flow";
 import { ComponentGuide } from "@/components/component-guide";
-import { CpuIcon, DisplayIcon, GpuIcon, RamIcon, StorageIcon } from "@/components/icons/spek-icons";
 import { NeedLimits } from "@/components/need-limits";
 import { PageHeader } from "@/components/page-header";
 import { StatusRadar } from "@/components/status-radar";
@@ -13,7 +12,7 @@ import { TierMeter } from "@/components/tier-meter";
 import { StatusBadge, VerdictBadge } from "@/components/verdict-badge";
 import { getMethodology, getNeeds, getRecommendationsCached, load } from "@/lib/api";
 import { cn } from "@/lib/cn";
-import { formatDateLong, formatRupiah } from "@/lib/format";
+import { formatDateLong, formatRupiah, specLine } from "@/lib/format";
 import { contrastingResult, methodSampleRequest } from "@/lib/home-sample";
 import { STATUS_LEVEL, STATUS_TONE_CLASS } from "@/lib/status-level";
 import type { Methodology, Recommendation, Status, Verdict } from "@/lib/types";
@@ -36,17 +35,7 @@ const SECTIONS = [
   { id: "detail", label: "Detail teknis" },
 ] as const;
 
-/** The parts a criterion key stands for, as icons, for the first summary card. */
-const CRITERION_ICONS: Record<string, typeof CpuIcon> = {
-  cpu: CpuIcon,
-  gpu: GpuIcon,
-  ram: RamIcon,
-  storage: StorageIcon,
-  display: DisplayIcon,
-  refresh: DisplayIcon,
-};
-
-/** The whole method in three cards: what is checked, how each is marked, and what comes out. */
+/** The whole method in three steps: what is checked, how each is marked, and what comes out. */
 function Summary({
   criteria,
   statuses,
@@ -59,68 +48,36 @@ function Summary({
   const marks = statuses.filter((status) => ["kurang", "cukup", "nyaman"].includes(status.code));
   const results = verdicts.filter((verdict) => verdict.code !== "tidak_dinilai");
   return (
-    <ol className="steps-podium grid gap-6 lg:grid-cols-3 lg:gap-5">
-      <li className="tone-blue step-card relative" data-step="1">
-        <span aria-hidden="true" className="step-number">
-          1
-        </span>
-        <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
-          <h3 className="text-xl font-semibold">Cek {criteria.length} hal penting</h3>
-          <p className="mt-1 text-ink-2">Spesifikasi tiap laptop dibandingkan dengan kebutuhanmu.</p>
-          <ul className="mt-5 grid grid-cols-3 gap-2">
-            {criteria.map(({ key, label }) => {
-              const Icon = CRITERION_ICONS[key] ?? CpuIcon;
-              return (
-                <li key={key} className="flex flex-col items-center gap-1.5 rounded-2xl bg-surface-2 p-2.5 text-center">
-                  <span className="tone-chip grid size-10 place-items-center rounded-xl">
-                    <Icon className="size-6" />
-                  </span>
-                  <span className="text-xs font-medium leading-tight text-ink-2">{label}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+    <ol className="grid gap-x-12 gap-y-10 lg:grid-cols-3">
+      <li>
+        <h3 className="text-xl font-semibold">1. Cek {criteria.length} hal</h3>
+        <p className="mt-1 text-ink-2">Spesifikasi tiap laptop dibandingkan dengan kebutuhanmu.</p>
+        <ul className="mt-4 space-y-1.5 text-ink">
+          {criteria.map(({ key, label }) => (
+            <li key={key}>{label}</li>
+          ))}
+        </ul>
       </li>
-      <li
-        className="tone-violet step-card relative"
-        data-step="2"
-      >
-        <span aria-hidden="true" className="step-number">
-          2
-        </span>
-        <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
-          <h3 className="text-xl font-semibold">Beri tiap hal status</h3>
-          <p className="mt-1 text-ink-2">Kurang, cukup, atau nyaman.</p>
-          <ul className="mt-5 space-y-2.5">
-            {[...marks].reverse().map((status) => (
-              <li key={status.code} className="flex items-center gap-3 rounded-2xl bg-surface-2 px-3 py-2.5">
-                {isStatus(status.code) ? <Meter status={status.code} /> : null}
-                {isStatus(status.code) ? <StatusBadge status={status.code} label={status.label} size="sm" /> : <span className="tag">{status.label}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <li>
+        <h3 className="text-xl font-semibold">2. Beri tiap hal status</h3>
+        <p className="mt-1 text-ink-2">Kurang, cukup, atau nyaman.</p>
+        <ul className="mt-4 space-y-1.5">
+          {[...marks].reverse().map((status) => (
+            <li key={status.code} className="flex items-center gap-3">
+              {isStatus(status.code) ? <Meter status={status.code} /> : null}
+              {isStatus(status.code) ? <StatusBadge status={status.code} label={status.label} size="md" /> : <span>{status.label}</span>}
+            </li>
+          ))}
+        </ul>
       </li>
-      <li
-        className="tone-mint step-card relative"
-        data-step="3"
-      >
-        <span aria-hidden="true" className="step-number">
-          3
-        </span>
-        <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
-          <h3 className="text-xl font-semibold">Simpulkan hasilnya</h3>
-          <p className="mt-1 text-ink-2">Satu hasil untuk tiap kebutuhan.</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {[...results].reverse().map((verdict) => (
-              <li key={verdict.code}>
-                {isVerdict(verdict.code) ? <VerdictBadge verdict={verdict.code} label={verdict.label} /> : <span className="tag">{verdict.label}</span>}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-sm text-ink-3">Tidak ada skor angka.</p>
-        </div>
+      <li>
+        <h3 className="text-xl font-semibold">3. Simpulkan hasilnya</h3>
+        <p className="mt-1 text-ink-2">Satu hasil untuk tiap kebutuhan. Tidak ada skor angka.</p>
+        <ul className="mt-4 space-y-1.5">
+          {[...results].reverse().map((verdict) => (
+            <li key={verdict.code}>{isVerdict(verdict.code) ? <VerdictBadge verdict={verdict.code} label={verdict.label} /> : <span>{verdict.label}</span>}</li>
+          ))}
+        </ul>
       </li>
     </ol>
   );
@@ -143,15 +100,15 @@ function Section({ id, title, lead, children }: { id: string; title: string; lea
 /** A long explanation folded away until wanted. */
 function Fold({ id, title, hint, children }: { id?: string; title: string; hint?: string; children: ReactNode }) {
   return (
-    <details id={id} className="group scroll-mt-24 rounded-2xl border border-line bg-surface">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 [&::-webkit-details-marker]:hidden">
+    <details id={id} className="group scroll-mt-24 border-t border-line">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 hover:text-accent [&::-webkit-details-marker]:hidden">
         <span>
-          <span className="block font-semibold text-ink">{title}</span>
+          <span className="block text-lg font-semibold">{title}</span>
           {hint ? <span className="block text-sm text-ink-3">{hint}</span> : null}
         </span>
         <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-ink-3 transition-transform group-open:rotate-180" />
       </summary>
-      <div className="space-y-3 border-t border-line px-5 py-4 text-ink-2">{children}</div>
+      <div className="space-y-4 pb-8 pt-2 text-ink-2">{children}</div>
     </details>
   );
 }
@@ -174,7 +131,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
   const first = items[0];
   const second = contrastingResult(items);
   const rows = first.criteria.filter((criterion) => criterion.status !== "tidak_dinilai");
-  const palette = ["var(--accent)", "#b3741b"];
+  const palette = ["var(--accent)", "var(--series-2)"];
   const radarItems = second ? [first, second] : [first];
   const labels = rows.map((row) => row.label);
   const series = radarItems.map((item, index) => ({
@@ -185,13 +142,13 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
   }));
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-      <article className="rounded-3xl border border-line bg-surface p-5 sm:p-7">
+    <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <article>
         <p className="text-sm text-ink-3">
           Kebutuhan {needName.toLowerCase()}, anggaran {formatRupiah(budget)}, baru
         </p>
         <h3 className="mt-1 text-xl font-semibold">{first.model_name}</h3>
-        <p className="text-sm text-ink-2">{first.variant_title}</p>
+        <p className="text-sm text-ink-2">{specLine(first.variant_title)}</p>
 
         <ul className="mt-5 divide-y divide-line">
           {rows.map((row) => {
@@ -207,7 +164,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
           })}
         </ul>
 
-        <div className="mt-5 rounded-2xl bg-surface-2 p-4">
+        <div className="mt-5 border-t border-ink pt-4">
           <p className="text-sm font-semibold text-ink">Penilaian akhir</p>
           <div className="mt-2">
             <VerdictBadge verdict={first.verdict} label={first.verdict_label} />
@@ -216,7 +173,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
         </div>
       </article>
 
-      <div className="rounded-3xl border border-line bg-surface p-5 sm:p-7">
+      <div>
         <h3 className="text-xl font-semibold">Dua laptop berdampingan</h3>
         {second ? (
           <>
@@ -265,12 +222,12 @@ export default async function MethodologyPage() {
       </PageHeader>
 
       <div className="container-page space-y-16 py-10 sm:space-y-20 sm:py-14">
-        <nav aria-label="Isi halaman" className="-mx-1 flex flex-wrap gap-2">
+        <nav aria-label="Isi halaman" className="flex flex-wrap gap-x-6 gap-y-1">
           {SECTIONS.map((section) => (
             <a
               key={section.id}
               href={`#${section.id}`}
-              className="inline-flex min-h-10 items-center rounded-full border border-line-strong bg-surface px-4 text-sm font-medium text-ink-2 no-underline hover:border-ink-3 hover:text-ink"
+              className="inline-flex min-h-9 items-center font-medium"
             >
               {section.label}
             </a>
@@ -304,28 +261,28 @@ export default async function MethodologyPage() {
         ) : null}
 
         <Section id="arti-penilaian" title="Arti hasil akhirnya" lead="Dicek berurutan. Yang pertama terpenuhi, itu hasilnya.">
-          <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="border-b border-line">
             {rules.verdicts.map((verdict, index) => (
-              <li key={verdict.code} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
+              <li key={verdict.code} className="grid gap-x-8 gap-y-1 border-t border-line py-4 sm:grid-cols-[16rem_minmax(0,1fr)]">
                 <span className="flex items-center gap-3">
-                  <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-surface-2 text-xs font-semibold tabular text-ink-2">
-                    {index + 1}
+                  <span aria-hidden="true" className="tabular text-ink-3">
+                    {index + 1}.
                   </span>
-                  {isVerdict(verdict.code) ? <VerdictBadge verdict={verdict.code} label={verdict.label} /> : <span className="tag">{verdict.label}</span>}
+                  {isVerdict(verdict.code) ? <VerdictBadge verdict={verdict.code} label={verdict.label} /> : <span>{verdict.label}</span>}
                 </span>
-                <span className="text-sm text-ink-2">{plainRule(verdict.meaning)}</span>
+                <span className="measure text-ink-2">{plainRule(verdict.meaning)}</span>
               </li>
             ))}
           </ol>
         </Section>
 
         <Section id="detail" title="Detail teknis" lead="Klik untuk membuka.">
-          <div className="space-y-3">
+          <div className="border-b border-line">
             <Fold id="alur" title="Alur lengkap, dari data sampai urutan" hint="Lima tahap dan arti tiap status.">
               <AssessmentFlow criteria={criteriaCount} statuses={rules.statuses.length} verdicts={rules.verdicts.length} />
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Arti status kriteria">
+              <ul className="grid gap-x-8 gap-y-5 pt-2 sm:grid-cols-2 lg:grid-cols-5" aria-label="Arti status kriteria">
                 {rules.statuses.map((status) => (
-                  <li key={status.code} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
+                  <li key={status.code} className="flex flex-col gap-1">
                     {isStatus(status.code) ? (
                       <StatusBadge status={status.code} label={status.label} size="md" className="self-start" />
                     ) : (
@@ -341,9 +298,9 @@ export default async function MethodologyPage() {
               <p className="measure text-sm text-ink-3">{rules.multi_need_note}</p>
             </Fold>
             <Fold id="tingkat" title="Tingkat prosesor dan grafis" hint="Lima tingkat, penilaian kami sendiri dari data pabrikan.">
-              <ol className="grid gap-3 md:grid-cols-5">
+              <ol className="grid gap-6 md:grid-cols-5">
                 {rules.tiers.map((tier) => (
-                  <li key={tier.tier} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+                  <li key={tier.tier} className="flex flex-col gap-2">
                     <TierMeter tier={tier.tier} />
                     <p className="text-sm text-ink-2">
                       <span className="font-semibold text-ink">Prosesor. </span>
@@ -358,27 +315,15 @@ export default async function MethodologyPage() {
               </ol>
             </Fold>
             <Fold id="layar" title="Peringkat jenis layar" hint="Dari panel dasar ke yang terbaik.">
-              <div>
-                <h3 className="mb-3 text-lg font-semibold">Peringkat jenis layar</h3>
-                <ol className="flex flex-wrap items-stretch gap-2" aria-label="Peringkat jenis layar, dari dasar ke terbaik">
-                  {[...rules.panels]
-                    .sort((a, b) => a.rank - b.rank)
-                    .map((panel) => (
-                      <li key={panel.name} className="flex min-w-36 flex-1 flex-col gap-1 rounded-2xl border border-line bg-surface p-4">
-                        <span className="flex items-center gap-2">
-                          <span
-                            aria-hidden="true"
-                            className="grid size-6 place-items-center rounded-full bg-accent-soft text-xs font-semibold tabular text-accent-strong"
-                          >
-                            {panel.rank}
-                          </span>
-                          <span className="font-semibold text-ink">{panel.name}</span>
-                        </span>
-                        {panel.note ? <span className="text-xs text-ink-2">{panel.note}</span> : null}
-                      </li>
-                    ))}
-                </ol>
-              </div>
+              <ol className="list-decimal space-y-2 pl-5" aria-label="Peringkat jenis layar, dari dasar ke terbaik">
+                {[...rules.panels]
+                  .sort((a, b) => a.rank - b.rank)
+                  .map((panel) => (
+                    <li key={panel.name}>
+                      <span className="font-semibold text-ink">{panel.name}.</span> {panel.note}
+                    </li>
+                  ))}
+              </ol>
             </Fold>
             <Fold id="dibawa" title="Bobot, baterai, dan ukuran layar" hint="Untuk laptop yang sering dibawa.">
               <div className="table-wrap">
@@ -410,17 +355,9 @@ export default async function MethodologyPage() {
             </Fold>
             <Fold id="urutan" title="Cara mengurutkan rekomendasi" hint="Langkah pengurutan, dari yang paling menentukan.">
               <p>Setelah yang kurang cocok, di atas anggaran, atau tidak memenuhi syarat penyimpanan disisihkan, sisanya diurutkan dengan langkah ini.</p>
-              <ol className="space-y-2.5">
-                {rules.ranking_steps.map((step, index) => (
-                  <li key={step} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
-                    <span
-                      aria-hidden="true"
-                      className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold tabular text-on-accent"
-                    >
-                      {index + 1}
-                    </span>
-                    <span className="text-ink-2">{step}</span>
-                  </li>
+              <ol className="measure list-decimal space-y-2 pl-5">
+                {rules.ranking_steps.map((step) => (
+                  <li key={step}>{step}</li>
                 ))}
               </ol>
             </Fold>
@@ -428,7 +365,7 @@ export default async function MethodologyPage() {
               <ul className="space-y-3">
                 {rules.warnings.map((warning) => (
                   <li key={warning.code} className="flex gap-3">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface-2 text-sm font-semibold tabular text-ink-2">
+                    <span className="w-8 shrink-0 font-semibold tabular text-ink">
                       {warning.code}
                     </span>
                     <span>

@@ -49,11 +49,12 @@ describe("ModelCard", () => {
     expect(within(heading).getByRole("link")).toHaveAttribute("href", "/laptop/lenovo-thinkpad-t480");
   });
 
-  it("shows brand, year and sales status", () => {
-    renderCard();
-    expect(screen.getByText("Lenovo")).toBeInTheDocument();
-    expect(screen.getByText("Rilis 2018")).toBeInTheDocument();
-    expect(screen.getByText("Hanya beredar bekas")).toBeInTheDocument();
+  it("says when a laptop is no longer sold new, with its year, and stays quiet about one that is", () => {
+    const { unmount } = renderCard();
+    expect(screen.getByText("Rilis 2018, hanya beredar bekas")).toBeInTheDocument();
+    unmount();
+    renderCard({ sales_status: "dijual" });
+    expect(screen.queryByText(/Masih dijual/i)).toBeNull();
   });
 
   it("quotes the lowest price as a starting price", () => {
@@ -65,8 +66,7 @@ describe("ModelCard", () => {
       conditions: ["baru", "bekas"],
     });
     expect(screen.getByText("Rp3,2 jt")).toBeInTheDocument();
-    expect(screen.getByText("Baru")).toBeInTheDocument();
-    expect(screen.getByText("Bekas")).toBeInTheDocument();
+    expect(screen.getByText("baru dan bekas")).toBeInTheDocument();
   });
 
   it("says so when there are no price notes, instead of showing a blank", () => {
@@ -76,19 +76,17 @@ describe("ModelCard", () => {
 
   it("shows processor, RAM, storage and graphics from the configurations", () => {
     renderCard();
-    expect(screen.getByText("Core i5-8350U +1")).toBeInTheDocument();
-    expect(screen.getByText("8–16 GB")).toBeInTheDocument();
-    expect(screen.getByText("256 GB–512 GB")).toBeInTheDocument();
-    expect(screen.getByText("Intel UHD Graphics 620")).toBeInTheDocument();
+    expect(screen.getByText("Core i5-8350U +1, Intel UHD Graphics 620")).toBeInTheDocument();
+    expect(screen.getByText(/^RAM 8–16 GB, 256 GB–512 GB/)).toBeInTheDocument();
   });
 
-  it("leaves out a chip when the data for it is missing, rather than inventing one", () => {
+  it("leaves a spec out when the data for it is missing, rather than inventing one", () => {
     renderCard({ highlights: { cpus: [], gpus: [], ram_gb: [], storage_gb: [] } });
     expect(screen.queryByText(/GB/)).toBeNull();
     expect(screen.queryByText(/GPU/)).toBeNull();
   });
 
-  it("badges only the needs the model suits, with the need in words", () => {
+  it("names only the needs the model suits, with the need in words", () => {
     renderCard();
     expect(screen.getByText("Kuliah & kantor")).toBeInTheDocument();
     expect(screen.queryByText("Game berat")).toBeNull();

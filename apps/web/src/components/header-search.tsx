@@ -12,12 +12,12 @@ const noop = () => () => {};
 /**
  * Search in the header.
  * "bar": a field from xl on every page, reachable with Ctrl K. Below xl an icon that leads to the catalog's field, except
- * on the home page and the catalog, which already show a field of their own.
+ * on the catalog itself.
  * "menu": the full-width field inside the phone menu, with the same exception.
  */
 export function HeaderSearch({ entries, className, variant = "bar" }: { entries: SearchEntry[]; className?: string; variant?: "bar" | "menu" }) {
   const pathname = usePathname();
-  const ownSearch = pathname === "/" || pathname === "/laptop";
+  const ownSearch = pathname === "/laptop";
   const inputId = useId();
   const mac = useSyncExternalStore(noop, () => /Mac/.test(navigator.userAgent), () => false);
 

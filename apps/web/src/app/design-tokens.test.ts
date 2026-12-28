@@ -62,7 +62,10 @@ const TEXT: readonly Pair[] = [
   ["on-accent", "accent", "primary button"],
   ["on-accent", "accent-strong", "primary button on hover"],
   ["ink", "accent-soft", "checked choice card"],
-  ["ink-2", "accent-soft", "hint in a checked choice card"],
+  ["ink-2", "accent-soft", "specs in the home page's opening"],
+  ["bisa-fg", "accent-soft", "a verdict in the home page's opening"],
+  ["data-fg", "accent-soft", "a verdict in the home page's opening"],
+  ["surface", "ink", "a chosen filter"],
   ["cocok-fg", "cocok-bg", "verdict: cocok"],
   ["bisa-fg", "bisa-bg", "verdict: bisa dengan catatan"],
   ["data-fg", "data-bg", "verdict: data belum lengkap"],
@@ -78,15 +81,6 @@ const TEXT: readonly Pair[] = [
   ["data-fg", "surface-2", "info text in panels"],
 ];
 
-/** The companion tones: tinted chips and cards carry text, so it must hold up on every surface it can meet. */
-const TONES = ["blue", "violet", "coral", "amber", "mint"] as const;
-const TONE_TEXT: readonly Pair[] = TONES.flatMap((tone): Pair[] => [
-  [`${tone}-fg`, `${tone}-soft`, `${tone} chip`],
-  [`${tone}-fg`, "surface", `${tone} text in cards`],
-  [`${tone}-fg`, "surface-2", `${tone} text in panels`],
-  [`${tone}-fg`, "bg", `${tone} text on the page`],
-]);
-
 /** Parts of a control you need to see to use it: field edges and the keyboard focus ring. */
 const CONTROLS: readonly Pair[] = [
   ["control-line", "surface", "field edge on a card"],
@@ -96,10 +90,14 @@ const CONTROLS: readonly Pair[] = [
   ["focus", "bg", "focus ring on the page"],
   ["focus", "accent-soft", "focus ring on a checked choice card"],
   ["focus", "surface-2", "focus ring on a panel"],
+  ["series-2", "bg", "second line in a chart"],
+  ["series-3", "bg", "third line in a chart"],
+  ["series-4", "bg", "fourth line in a chart"],
+  ["series-5", "bg", "fifth line in a chart"],
 ];
 
 describe("the bright theme", () => {
-  it.each([...TEXT, ...TONE_TEXT])("%s on %s reaches 4.5:1 (%s)", (fg, bg) => {
+  it.each(TEXT)("%s on %s reaches 4.5:1 (%s)", (fg, bg) => {
     expect(contrast(theme[fg]!, theme[bg]!)).toBeGreaterThanOrEqual(4.5);
   });
 
@@ -117,8 +115,8 @@ describe("the brand palette", () => {
     expect(theme["brand-gold"]).toBe("#d9a86c");
   });
 
-  it("uses champagne for the page and sapphire for the text", () => {
-    expect(theme.bg).toBe(theme["brand-champagne"]);
+  it("keeps the page plain white, like the makers' photos, with sapphire for the text", () => {
+    expect(theme.bg).toBe("#ffffff");
     expect(theme.ink).toBe(theme["brand-sapphire"]);
   });
 
@@ -127,11 +125,6 @@ describe("the brand palette", () => {
     expect(contrast(theme.accent!, theme.bg!)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("keeps the brand colors as the solid tone of their companions", () => {
-    expect(theme.blue).toBe(theme["brand-periwinkle"]);
-    expect(theme.mint).toBe(theme["brand-teal"]);
-    expect(theme.amber).toBe(theme["brand-gold"]);
-  });
 });
 
 describe("the site stays one bright theme", () => {

@@ -1,22 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NEEDS } from "@/test/fixtures";
-import { contrastingResult, HOME_SAMPLE, homeSampleRequest, methodSampleRequest, pickHeroSlides } from "./home-sample";
-
-describe("homeSampleRequest", () => {
-  it("asks one fixed, ordinary question: a single need, new laptops, a handful of results", () => {
-    expect(homeSampleRequest(NEEDS)).toEqual({
-      needs: [HOME_SAMPLE.needId],
-      budget_max: HOME_SAMPLE.budget,
-      condition: "baru",
-      limit: 3,
-    });
-  });
-
-  it("is skipped, not faked, when the catalog has no such need", () => {
-    expect(homeSampleRequest(NEEDS.filter((need) => need.id !== HOME_SAMPLE.needId))).toBeNull();
-    expect(homeSampleRequest([])).toBeNull();
-  });
-});
+import { contrastingResult, methodSampleRequest } from "./home-sample";
 
 describe("contrastingResult", () => {
   const item = (...statuses: string[]) => ({ criteria: statuses.map((status) => ({ status })) });
@@ -42,21 +25,5 @@ describe("methodSampleRequest", () => {
     expect(methodSampleRequest([])).toBeNull();
     const need = { id: "desain-grafis", name: "Desain grafis", short_name: "Desain", description: "" };
     expect(methodSampleRequest([need])).toEqual({ needs: ["desain-grafis"], budget_max: 15_000_000, condition: "baru", limit: 10 });
-  });
-});
-
-describe("pickHeroSlides", () => {
-  it("gives each need its best laptop that no earlier slide used, and drops a need with nothing new", () => {
-    const [a, b] = NEEDS;
-    const c = { ...a, id: "game-berat" };
-    const slides = pickHeroSlides([
-      { need: a, results: [{ model_id: "x" }, { model_id: "y" }] },
-      { need: b, results: [{ model_id: "x" }, { model_id: "z" }] },
-      { need: c, results: [{ model_id: "x" }] },
-    ]);
-    expect(slides.map((slide) => [slide.need.id, slide.item.model_id])).toEqual([
-      [a.id, "x"],
-      [b.id, "z"],
-    ]);
   });
 });

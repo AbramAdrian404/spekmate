@@ -1,8 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { cn } from "@/lib/cn";
-import { needVisual } from "@/lib/need-visuals";
 import type { Methodology } from "@/lib/types";
 import { LimitBar } from "./limit-bar";
 import { LinkifiedText } from "./linkified-text";
@@ -21,9 +19,8 @@ export function NeedLimits({ needs }: { needs: Methodology["needs"] }) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Kebutuhan" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Kebutuhan" className="tabs">
         {needs.map(({ need }, index) => {
-          const { Icon } = needVisual(need.id);
           const on = index === active;
           return (
             <button
@@ -39,12 +36,8 @@ export function NeedLimits({ needs }: { needs: Methodology["needs"] }) {
                 if (event.key === "ArrowRight") setActive((active + 1) % needs.length);
                 if (event.key === "ArrowLeft") setActive((active - 1 + needs.length) % needs.length);
               }}
-              className={cn(
-                "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
-                on ? "border-accent bg-accent text-on-accent" : "border-line-strong bg-surface text-ink-2 hover:border-ink-3",
-              )}
+              className="tab"
             >
-              <Icon aria-hidden="true" className="size-4" />
               {need.short_name}
             </button>
           );
@@ -53,9 +46,9 @@ export function NeedLimits({ needs }: { needs: Methodology["needs"] }) {
 
       <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${active}`} className="step-in mt-6 space-y-5" key={current.need.id}>
         {current.need.description ? <p className="measure text-ink-2">{current.need.description}</p> : null}
-        <ul className="grid gap-4 lg:grid-cols-2">
+        <ul className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
           {used.map((criterion) => (
-            <li key={criterion.key} className="rounded-2xl border border-line bg-surface p-5">
+            <li key={criterion.key}>
               <div className="mb-3 flex items-baseline justify-between gap-3">
                 <h4 className="text-base font-semibold text-ink">{criterion.label}</h4>
                 {criterion.unit ? <span className="text-xs text-ink-3">dalam {criterion.unit}</span> : null}

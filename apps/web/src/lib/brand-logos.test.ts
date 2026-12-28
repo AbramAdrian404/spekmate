@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BRAND_COLORS, BRAND_LOGOS, PNG_BRAND_LOGOS } from "./brand-logos";
+import { BRAND_LOGOS, PNG_BRAND_LOGOS } from "./brand-logos";
 
 const folder = join(process.cwd(), "public", "brands");
 
@@ -13,9 +13,5 @@ describe("brand logos", () => {
       expect(existsSync(join(folder, file)), slug).toBe(true);
       expect(readme, slug).toContain(`\`${file}\``);
     }
-  });
-
-  it("gives every listed logo a glow color", () => {
-    for (const slug of BRAND_LOGOS) expect(BRAND_COLORS[slug], slug).toMatch(/^#[0-9a-f]{6}$/);
   });
 });

@@ -1,5 +1,4 @@
 import { bandLabel } from "@/lib/market";
-import { needVisual } from "@/lib/need-visuals";
 import type { PriceBand } from "@/lib/types";
 
 type NeedCount = PriceBand["needs"][number];
@@ -28,29 +27,23 @@ export function MarketBands({ bands, caption }: { bands: PriceBand[]; caption: s
   const needs = bands[0]?.needs ?? [];
   return (
     <>
-      <div className="table-wrap hidden bg-surface md:block">
+      <div className="table-wrap hidden md:block">
         <table className="data-table">
           <caption className="sr-only">{caption}</caption>
           <thead>
             <tr>
               <th scope="col">Harga</th>
-              {needs.map((need) => {
-                const { Icon, tone } = needVisual(need.need_id);
-                return (
-                  <th key={need.need_id} scope="col" className={`tone-${tone}`}>
-                    <span className="flex items-center gap-2">
-                      <Icon aria-hidden="true" className="size-5 shrink-0" />
-                      {need.short_name}
-                    </span>
-                  </th>
-                );
-              })}
+              {needs.map((need) => (
+                <th key={need.need_id} scope="col">
+                  {need.short_name}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
             {bands.map((band) => (
               <tr key={band.low ?? 0}>
-                <th scope="row" className="border-t border-line !bg-surface py-3 align-top">
+                <th scope="row" className="border-t border-line py-3 align-top">
                   <span className="block whitespace-nowrap text-base text-ink">{bandLabel(band)}</span>
                   <span className="font-normal text-ink-3">{band.configurations} laptop</span>
                 </th>
@@ -72,7 +65,7 @@ export function MarketBands({ bands, caption }: { bands: PriceBand[]; caption: s
 
       <ul className="space-y-6 md:hidden">
         {bands.map((band) => (
-          <li key={band.low ?? 0} className="card p-5">
+          <li key={band.low ?? 0} className="border-t border-line pt-4">
             <p className="text-lg font-semibold">{bandLabel(band)}</p>
             <p className="text-sm text-ink-3">{band.configurations} laptop</p>
             <dl className="mt-3 space-y-3 text-sm">

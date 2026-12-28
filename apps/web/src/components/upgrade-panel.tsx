@@ -1,5 +1,4 @@
 import { ShieldAlert, ShieldCheck, ShieldQuestion } from "lucide-react";
-import { RamIcon as MemoryStick, StorageIcon as HardDrive } from "./icons/spek-icons";
 import { sentenceCase, upgradeTrust } from "@/lib/labels";
 import { ramFacts, storageFacts } from "@/lib/specs";
 import type { Variant } from "@/lib/types";
@@ -22,23 +21,20 @@ export function UpgradePanel({ variant }: { variant: Variant }) {
   const style = TRUST_STYLE[trust.trust];
 
   const blocks = [
-    { key: "ram", title: "RAM", Icon: MemoryStick, label: ram.layout_label, note: ram.upgrade_note, facts: ramFacts(ram) },
-    { key: "storage", title: "Penyimpanan", Icon: HardDrive, label: storage.replaceable_label, note: storage.upgrade_note, facts: storageFacts(storage) },
+    { key: "ram", title: "RAM", label: ram.layout_label, note: ram.upgrade_note, facts: ramFacts(ram) },
+    { key: "storage", title: "Penyimpanan", label: storage.replaceable_label, note: storage.upgrade_note, facts: storageFacts(storage) },
   ];
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 md:grid-cols-2">
-        {blocks.map(({ key, title, Icon, label, note, facts }) => (
-          <div key={key} className="card space-y-2.5 p-4">
-            <p className="flex items-center gap-2 font-display font-semibold">
-              <Icon aria-hidden="true" className="size-5 text-accent" />
-              {title}
-            </p>
-            <p className="font-semibold text-ink">{label}</p>
+      <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+        {blocks.map(({ key, title, label, note, facts }) => (
+          <div key={key} className="space-y-1.5">
+            <p className="text-ink-3">{title}</p>
+            <p className="text-lg font-semibold text-ink">{label}</p>
             <p className="text-ink-2">{sentenceCase(note)}.</p>
             {facts.length > 0 ? (
-              <ul className="space-y-0.5 border-t border-line pt-2.5 text-sm text-ink-3">
+              <ul className="space-y-0.5 pt-1 text-sm text-ink-3">
                 {facts.map((fact) => (
                   <li key={fact}>{fact}</li>
                 ))}

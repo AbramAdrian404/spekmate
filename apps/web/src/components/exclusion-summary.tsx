@@ -8,9 +8,9 @@ export function ExclusionSummary({ response }: { response: RecommendationRespons
   if (lines.length === 0 && beyondLimit === 0) return null;
 
   return (
-    <details className="card group p-5 open:pb-6" open={response.results.length === 0}>
+    <details className="group border-y border-line py-3" open={response.results.length === 0}>
       <summary className="flex min-h-11 items-center gap-2.5 font-semibold text-ink">
-        <ListFilter aria-hidden="true" className="size-5 text-accent" />
+        <ListFilter aria-hidden="true" className="size-5 text-ink-3" />
         Kenapa tidak semua laptop muncul?
       </summary>
       <div className="mt-3 space-y-3 text-[0.95rem] text-ink-2">

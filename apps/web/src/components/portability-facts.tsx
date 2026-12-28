@@ -9,13 +9,13 @@ export function PortabilityFacts({ portability, title }: { portability: Portabil
         {title ? <p className="text-sm font-semibold text-ink">{title}</p> : null}
         <VerdictBadge verdict={portability.verdict} label={portability.label} size="sm" />
       </div>
-      <dl className="grid grid-cols-3 gap-3">
+      <dl className="grid grid-cols-3 gap-6">
         {portability.criteria.map((criterion) => (
           <div key={criterion.key}>
-            <dt className="text-xs text-ink-3">{criterion.label}</dt>
+            <dt className="text-sm text-ink-3">{criterion.label}</dt>
             <dd className="font-semibold tabular text-ink">{criterion.value_text ?? "Belum diketahui"}</dd>
             {criterion.value_text ? (
-              <dd className="mt-1">
+              <dd>
                 <StatusBadge status={criterion.status} label={criterion.status_label} size="sm" />
               </dd>
             ) : null}

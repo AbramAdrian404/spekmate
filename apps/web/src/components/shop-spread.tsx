@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatRupiahCompact } from "@/lib/format";
+import { formatRupiahCompact, specLine } from "@/lib/format";
 import { formatPercent } from "@/lib/market";
 import type { MarketCondition } from "@/lib/types";
 
@@ -16,7 +16,7 @@ export function ShopSpread({ spread }: { spread: Spread }) {
             <Link href={`/laptop/${encodeURIComponent(laptop.model_id)}#${laptop.variant_id}`} className="font-semibold">
               {laptop.name}
             </Link>
-            <p className="text-sm text-ink-3">{laptop.title}</p>
+            <p className="text-sm text-ink-3">{specLine(laptop.title)}</p>
           </div>
           <div>
             <p className="flex flex-wrap justify-between gap-x-3 text-sm">

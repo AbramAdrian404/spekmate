@@ -27,7 +27,7 @@ export function SavedList({ models }: { models: ModelSummary[] }) {
           <p role="status" className="text-ink-2">
             {shown.length} laptop disimpan.
           </p>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {shown.map((model) => (
               <ModelCard key={model.id} model={model} />
             ))}

@@ -1,36 +1,37 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ *
- * Design tokens. One light, premium theme: champagne white pages with white cards, deep sapphire ink, and
- * electric periwinkle for actions. It does not follow the system's dark mode, so the page always looks the way it
- * was designed. Every text color pair below was picked for at least 4.5:1 contrast (design-tokens.test.ts checks it).
+ * Design tokens. One light theme that does not follow the system's dark mode, so the page always looks the way it was
+ * designed. Every text color pair below was picked for at least 4.5:1 contrast (design-tokens.test.ts checks it).
  *
- * The five brand colors are kept exactly as chosen in --brand-*. Where one of them is too light to carry text or a
- * button (periwinkle is 3.6:1 on champagne), the working token --accent is a darker step of the same hue, and the
- * brand value is used only for shapes: the navbar glow, charts, stripes. To change the palette, change --brand-*
- * and then the working tokens, and let the test say whether the pairs still hold.
- *
- * Mint, gold, violet and coral remain companion tones for the need pictures and chips. Verdict colors (green,
- * amber, teal, rose, grey) keep their meaning and are never used as decoration.
+ * The page is plain white because the laptops are the picture: makers photograph on white, so the photos sit on the
+ * page instead of in a box. Sapphire is the text, one blue is for actions, and the only other colors are the verdict
+ * colors (green, amber, teal, rose, grey), which keep their meaning and are never decoration.
  * ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
 
-  /* The brand palette, as given. */
+  /* The brand palette, as given. The page itself uses sapphire and a darker periwinkle; the logo uses the rest. */
   --brand-champagne: #f7f5f0;
   --brand-sapphire: #243b53;
   --brand-periwinkle: #5878f5;
   --brand-teal: #55c8b0;
   --brand-gold: #d9a86c;
 
-  --bg: #f7f5f0;
+  /* Lines in a chart, after the accent. Dash patterns tell them apart too. */
+  --series-2: #b0533a;
+  --series-3: #1c7a69;
+  --series-4: #6b4fc0;
+  --series-5: #8a5a1c;
+
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #efece5;
+  --surface-2: #f2f4f7;
   --ink: #243b53;
   --ink-2: #40566e;
   --ink-3: #56677d;
-  --line: #e4dfd4;
-  --line-strong: #d3ccbd;
+  --line: #dfe4ea;
+  --line-strong: #c3cbd5;
   /* Edge of form fields and choice cards: at least 3:1 against every surface it sits on. */
   --control-line: #76808f;
 
@@ -40,24 +41,6 @@
   --accent-soft: #e6ebfd;
   --on-accent: #ffffff;
   --focus: #3a59db;
-  --shadow-accent: color-mix(in srgb, var(--accent) 55%, transparent);
-
-  /* Companion tones. solid = shapes and the top stripe; soft = tinted background; fg = text on soft or white. */
-  --blue: #5878f5;
-  --blue-soft: #e4e9fd;
-  --blue-fg: #2a3fae;
-  --violet: #9f75e1;
-  --violet-soft: #f2e7ff;
-  --violet-fg: #6635a3;
-  --coral: #f37d65;
-  --coral-soft: #ffe8e0;
-  --coral-fg: #a43427;
-  --amber: #d9a86c;
-  --amber-soft: #f7e9d2;
-  --amber-fg: #7a4a0a;
-  --mint: #55c8b0;
-  --mint-soft: #ddf4ee;
-  --mint-fg: #0c5e4c;
 
   /* Verdict colors: text, background, border, and a solid edge. Never used without an icon and a label. */
   --cocok-fg: #166534;
@@ -96,10 +79,11 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
+  --color-cocok: var(--cocok-fg);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* One family for everything. Headings differ by size and weight, not by typeface. */
-  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* One family for everything. Headings differ by size, weight and width, not by typeface. */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
 }
 
 /* ------------------------------------------------------------------ *
@@ -119,7 +103,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -131,7 +115,8 @@
     font-family: var(--font-display);
     color: var(--ink);
     font-weight: 600;
-    letter-spacing: 0;
+    font-stretch: 94%;
+    letter-spacing: -0.012em;
     text-wrap: balance;
   }
 
@@ -142,6 +127,15 @@
 
   a {
     text-underline-offset: 3px;
+  }
+  /* A link inside running text has no class of its own, so it is marked here. */
+  a:not([class]) {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  a:not([class]):hover {
+    text-decoration-color: currentColor;
   }
 
   :focus-visible {
@@ -176,20 +170,16 @@
  * ------------------------------------------------------------------ */
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-8;
   }
 
-  /* One card language everywhere: same generous radius and the same hairline border. No shadows at rest. */
+  /* A box is for something you can fill in or act on. Things to read are set on the page itself. */
   .card {
-    @apply rounded-3xl border border-line bg-surface;
+    @apply rounded-2xl border border-line bg-surface;
   }
 
   .panel {
     @apply rounded-2xl bg-surface-2;
-  }
-
-  .eyebrow {
-    @apply text-base font-semibold text-ink-3;
   }
 
   /* Buttons ---------------------------------------------------------- */
@@ -251,113 +241,69 @@
     outline-offset: 2px;
   }
 
-  /* Need cards in the consultation: a tone glow in the corner, a lift on hover, and the need's own color when picked. */
-  .need-choice {
-    --choice-tone: var(--tone, var(--accent));
-    isolation: isolate;
-    overflow: hidden;
-    border-color: var(--line-strong);
-    border-radius: 1.5rem;
-    box-shadow: 0 10px 26px -22px rgb(36 59 83 / 0.5);
-  }
-  .need-choice::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    right: -30%;
-    top: -45%;
-    width: 75%;
-    aspect-ratio: 1;
-    border-radius: 9999px;
-    background: none;
-    transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms;
-    opacity: 0.7;
-  }
-  .need-choice:hover {
-    background: var(--surface);
-    border-color: color-mix(in srgb, var(--choice-tone) 50%, var(--line-strong));
-    box-shadow: 0 22px 38px -26px color-mix(in srgb, var(--choice-tone) 75%, transparent);
-  }
-  .need-choice:hover::before {
-    transform: scale(1.25);
-    opacity: 1;
-  }
-  .choice-input:checked + .need-choice {
-    border-color: var(--choice-tone);
-    background: color-mix(in srgb, var(--choice-tone) 10%, #ffffff);
-    box-shadow:
-      inset 0 0 0 1px var(--choice-tone),
-      0 22px 38px -26px color-mix(in srgb, var(--choice-tone) 80%, transparent);
-  }
-  .choice-input:checked + .need-choice .choice-mark {
-    color: var(--choice-tone);
-  }
-
   /* Small labels ----------------------------------------------------- */
+  /* A quiet fact next to a name ("Baru", "Masih dijual"): words, not a pill. */
   .tag {
-    @apply inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-ink-2;
-  }
-  .tag-accent {
-    @apply bg-accent-soft text-accent;
+    @apply text-sm text-ink-3;
   }
 
-  /* Verdict badge ---------------------------------------------------- */
+  /* Verdict: an icon and a word in the verdict's color. ----------------- */
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-semibold leading-tight;
+    @apply inline-flex items-center gap-1.5 font-semibold leading-tight;
   }
   .badge-sm {
-    @apply px-2.5 py-0.5 text-xs;
+    @apply gap-1 text-sm;
   }
   .badge[data-tone="cocok"] {
     color: var(--cocok-fg);
-    background: var(--cocok-bg);
-    border-color: var(--cocok-line);
   }
   .badge[data-tone="bisa"] {
     color: var(--bisa-fg);
-    background: var(--bisa-bg);
-    border-color: var(--bisa-line);
   }
   .badge[data-tone="data"] {
     color: var(--data-fg);
-    background: var(--data-bg);
-    border-color: var(--data-line);
-    border-style: dashed;
   }
   .badge[data-tone="kurang"] {
     color: var(--kurang-fg);
-    background: var(--kurang-bg);
-    border-color: var(--kurang-line);
   }
   .badge[data-tone="netral"] {
     color: var(--netral-fg);
-    background: var(--netral-bg);
-    border-color: var(--netral-line);
+  }
+
+  /* A filled stretch of a scale (limit-bar.tsx). */
+  .zone {
+    @apply flex h-9 items-center justify-center gap-1.5 text-sm font-semibold;
+  }
+  .zone[data-tone="cocok"] {
+    color: var(--cocok-fg);
+    background: var(--cocok-bg);
+  }
+  .zone[data-tone="bisa"] {
+    color: var(--bisa-fg);
+    background: var(--bisa-bg);
+  }
+  .zone[data-tone="kurang"] {
+    color: var(--kurang-fg);
+    background: var(--kurang-bg);
   }
 
   /* Callouts --------------------------------------------------------- */
   .callout {
-    @apply flex gap-3 rounded-xl border p-4 text-[0.95rem];
-  }
-  .callout[data-tone="info"] {
-    color: var(--data-fg);
-    background: var(--data-bg);
-    border-color: var(--data-line);
+    @apply flex gap-3 rounded-xl p-4;
+    color: var(--ink-2);
+    background: var(--surface-2);
   }
   .callout[data-tone="warn"] {
     color: var(--bisa-fg);
     background: var(--bisa-bg);
-    border-color: var(--bisa-line);
   }
   .callout[data-tone="bad"] {
     color: var(--kurang-fg);
     background: var(--kurang-bg);
-    border-color: var(--kurang-line);
   }
   .callout[data-tone="ok"] {
     color: var(--cocok-fg);
     background: var(--cocok-bg);
-    border-color: var(--cocok-line);
   }
 
   /* Prose-ish text blocks ------------------------------------------- */
@@ -378,16 +324,16 @@
 @layer components {
   .table-wrap {
     position: relative; /* keeps the screen-reader-only text inside the scrolling box */
-    @apply overflow-x-auto rounded-xl border border-line;
+    @apply overflow-x-auto;
   }
   .data-table {
     @apply w-full min-w-[34rem] border-collapse text-left text-sm;
   }
   .data-table th {
-    @apply bg-surface-2 px-3.5 py-2.5 text-sm font-semibold text-ink-2;
+    @apply px-3.5 py-2.5 text-sm font-semibold text-ink-2 first:pl-0;
   }
   .data-table td {
-    @apply border-t border-line px-3.5 py-3 align-top;
+    @apply border-t border-line px-3.5 py-3 align-top first:pl-0;
   }
 }
 
@@ -398,225 +344,44 @@
 }
 
 @layer components {
-  .choice-mark {
-    opacity: 0;
-    transform: scale(0.6);
-    transition: opacity 150ms, transform 150ms;
+  /* A need in the consultation: one row with its own tick, not a card. */
+  .need-row {
+    @apply flex cursor-pointer items-start gap-4 py-4;
   }
-  .choice-input:checked + .choice .choice-mark {
-    opacity: 1;
-    transform: scale(1);
+  .need-check {
+    @apply mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 border-control text-transparent;
   }
+  .need-row:hover .need-check {
+    @apply border-ink;
+  }
+  .choice-input:checked + .need-row .need-check {
+    @apply border-accent bg-accent text-on-accent;
+  }
+  .choice-input:focus-visible + .need-row {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
 }
 
 /* ------------------------------------------------------------------ *
- * Tones and edges
+ * Pictures and icons
  * ------------------------------------------------------------------ */
 @layer components {
-  /* Tones: put .tone-* on a parent, then .card-tone (a colored top edge) on the element that should carry the color. */
-  .tone-blue {
-    --tone: var(--blue);
-    --tone-soft: var(--blue-soft);
-    --tone-fg: var(--blue-fg);
-  }
-  .tone-violet {
-    --tone: var(--violet);
-    --tone-soft: var(--violet-soft);
-    --tone-fg: var(--violet-fg);
-  }
-  .tone-coral {
-    --tone: var(--coral);
-    --tone-soft: var(--coral-soft);
-    --tone-fg: var(--coral-fg);
-  }
-  .tone-amber {
-    --tone: var(--amber);
-    --tone-soft: var(--amber-soft);
-    --tone-fg: var(--amber-fg);
-  }
-  .tone-mint {
-    --tone: var(--mint);
-    --tone-soft: var(--mint-soft);
-    --tone-fg: var(--mint-fg);
-  }
-  /* Icons sit on a plain pale disc in the ink color. The tone is kept for the few places that still need to tell
-     things apart by color, but never paints an icon: no tinted boxes, no colored outlines. */
-  /* Icon tiles: a small glassy "jewel" in the tone of what it stands for. A soft gradient body, a light top edge and a
-     tinted shadow give it depth; the two-tone icon inside (spek-icons.tsx) takes the same tone. Without a .tone-*
-     parent it falls back to the site's blue. */
-  .tone-chip {
-    --tone-local: var(--tone, var(--blue));
-    position: relative;
-    color: color-mix(in srgb, var(--tone-local) 55%, var(--ink));
-    background: color-mix(in srgb, var(--tone-local) 18%, #ffffff);
-  }
-
-  /* Cards that carry a tone: white with a faint wash of their color in one corner and a lift on hover. */
-  .principle-card,
-  .stat-tile {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid color-mix(in srgb, var(--tone) 14%, var(--line));
-    transition:
-      transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 300ms ease;
-  }
-  .principle-card:hover,
-  .stat-tile:hover {
-    box-shadow: 0 26px 44px -30px color-mix(in srgb, var(--tone) 70%, transparent);
-  }
-  .principle-card .principle-icon {
-    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .principle-card:hover .principle-icon {
-    transform: none;
-  }
-
-  /* The need tiles on the home page. */
-  .need-tile {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid color-mix(in srgb, var(--tone) 18%, var(--line));
-    transition:
-      transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 300ms ease,
-      border-color 300ms ease;
-  }
-  .need-tile:hover {
-    transform: translateY(-5px);
-    border-color: color-mix(in srgb, var(--tone) 45%, var(--line));
-    box-shadow: 0 28px 48px -30px color-mix(in srgb, var(--tone) 80%, transparent);
-  }
-  .need-tile-cta {
-    color: color-mix(in srgb, var(--tone) 70%, var(--ink));
-  }
-  .need-ring {
-    transition: stroke-dasharray 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .principle-card,
-    .stat-tile,
-    .need-tile,
-    .principle-card .principle-icon {
-      transition: none;
-      transform: none !important;
-    }
-  }
-
-  /* "Cara kerjanya": rising steps with floating numbers. */
-  .steps-section {
-    background: var(--surface-2);
-  }
-  .step-card {
-    padding-top: 2.5rem;
-  }
-  @media (min-width: 1024px) {
-    .step-card[data-step="1"] {
-      margin-bottom: 0;
-    }
-    .step-card[data-step="2"] {
-      margin-bottom: 2.5rem;
-    }
-    .step-card[data-step="3"] {
-      margin-bottom: 5rem;
-    }
-  }
-  .step-body {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid color-mix(in srgb, var(--tone) 18%, var(--line));
-    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 320ms ease;
-  }
-  .step-card:hover .step-body {
-    box-shadow: 0 38px 60px -36px color-mix(in srgb, var(--tone) 85%, transparent);
-  }
-  /* The number stands on the card like a medal on a plinth: gradient fill, a light edge and a colored shadow,
-     bobbing gently. */
-  .step-number {
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    left: 1.75rem;
-    display: grid;
-    place-items: center;
-    width: 5rem;
-    height: 5rem;
-    border-radius: 1.5rem;
-    font-family: var(--font-display);
-    font-size: 2.75rem;
-    font-weight: 700;
-    line-height: 1;
-    color: #ffffff;
-    background: color-mix(in srgb, var(--tone) 82%, #000000);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .step-number {
-      animation: none;
-    }
-    .step-body {
-      transition: none;
-    }
-  }
-
-  /* Ambient backdrop for page tops: soft color pools and a faint dot grid that fades out downwards. */
-  .ambient {
-    position: relative;
-    isolation: isolate;
-  }
-  .ambient::before,
-  .ambient::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-  .ambient::before {
-    background: none;
-  }
-  .ambient::after {
-    background-image: radial-gradient(color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1.2px);
-    background-size: 22px 22px;
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, transparent 78%); /* no edge where the header ends */
-    opacity: 0.55;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ambient::before {
-      animation: none;
-    }
-  }
-
-  /* The home hero: a large soft spotlight behind the laptop, on top of the ambient pools. */
-  .hero-backdrop {
-    background: none;
-  }
-
-  /* The catalog: a quiet wash so the white product cards stand off the page. */
-  .catalog-backdrop {
-    background: none;
-  }
-
   /* Cara menilai: the component guide. */
-  .guide-panel {
-    background: var(--surface);
-    border: 1px solid color-mix(in srgb, var(--tone) 20%, var(--line));
-  }
   .guide-picture {
-    background: color-mix(in srgb, var(--tone) 9%, #ffffff);
+    background: var(--surface-2);
     min-height: 16rem;
   }
   .guide-bar,
   .guide-box {
-    background: var(--tone);
+    background: var(--accent);
     transform-origin: bottom;
     animation: guide-grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
   .guide-window {
-    background: var(--tone);
+    background: var(--accent);
     animation: guide-pop 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
   @keyframes guide-grow {
@@ -631,7 +396,7 @@
     }
   }
   .guide-race {
-    background: var(--tone);
+    background: var(--accent);
     animation: guide-race 2.6s ease-in-out infinite;
   }
   .guide-race-fast {
@@ -658,8 +423,8 @@
     height: 1.5rem;
     margin-top: -0.75rem;
     border-radius: 9999px;
-    background: var(--tone);
-    box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--tone) 90%, transparent);
+    background: var(--accent);
+    box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--accent) 90%, transparent);
     animation: guide-ball 2.4s infinite alternate;
   }
   .guide-ball-choppy {
@@ -690,38 +455,18 @@
     }
   }
 
-  /* The two-tone icons. Outline in the text color, body as a wash of the tone, one detail in the solid tone. */
+  /* The site's own icons: an outline in the text color with a light wash of the same color. */
   .spek-icon .duo {
-    fill: var(--tone, var(--blue));
-    fill-opacity: 0.22;
+    fill: currentColor;
+    fill-opacity: 0.12;
     stroke: none;
   }
   .spek-icon .spark {
-    fill: var(--tone, var(--blue));
+    fill: currentColor;
     stroke: none;
   }
   .spek-icon .spark-line {
-    stroke: var(--tone, var(--blue));
-  }
-  .card-tone {
-    border-top: 4px solid var(--tone);
-  }
-
-  /* A recommendation card gets the color of its verdict on top. The badge inside still says it in words. */
-  .card-edge {
-    border-top: 4px solid var(--netral-edge);
-  }
-  .card-edge[data-verdict="cocok"] {
-    border-top-color: var(--cocok-edge);
-  }
-  .card-edge[data-verdict="bisa_dengan_catatan"] {
-    border-top-color: var(--bisa-edge);
-  }
-  .card-edge[data-verdict="data_belum_lengkap"] {
-    border-top-color: var(--data-edge);
-  }
-  .card-edge[data-verdict="kurang_cocok"] {
-    border-top-color: var(--kurang-edge);
+    stroke: currentColor;
   }
 }
 
@@ -741,7 +486,7 @@
     border-bottom-color: var(--line);
   }
   .nav-bar {
-    @apply relative mx-auto flex min-h-[4.5rem] w-full max-w-[96rem] items-center gap-3 px-4 sm:px-6 lg:gap-6 lg:px-8;
+    @apply relative mx-auto flex min-h-[4.5rem] w-full max-w-[90rem] items-center gap-3 px-4 sm:px-6 lg:gap-6 lg:px-8;
   }
 
   .nav-link {
@@ -796,313 +541,57 @@
 }
 
 /* ------------------------------------------------------------------ *
- * Choice chips (the need picker on the home page)
+ * Choosing: options in a filter, tabs, and the blanks in the home page's sentence
  * ------------------------------------------------------------------ */
 @layer components {
-  /* Need chips take the color of their need (from the .tone-* wrapper): at rest a light pill with a soft shadow,
-     on hover they lift and their edge picks up the tone, when picked they fill with a wash of it. */
-  .chip {
-    --chip-tone: var(--tone, var(--accent));
-    @apply relative inline-flex min-h-12 cursor-pointer select-none items-center gap-2.5 rounded-full bg-surface py-1.5 pl-1.5 pr-5 font-medium text-ink;
-    border: 1px solid var(--line-strong);
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 6px 16px -12px rgb(36 59 83 / 0.35);
-    transition:
-      border-color 180ms,
-      background-color 180ms,
-      box-shadow 220ms,
-      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  .option {
+    @apply inline-flex min-h-9 cursor-pointer items-center rounded-lg bg-surface-2 px-3 text-sm font-medium text-ink-2;
+    transition: background-color 140ms, color 140ms;
   }
-  .chip:hover {
-    border-color: color-mix(in srgb, var(--chip-tone) 55%, var(--line-strong));
-    box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--chip-tone) 70%, transparent);
+  .option:hover {
+    @apply text-ink;
+    background: var(--line);
   }
-  .chip:active {
-    transform: scale(0.98);
-  }
-  .chip-input:checked + .chip {
-    border-color: var(--chip-tone);
-    background: color-mix(in srgb, var(--chip-tone) 18%, #ffffff);
-    box-shadow:
-      inset 0 0 0 1px var(--chip-tone),
-      0 14px 26px -18px color-mix(in srgb, var(--chip-tone) 80%, transparent);
-  }
-  .chip-input:focus-visible + .chip {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
-  /* A small blue check pops onto the icon when the chip is picked. It sits on the icon, not beside the label,
-     so picking a chip never changes its width and the chips around it never jump. */
-  .chip-badge {
-    position: absolute;
-    right: -0.15rem;
-    bottom: -0.15rem;
-    display: grid;
-    place-items: center;
-    width: 1.05rem;
-    height: 1.05rem;
-    border-radius: 9999px;
-    background: var(--chip-tone, var(--accent));
-    color: var(--on-accent);
-    box-shadow: 0 0 0 2px var(--surface);
-    opacity: 0;
-    transform: scale(0.3);
-    transition:
-      opacity 160ms,
-      transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .chip-input:checked + .chip .chip-badge {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* ------------------------------------------------------------------ *
- * Hero stage: the laptop picture and the real-data cards floating around it
- * ------------------------------------------------------------------ */
-@layer components {
-  .hero-stage {
-    position: relative;
-    isolation: isolate;
+  .option[aria-pressed="true"] {
+    @apply bg-ink text-white;
   }
 
-  /* Hero carousel controls. */
-  .hero-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 2.5rem;
-    padding: 0.35rem 0.95rem 0.35rem 0.6rem;
-    border-radius: 9999px;
-    border: 1px solid var(--line-strong);
-    background: color-mix(in srgb, var(--surface) 80%, transparent);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--ink-2);
-    cursor: pointer;
-    transition: background-color 200ms, border-color 200ms, color 200ms, transform 200ms, box-shadow 200ms;
+  .tabs {
+    @apply flex flex-wrap gap-x-6 border-b border-line;
   }
-  .hero-tab:hover {
-    transform: translateY(-1px);
-    border-color: color-mix(in srgb, var(--tone) 50%, var(--line-strong));
+  .tab {
+    @apply -mb-px inline-flex min-h-11 cursor-pointer items-center gap-2 border-b-2 border-transparent font-medium text-ink-3;
+    transition: color 140ms, border-color 140ms;
   }
-  .hero-tab[data-selected="true"] {
-    color: color-mix(in srgb, var(--tone) 70%, var(--ink));
-    border-color: var(--tone);
-    background: color-mix(in srgb, var(--tone) 18%, #ffffff);
-  }
-  .hero-arrow {
-    position: absolute;
-    top: 45%;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 9999px;
-    border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+  .tab:hover {
     color: var(--ink);
-    box-shadow: 0 12px 24px -16px rgb(36 59 83 / 0.45);
-    cursor: pointer;
-    transition: transform 200ms, background-color 200ms;
   }
-  .hero-arrow:hover {
-    transform: scale(1.08);
-    background: var(--surface);
-  }
-  .hero-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 9999px;
-    background: var(--line-strong);
-    transition: width 300ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 300ms;
-  }
-  .hero-dot[data-active="true"] {
-    width: 1.5rem;
-    background: var(--accent);
-  }
-  .hero-slide {
-    animation: hero-slide 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-  .hero-slide[data-direction="-1"] {
-    animation-name: hero-slide-back;
-  }
-  @keyframes hero-slide {
-    from {
-      opacity: 0;
-      transform: translateX(48px);
-    }
-  }
-  @keyframes hero-slide-back {
-    from {
-      opacity: 0;
-      transform: translateX(-48px);
-    }
+  .tab[aria-selected="true"] {
+    @apply border-ink text-ink;
   }
 
-  .float-card {
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    -webkit-backdrop-filter: saturate(1.6) blur(16px);
-    backdrop-filter: saturate(1.6) blur(16px);
-    border: 1px solid var(--line);
-    border-radius: 1.25rem;
-    box-shadow: 0 18px 40px -24px rgb(36 59 83 / 0.22);
+  /* A blank in the sentence: the chosen words set the width, and the real select lies invisibly on top of them. */
+  .blank {
+    @apply relative inline-flex items-baseline whitespace-nowrap text-accent;
+    box-shadow: inset 0 -0.07em 0 var(--accent);
+    transition: background-color 160ms;
   }
-
-  /* Bars on the laptop's screen grow once, left to right, after the laptop has landed. */
-  .screen-bar {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    animation: bar-grow 900ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
-    animation-delay: var(--bar-delay, 900ms);
+  .blank:hover {
+    background: var(--accent-soft);
   }
-  @keyframes bar-grow {
-    from {
-      transform: scaleY(0.05);
-    }
+  .blank:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
-  .screen-pop {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: screen-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    animation-delay: var(--pop-delay, 1100ms);
+  .blank select {
+    @apply absolute inset-0 size-full cursor-pointer opacity-0;
+    font-size: 1rem; /* the list that opens; also stops iOS from zooming in */
   }
-  @keyframes screen-pop {
-    from {
-      opacity: 0;
-      transform: scale(0.7);
-    }
-  }
-
-  /* The laptop itself lands from slightly below and a touch smaller. */
-  .stage-in {
-    animation: stage-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: var(--rise-delay, 0ms);
-  }
-  @keyframes stage-in {
-    from {
-      opacity: 0;
-      transform: translateY(26px) scale(0.96);
-    }
-  }
-  .card-in {
-    animation: card-in 700ms cubic-bezier(0.34, 1.3, 0.5, 1) both;
-    animation-delay: var(--rise-delay, 0ms);
-  }
-  @keyframes card-in {
-    from {
-      opacity: 0;
-      transform: translateY(16px) scale(0.92);
-    }
-  }
-}
-
-/* ------------------------------------------------------------------ *
- * Motion
- *
- * .rise-in is a one-shot CSS animation for content that is
- * already on screen at load (the hero): it needs no JavaScript, so it still
- * plays with scripts off. Nothing below the fold animates on scroll. Reduced motion also collapses every duration here
- * to near-zero through the global rule in the base layer above.
- * ------------------------------------------------------------------ */
-@layer components {
-  .rise-in {
-    animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: var(--rise-delay, 0ms);
-  }
-  @keyframes rise-in {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-  }
-
-  /* Tiles answer the pointer with a soft shadow, and nothing else moves. */
-  /* Brand tiles: a quiet white tile at rest. On hover the tile lifts a little, its edge and a soft wash take the
-     brand's own color (--brand, set per tile), and the logo gets a faint halo of that color. */
-  .brand-tile {
-    position: relative;
-    isolation: isolate;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition:
-      transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 260ms ease,
-      border-color 260ms ease;
-  }
-  .brand-tile::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: radial-gradient(90% 70% at 50% 40%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%);
-    opacity: 0;
-    transition: opacity 260ms ease;
-  }
-  .brand-tile .brand-mark,
-  .brand-tile .brand-word {
-    transition:
-      transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      filter 260ms ease;
-  }
-  .brand-tile .brand-arrow {
-    opacity: 0;
-    transform: translate(-4px, 4px);
-    transition:
-      opacity 200ms ease,
-      transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    color: var(--brand);
-  }
-  .brand-tile:hover,
-  .brand-tile:focus-visible {
-    transform: translateY(-3px) scale(1.02);
-    border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--brand) 18%, transparent),
-      0 22px 44px -24px color-mix(in srgb, var(--brand) 55%, transparent);
-  }
-  .brand-tile:hover::before,
-  .brand-tile:focus-visible::before {
-    opacity: 1;
-  }
-  .brand-tile:hover .brand-mark,
-  .brand-tile:focus-visible .brand-mark,
-  .brand-tile:hover .brand-word,
-  .brand-tile:focus-visible .brand-word {
-    transform: scale(1.06);
-    filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--brand) 28%, transparent));
-  }
-  .brand-tile:hover .brand-arrow,
-  .brand-tile:focus-visible .brand-arrow {
-    opacity: 1;
-    transform: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .brand-tile,
-    .brand-tile .brand-mark,
-    .brand-tile .brand-word,
-    .brand-tile .brand-arrow {
-      transition: none;
-    }
-    .brand-tile:hover,
-    .brand-tile:focus-visible,
-    .brand-tile:hover .brand-mark,
-    .brand-tile:focus-visible .brand-mark {
-      transform: none;
-    }
-  }
-
-  .card-hover {
-    transition: box-shadow 220ms ease;
-  }
-  .card-hover:hover,
-  .card-hover:focus-within {
-    box-shadow: 0 20px 44px -26px rgb(36 59 83 / 0.24);
+  .blank svg {
+    @apply ml-[0.12em] shrink-0 self-center;
+    width: 0.5em;
+    height: 0.5em;
   }
 }
 
@@ -1197,15 +686,28 @@
     background: var(--surface-2);
   }
 
-  /* Headings of the home page's sections: large, plain, sentence case, a hair tighter only because they are large. */
-  .section-title {
+  /* The one large heading at the top of a page. */
+  .page-title {
     @apply text-4xl font-semibold sm:text-5xl;
-    line-height: 1.08;
-    letter-spacing: -0.022em;
+    font-stretch: 90%;
+    line-height: 1.04;
+    letter-spacing: -0.028em;
   }
-  .section-lead {
-    @apply mt-4 max-w-2xl text-xl text-ink-3 sm:text-2xl;
-    line-height: 1.4;
+  /* The home page's opening line. Large enough to be the picture of the page until the laptops under it load. */
+  .home-sentence {
+    font-size: clamp(2.35rem, 1.1rem + 4.5vw, 5rem);
+    font-weight: 650;
+    font-stretch: 86%;
+    line-height: 1.12;
+    letter-spacing: -0.032em;
+    text-wrap: pretty;
+  }
+  /* A price: narrow and heavy, like on a shop's price sheet. */
+  .price {
+    @apply font-bold text-ink;
+    font-stretch: 86%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
   }
 }
 
@@ -1269,60 +771,15 @@
   }
 }
 
-/* Catalog cards and the price slider ------------------------------------------------------------------------- */
+/* Photos and the price slider -------------------------------------------------------------------------------- */
 @layer components {
-  .product-card {
-    transition:
-      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 220ms,
-      border-color 220ms;
-  }
-  .product-card:hover,
-  .product-card:focus-within {
-    border-color: var(--line-strong);
-    box-shadow: 0 18px 36px -22px rgb(36 59 83 / 0.35);
-  }
-  /* A studio plate for product photos: maker photos arrive on white, on transparent or on light grey; multiplying
-     them onto one soft plate makes a row of cards from different makers look like one shoot. */
+  /* Maker photos arrive on white, on transparent or on light grey. Multiplying them onto one plate makes a row of
+     laptops from different makers look like one shoot. */
   .photo-plate {
-    background: #f6f4ef;
+    background: var(--surface-2);
   }
   .photo-img {
     mix-blend-mode: multiply;
-  }
-  /* The hero's product photo: a pool of light under the laptop instead of a box around it. */
-  .hero-spotlight {
-    border-radius: 2rem;
-    background: none;
-  }
-  .product-photo {
-    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .product-card:hover .product-photo {
-    transform: scale(1.045);
-  }
-  .product-art {
-    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .product-card:hover .product-art {
-    transform: scale(1.04) rotate(-1deg);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .product-card,
-    .product-art,
-    .product-photo {
-      transition: none;
-    }
-    .product-card:hover .product-photo {
-      transform: none;
-    }
-    .product-card:hover,
-    .product-card:focus-within {
-      transform: none;
-    }
-    .product-card:hover .product-art {
-      transform: none;
-    }
   }
 
   .price-range {
