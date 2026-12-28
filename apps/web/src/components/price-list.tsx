@@ -1,4 +1,3 @@
-import { StoreIcon as Store } from "./icons/spek-icons";
 import { formatDate, formatRupiah, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL, sourceTypeLabel } from "@/lib/labels";
 import type { PriceObservation, PriceSummary } from "@/lib/types";
@@ -50,7 +49,6 @@ export function PriceList({ prices }: { prices: PriceObservation[] }) {
               <span className="price text-lg">{rangeText(price)}</span>
             </p>
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-2">
-              <Store aria-hidden="true" className="size-4 shrink-0 text-ink-3" />
               {type ? <span>{type}</span> : null}
               {price.source ? (
                 <span className="min-w-0">{price.source_is_link ? <LinkifiedText text={price.source} /> : price.source}</span>

@@ -2,18 +2,18 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { answerKey, collectAnswers } from "@/lib/home-answers";
+import { answerKey, collectAnswers, DEFAULT_BUDGET, DEFAULT_NEED } from "@/lib/home-answers";
 import { NEEDS, recommendation } from "@/test/fixtures";
 import { HomeFinder } from "./home-finder";
 
-const study = answerKey("kuliah-dan-kantor", 10_000_000);
+const study = answerKey(DEFAULT_NEED, DEFAULT_BUDGET);
 const answers = collectAnswers([
   { key: study, results: [recommendation({ variant_id: "a", model_id: "satu", model_name: "Laptop Satu" }), recommendation({ variant_id: "b", model_id: "dua", model_name: "Laptop Dua", verdict: "bisa_dengan_catatan", verdict_label: "Bisa, dengan catatan" })] },
-  { key: answerKey("pemrograman", 10_000_000), results: [] },
-  { key: answerKey("pemrograman", 15_000_000), results: [recommendation({ variant_id: "c", model_id: "tiga", model_name: "Laptop Tiga" })] },
+  { key: answerKey("kuliah-dan-kantor", 15_000_000), results: [] },
+  { key: answerKey("kuliah-dan-kantor", 20_000_000), results: [recommendation({ variant_id: "c", model_id: "tiga", model_name: "Laptop Tiga" })] },
 ]);
 
-const show = () => render(<HomeFinder needs={NEEDS} answers={answers} checked="28 Des 2026" />);
+const show = () => render(<HomeFinder needs={NEEDS} answers={answers} />);
 
 describe("HomeFinder", () => {
   it("is a GET form, so the sentence also works before the script has loaded", () => {
@@ -38,10 +38,10 @@ describe("HomeFinder", () => {
   it("changes the answer with the word, and points to a budget that does have laptops", async () => {
     const user = userEvent.setup();
     show();
-    await user.selectOptions(screen.getByLabelText("Untuk apa laptopnya?"), "pemrograman");
+    await user.selectOptions(screen.getByLabelText("Untuk apa laptopnya?"), "kuliah-dan-kantor");
     expect(screen.queryByText("Laptop Satu")).toBeNull();
-    expect(screen.getByText(/Belum ada laptop baru di daftar kami yang cukup buat pemrograman dengan Rp10 juta/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Coba Rp15 juta" }));
+    expect(screen.getByText(/Belum ada laptop baru di daftar kami yang cukup buat .* dengan Rp15 juta/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Coba Rp20 juta" }));
     expect(screen.getByRole("heading", { name: "Laptop Tiga" })).toBeInTheDocument();
   });
 

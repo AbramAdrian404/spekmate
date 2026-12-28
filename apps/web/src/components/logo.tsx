@@ -1,5 +1,3 @@
-import { SITE } from "@/lib/site";
-
 /**
  * The mark: a laptop whose screen shows three rising bars, the same "tingkat" meter the results use,
  * in the site's companion colors. Like any logo it keeps its own colors in light and dark mode.
@@ -23,16 +21,5 @@ export function Logo({ className = "size-9", gradientId = "spekmate-badge" }: { 
       <rect x="7" y="45.5" width="50" height="6" rx="3" fill="#fff" />
       <rect x="26" y="45.5" width="12" height="2.2" rx="1.1" fill="#3750cc" opacity=".55" />
     </svg>
-  );
-}
-
-/** "SpekMate" becomes "Spek" in the text color and "Mate" in the brand color. A one-word name stays one color. */
-export function Wordmark({ className }: { className?: string }) {
-  const [first = "", ...rest] = SITE.name.split(/(?=[A-Z])/);
-  return (
-    <span className={className}>
-      {first}
-      {rest.length > 0 ? <span className="text-accent">{rest.join("")}</span> : null}
-    </span>
   );
 }

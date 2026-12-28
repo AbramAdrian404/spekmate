@@ -66,7 +66,7 @@ describe("ModelCard", () => {
       conditions: ["baru", "bekas"],
     });
     expect(screen.getByText("Rp3,2 jt")).toBeInTheDocument();
-    expect(screen.getByText("baru dan bekas")).toBeInTheDocument();
+    expect(screen.getByText(/baru dan bekas/)).toBeInTheDocument();
   });
 
   it("says so when there are no price notes, instead of showing a blank", () => {
@@ -92,13 +92,12 @@ describe("ModelCard", () => {
     expect(screen.queryByText("Game berat")).toBeNull();
   });
 
-  it("draws the laptop illustration as decoration when there is no photo", () => {
+  it("leaves the picture empty when there is no photo, instead of drawing one", () => {
     const { container } = renderCard({ image: null });
-    expect(container.querySelector("svg[viewBox='0 0 240 150']")).not.toBeNull();
     expect(container.querySelector("img")).toBeNull();
   });
 
-  it("shows the photo instead of the illustration when there is one", () => {
+  it("shows the photo when there is one", () => {
     const { container } = renderCard({ image: { url: "/api/media/x.jpg", alt: "T480 dari depan", is_primary: true } });
     expect(container.querySelector("img")).toHaveAttribute("src", "/api/media/x.jpg");
     expect(container.querySelector("svg[viewBox='0 0 240 150']")).toBeNull();

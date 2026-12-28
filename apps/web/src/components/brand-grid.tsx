@@ -8,14 +8,14 @@ const SQUARE_MARKS = new Set(["apple", "hp", "dell"]);
 /** Every brand in the database. Each leads to the catalog filtered to that brand. */
 export function BrandGrid({ brands }: { brands: BrandEntry[] }) {
   return (
-    <ul className="mt-8 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+    <ul className="grid grid-cols-5 items-center gap-x-6 gap-y-8 sm:gap-x-12 lg:grid-cols-10 lg:gap-x-10">
       {brands.map((brand) => (
         <li key={brand.slug}>
-          <Link href={`/laptop?merek=${encodeURIComponent(brand.name)}`} className="group block text-ink-3 no-underline hover:text-ink">
-            <span className={`flex items-center justify-start ${SQUARE_MARKS.has(brand.slug) ? "h-12 w-12" : "h-12 w-full max-w-[8rem]"}`}>
-              <BrandLogo name={brand.name} className="object-left" />
+          <Link href={`/laptop?merek=${encodeURIComponent(brand.name)}`} className="block opacity-60 grayscale hover:opacity-100">
+            <span className={`mx-auto flex items-center justify-center ${SQUARE_MARKS.has(brand.slug) ? "h-9 w-9" : "h-9 w-full max-w-[6rem]"}`}>
+              <BrandLogo name={brand.name} />
             </span>
-            <span className="mt-3 block text-sm group-hover:underline">{brand.models} model</span>
+            <span className="sr-only">{brand.models} model</span>
           </Link>
         </li>
       ))}

@@ -4,19 +4,11 @@
  * Design tokens. One light theme that does not follow the system's dark mode, so the page always looks the way it was
  * designed. Every text color pair below was picked for at least 4.5:1 contrast (design-tokens.test.ts checks it).
  *
- * The page is plain white because the laptops are the picture: makers photograph on white, so the photos sit on the
- * page instead of in a box. Sapphire is the text, one blue is for actions, and the only other colors are the verdict
- * colors (green, amber, teal, rose, grey), which keep their meaning and are never decoration.
+ * White page, black text, grey for the rest. The laptops' own photos bring all the color there is. The only colored
+ * things the site adds are the small verdict icons and error texts.
  * ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
-
-  /* The brand palette, as given. The page itself uses sapphire and a darker periwinkle; the logo uses the rest. */
-  --brand-champagne: #f7f5f0;
-  --brand-sapphire: #243b53;
-  --brand-periwinkle: #5878f5;
-  --brand-teal: #55c8b0;
-  --brand-gold: #d9a86c;
 
   /* Lines in a chart, after the accent. Dash patterns tell them apart too. */
   --series-2: #b0533a;
@@ -26,39 +18,39 @@
 
   --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f2f4f7;
-  --ink: #243b53;
-  --ink-2: #40566e;
-  --ink-3: #56677d;
-  --line: #dfe4ea;
-  --line-strong: #c3cbd5;
+  --surface-2: #f5f5f5;
+  --ink: #1a1a1a;
+  --ink-2: #4a4a4a;
+  --ink-3: #666666;
+  --line: #e4e4e4;
+  --line-strong: #cccccc;
   /* Edge of form fields and choice cards: at least 3:1 against every surface it sits on. */
-  --control-line: #76808f;
+  --control-line: #7a7a7a;
 
-  /* Periwinkle, darkened to 4.5:1 for text and buttons. */
-  --accent: #3a59db;
-  --accent-strong: #2c48c4;
-  --accent-soft: #e6ebfd;
+  /* Buttons and links are black; links are underlined. */
+  --accent: #1a1a1a;
+  --accent-strong: #000000;
+  --accent-soft: #f0f0f0;
   --on-accent: #ffffff;
-  --focus: #3a59db;
+  --focus: #0b63ce;
 
   /* Verdict colors: text, background, border, and a solid edge. Never used without an icon and a label. */
   --cocok-fg: #166534;
-  --cocok-bg: #e6f4ea;
+  --cocok-bg: #eef3ef;
   --cocok-line: #b4dcbf;
-  --cocok-edge: #3fae6a;
+  --cocok-edge: #1a1a1a;
   --bisa-fg: #8a3b0a;
-  --bisa-bg: #fcf0d4;
+  --bisa-bg: #f6f2ea;
   --bisa-line: #e8cf8c;
-  --bisa-edge: #e2a72c;
+  --bisa-edge: #9a9a9a;
   --data-fg: #0b5a74;
-  --data-bg: #e0f2f8;
+  --data-bg: #eef2f4;
   --data-line: #a6d4e4;
   --data-edge: #3ba4c5;
   --kurang-fg: #9f1239;
-  --kurang-bg: #fce8ec;
+  --kurang-bg: #f7eeee;
   --kurang-line: #f0b6c3;
-  --kurang-edge: #e05b75;
+  --kurang-edge: #c4c4c4;
   --netral-fg: #4b5563;
   --netral-bg: #eef0f3;
   --netral-line: #d3d8e0;
@@ -81,8 +73,8 @@
   --color-on-accent: var(--on-accent);
   --color-cocok: var(--cocok-fg);
 
-  /* One family for everything. Headings differ by size, weight and width, not by typeface. */
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* One family for everything. Headings differ by size and weight only. */
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
 }
 
@@ -115,8 +107,7 @@
     font-family: var(--font-display);
     color: var(--ink);
     font-weight: 600;
-    font-stretch: 94%;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -175,24 +166,21 @@
 
   /* A box is for something you can fill in or act on. Things to read are set on the page itself. */
   .card {
-    @apply rounded-2xl border border-line bg-surface;
+    @apply rounded-md border border-line bg-surface;
   }
 
   .panel {
-    @apply rounded-2xl bg-surface-2;
+    @apply rounded-md bg-surface-2;
   }
 
   /* Buttons ---------------------------------------------------------- */
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[0.95rem] font-medium no-underline;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[0.95rem] font-medium no-underline;
     transition:
       background-color 160ms,
       color 160ms,
       border-color 160ms,
       transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .btn:active {
-    transform: scale(0.98);
   }
   .btn-primary {
     @apply bg-accent text-on-accent hover:bg-accent-strong;
@@ -219,7 +207,7 @@
     color: var(--kurang-fg);
   }
   .field-input {
-    @apply min-h-12 w-full rounded-xl border border-control bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-3;
+    @apply min-h-12 w-full rounded-md border border-control bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-3;
   }
   .field-input[aria-invalid="true"] {
     border-color: var(--kurang-fg);
@@ -249,24 +237,25 @@
 
   /* Verdict: an icon and a word in the verdict's color. ----------------- */
   .badge {
-    @apply inline-flex items-center gap-1.5 font-semibold leading-tight;
+    @apply inline-flex items-center gap-1.5 font-medium leading-tight text-ink;
   }
   .badge-sm {
     @apply gap-1 text-sm;
   }
-  .badge[data-tone="cocok"] {
+  /* The word stays black; only the small icon carries the verdict's color. */
+  .badge[data-tone="cocok"] svg {
     color: var(--cocok-fg);
   }
-  .badge[data-tone="bisa"] {
+  .badge[data-tone="bisa"] svg {
     color: var(--bisa-fg);
   }
-  .badge[data-tone="data"] {
+  .badge[data-tone="data"] svg {
     color: var(--data-fg);
   }
-  .badge[data-tone="kurang"] {
+  .badge[data-tone="kurang"] svg {
     color: var(--kurang-fg);
   }
-  .badge[data-tone="netral"] {
+  .badge[data-tone="netral"] svg {
     color: var(--netral-fg);
   }
 
@@ -289,21 +278,12 @@
 
   /* Callouts --------------------------------------------------------- */
   .callout {
-    @apply flex gap-3 rounded-xl p-4;
+    @apply flex gap-3 rounded-md p-4;
     color: var(--ink-2);
     background: var(--surface-2);
   }
-  .callout[data-tone="warn"] {
-    color: var(--bisa-fg);
-    background: var(--bisa-bg);
-  }
   .callout[data-tone="bad"] {
     color: var(--kurang-fg);
-    background: var(--kurang-bg);
-  }
-  .callout[data-tone="ok"] {
-    color: var(--cocok-fg);
-    background: var(--cocok-bg);
   }
 
   /* Prose-ish text blocks ------------------------------------------- */
@@ -490,7 +470,7 @@
   }
 
   .nav-link {
-    @apply inline-flex min-h-11 items-center rounded-full px-3 text-[0.95rem] text-ink-3 no-underline;
+    @apply inline-flex min-h-11 items-center px-3 text-[0.95rem] text-ink-2 no-underline;
     transition: color 160ms;
   }
   .nav-link:hover {
@@ -498,26 +478,19 @@
   }
   .nav-link[aria-current="page"] {
     color: var(--ink);
-    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 6px;
   }
 
   /* Saved laptops: the count in the header and the button on every laptop. A filled bookmark means saved. */
   .saved-link {
-    @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-[0.95rem] font-medium text-ink no-underline;
-    transition: border-color 160ms;
-  }
-  .saved-link:hover,
-  .saved-link[aria-current="page"] {
-    border-color: var(--ink-3);
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-[0.95rem] font-medium text-ink no-underline;
   }
   .save-button {
-    @apply inline-flex cursor-pointer items-center rounded-full border border-line-strong bg-surface text-ink-2;
-    transition:
-      color 160ms,
-      border-color 160ms;
+    @apply inline-flex cursor-pointer items-center text-ink-3;
+    transition: color 160ms;
   }
   .save-button:hover {
-    border-color: var(--ink-3);
     color: var(--ink);
   }
   .save-button[aria-pressed="true"] {
@@ -534,26 +507,26 @@
     top: 100%;
     padding: 0.5rem;
     border: 1px solid var(--line);
-    border-radius: 1.5rem;
+    border-radius: 6px;
     background: var(--surface);
-    box-shadow: 0 24px 48px -24px rgb(36 59 83 / 0.45);
+    box-shadow: 0 12px 24px -16px rgb(0 0 0 / 0.3);
   }
 }
 
 /* ------------------------------------------------------------------ *
- * Choosing: options in a filter, tabs, and the blanks in the home page's sentence
+ * Choosing: options in a filter, tabs, and the two questions on the home page
  * ------------------------------------------------------------------ */
 @layer components {
   .option {
-    @apply inline-flex min-h-9 cursor-pointer items-center rounded-lg bg-surface-2 px-3 text-sm font-medium text-ink-2;
-    transition: background-color 140ms, color 140ms;
+    @apply inline-flex min-h-9 cursor-pointer items-center text-[0.95rem] text-ink-2;
+    text-underline-offset: 5px;
   }
   .option:hover {
-    @apply text-ink;
-    background: var(--line);
+    @apply text-ink underline;
   }
   .option[aria-pressed="true"] {
-    @apply bg-ink text-white;
+    @apply font-semibold text-ink underline;
+    text-decoration-thickness: 2px;
   }
 
   .tabs {
@@ -570,28 +543,13 @@
     @apply border-ink text-ink;
   }
 
-  /* A blank in the sentence: the chosen words set the width, and the real select lies invisibly on top of them. */
-  .blank {
-    @apply relative inline-flex items-baseline whitespace-nowrap text-accent;
-    box-shadow: inset 0 -0.07em 0 var(--accent);
-    transition: background-color 160ms;
+  /* The two questions on the home page: a small word above a plain drop-down with a line under it. */
+  .pick {
+    @apply grid gap-0.5 text-sm text-ink-3;
   }
-  .blank:hover {
-    background: var(--accent-soft);
-  }
-  .blank:focus-within {
-    outline: 3px solid var(--focus);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-  .blank select {
-    @apply absolute inset-0 size-full cursor-pointer opacity-0;
-    font-size: 1rem; /* the list that opens; also stops iOS from zooming in */
-  }
-  .blank svg {
-    @apply ml-[0.12em] shrink-0 self-center;
-    width: 0.5em;
-    height: 0.5em;
+  .pick select {
+    @apply min-h-11 cursor-pointer appearance-none rounded-none border-b border-ink bg-transparent pr-8 text-xl font-medium text-ink;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center / 1.1rem no-repeat;
   }
 }
 
@@ -599,9 +557,9 @@
  * Search field and section headings
  * ------------------------------------------------------------------ */
 @layer components {
-  /* A pill with the input inside it. The pill carries the focus ring, so the input itself draws none. */
+  /* A field with an icon inside it. The box carries the focus ring, so the input itself draws none. */
   .search-field {
-    @apply flex items-center gap-2 rounded-full border border-control bg-surface text-ink;
+    @apply flex items-center gap-2 rounded-md border border-control bg-surface text-ink;
     transition:
       border-color 160ms,
       box-shadow 160ms;
@@ -618,7 +576,7 @@
   }
 
   .search-hint {
-    @apply shrink-0 rounded-full border border-line-strong px-2.5 py-1 font-sans text-xs text-ink-3;
+    @apply shrink-0 px-1 font-sans text-xs text-ink-3;
   }
 
   /* The laptops picked for comparing, along the bottom edge. It takes its own room, so it never hides the footer. */
@@ -669,9 +627,9 @@
   /* What the search box finds, on a sheet under the field. In the header the field is narrow, so the sheet hangs from
      its right edge and may be wider than it. */
   .search-results {
-    @apply absolute right-0 top-full z-30 mt-2 max-h-[60vh] min-w-full overflow-y-auto rounded-2xl border border-line-strong bg-surface p-1.5 text-left;
+    @apply absolute right-0 top-full z-30 mt-2 max-h-[60vh] min-w-full overflow-y-auto rounded-md border border-line-strong bg-surface p-1 text-left;
     width: min(24rem, 100%);
-    box-shadow: 0 16px 32px -18px rgb(36 59 83 / 0.35);
+    box-shadow: 0 16px 32px -18px rgb(0 0 0 / 0.35);
   }
   .nav-bar .search-results {
     width: max(100%, 24rem);
@@ -680,7 +638,7 @@
     width: 100%;
   }
   .search-result {
-    @apply flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3 py-2.5;
+    @apply flex cursor-pointer items-center justify-between gap-4 rounded px-3 py-2.5;
   }
   .search-result[aria-selected="true"] {
     background: var(--surface-2);
@@ -688,24 +646,13 @@
 
   /* The one large heading at the top of a page. */
   .page-title {
-    @apply text-4xl font-semibold sm:text-5xl;
-    font-stretch: 90%;
-    line-height: 1.04;
-    letter-spacing: -0.028em;
+    @apply text-3xl font-semibold sm:text-[2.75rem];
+    line-height: 1.1;
+    letter-spacing: -0.025em;
   }
-  /* The home page's opening line. Large enough to be the picture of the page until the laptops under it load. */
-  .home-sentence {
-    font-size: clamp(2.35rem, 1.1rem + 4.5vw, 5rem);
-    font-weight: 650;
-    font-stretch: 86%;
-    line-height: 1.12;
-    letter-spacing: -0.032em;
-    text-wrap: pretty;
-  }
-  /* A price: narrow and heavy, like on a shop's price sheet. */
+  /* A price. */
   .price {
-    @apply font-bold text-ink;
-    font-stretch: 86%;
+    @apply font-medium text-ink;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
   }
@@ -773,10 +720,10 @@
 
 /* Photos and the price slider -------------------------------------------------------------------------------- */
 @layer components {
-  /* Maker photos arrive on white, on transparent or on light grey. Multiplying them onto one plate makes a row of
-     laptops from different makers look like one shoot. */
+  /* Maker photos arrive on white, on transparent or on light grey. Multiplying them makes those
+     backgrounds disappear into the white page. */
   .photo-plate {
-    background: var(--surface-2);
+    background: var(--bg);
   }
   .photo-img {
     mix-blend-mode: multiply;
@@ -789,36 +736,31 @@
     cursor: pointer;
   }
   .price-range::-webkit-slider-runnable-track {
-    height: 0.5rem;
-    border-radius: 9999px;
+    height: 2px;
     background: linear-gradient(to right, var(--accent) var(--fill, 100%), var(--line-strong) var(--fill, 100%));
   }
   .price-range::-moz-range-track {
-    height: 0.5rem;
-    border-radius: 9999px;
+    height: 2px;
     background: var(--line-strong);
   }
   .price-range::-moz-range-progress {
-    height: 0.5rem;
-    border-radius: 9999px;
+    height: 2px;
     background: var(--accent);
   }
   .price-range::-webkit-slider-thumb {
     appearance: none;
-    width: 1.5rem;
-    height: 1.5rem;
-    margin-top: -0.5rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: calc(1px - 0.625rem);
     border-radius: 9999px;
-    background: var(--surface);
-    border: 3px solid var(--accent);
-    box-shadow: 0 2px 6px rgb(36 59 83 / 0.25);
+    background: var(--accent);
   }
   .price-range::-moz-range-thumb {
     width: 1.25rem;
     height: 1.25rem;
     border-radius: 9999px;
-    background: var(--surface);
-    border: 3px solid var(--accent);
+    border: 0;
+    background: var(--accent);
   }
   .price-range:focus-visible {
     outline: 2px solid var(--focus);

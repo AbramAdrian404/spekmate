@@ -10,6 +10,9 @@ import type { ModelImage, NeedInfo, Recommendation, RecommendationRequest, Verdi
  * little to someone buying their first laptop. The full form on /konsultasi can ask for used ones.
  */
 export const HOME_BUDGETS = BUDGET_SUGGESTIONS;
+/** What the page answers before anyone has chosen. */
+export const DEFAULT_NEED = "pemrograman";
+export const DEFAULT_BUDGET = 15_000_000;
 export const HOME_CONDITION = "baru";
 const SHOWN = 4;
 /** Asked for more than is shown, because several of the best results can be configurations of one model. */

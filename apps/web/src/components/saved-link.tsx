@@ -12,8 +12,8 @@ export function SavedLink({ known }: { known: readonly { id: string }[] }) {
   const count = known.length > 0 ? saved.filter((id) => known.some((entry) => entry.id === id)).length : saved.length;
   return (
     <Link href="/tersimpan" aria-label={`Laptop tersimpan: ${count}`} aria-current={pathname === "/tersimpan" ? "page" : undefined} className="saved-link">
-      <Bookmark aria-hidden="true" className="size-[1.1rem]" />
-      <span className="tabular">{count}</span>
+      <Bookmark aria-hidden="true" className="size-5" strokeWidth={1.75} />
+      {count > 0 ? <span className="tabular">{count}</span> : null}
     </Link>
   );
 }

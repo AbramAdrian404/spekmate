@@ -41,8 +41,8 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
 function Group({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <fieldset className="space-y-2.5">
-      <legend className="mb-2.5 text-sm font-semibold text-ink">{label}</legend>
-      <div className="flex flex-wrap gap-1.5">{children}</div>
+      <legend className="mb-1 text-sm font-semibold text-ink">{label}</legend>
+      <div className="flex flex-wrap gap-x-4 gap-y-0.5">{children}</div>
       {hint ? <p className="text-sm text-ink-3">{hint}</p> : null}
     </fieldset>
   );
@@ -245,7 +245,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
             </p>
           </div>
         ) : (
-          <ul className="grid gap-x-6 gap-y-12 pt-3 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-12 pt-3 sm:gap-x-8 xl:grid-cols-3">
             {shown.map((model) => (
               <ModelCard key={model.id} model={model} />
             ))}

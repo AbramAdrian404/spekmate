@@ -2,7 +2,6 @@ import Link from "next/link";
 import { formatDateLong } from "@/lib/format";
 import { NAV, SITE } from "@/lib/site";
 import type { Meta } from "@/lib/types";
-import { Wordmark } from "./logo";
 
 export function SiteFooter({ meta }: { meta: Meta | null }) {
   const checked = formatDateLong(meta?.data_last_checked);
@@ -12,7 +11,7 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
     <footer className="border-t border-line">
       <div className="container-page grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div className="space-y-3">
-          <Wordmark className="text-xl font-semibold tracking-[-0.02em] text-ink" />
+          <p className="text-lg font-semibold text-ink">{SITE.name}</p>
           <p className="measure text-ink-2">Harga dan stok bisa berubah. Cek lagi di toko sebelum beli.</p>
           <p className="text-sm text-ink-3">
             {meta ? (

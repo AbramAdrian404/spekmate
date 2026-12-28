@@ -106,25 +106,14 @@ describe("the bright theme", () => {
   });
 });
 
-describe("the brand palette", () => {
-  it("keeps the five chosen colors exactly", () => {
-    expect(theme["brand-champagne"]).toBe("#f7f5f0");
-    expect(theme["brand-sapphire"]).toBe("#243b53");
-    expect(theme["brand-periwinkle"]).toBe("#5878f5");
-    expect(theme["brand-teal"]).toBe("#55c8b0");
-    expect(theme["brand-gold"]).toBe("#d9a86c");
-  });
-
-  it("keeps the page plain white, like the makers' photos, with sapphire for the text", () => {
+describe("the palette", () => {
+  it("is black on white with neutral greys, so the laptops' photos bring the color", () => {
     expect(theme.bg).toBe("#ffffff");
-    expect(theme.ink).toBe(theme["brand-sapphire"]);
+    for (const name of ["ink", "ink-2", "ink-3", "line", "surface-2", "accent", "accent-soft"]) {
+      const hex = theme[name]!;
+      expect([name, hex.slice(1, 3), hex.slice(3, 5)]).toEqual([name, hex.slice(3, 5), hex.slice(5, 7)]);
+    }
   });
-
-  it("explains itself: periwinkle alone is too light for text, so the working accent is a darker step", () => {
-    expect(contrast(theme["brand-periwinkle"]!, theme.bg!)).toBeLessThan(4.5);
-    expect(contrast(theme.accent!, theme.bg!)).toBeGreaterThanOrEqual(4.5);
-  });
-
 });
 
 describe("the site stays one bright theme", () => {

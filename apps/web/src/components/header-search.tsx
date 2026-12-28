@@ -46,10 +46,10 @@ export function HeaderSearch({ entries, className, variant = "bar" }: { entries:
   return (
     <div className={className}>
       <div className="hidden xl:block">
-        <LaptopSearch entries={entries} inputId={inputId} hint={mac ? "⌘ K" : "Ctrl K"} className="h-11 pl-4 pr-1.5" inputClassName="text-[0.95rem]" />
+        <LaptopSearch entries={entries} inputId={inputId} hint={mac ? "⌘ K" : "Ctrl K"} className="h-10 pl-3 pr-2" inputClassName="text-[0.95rem]" />
       </div>
       {ownSearch ? null : (
-        <Link href="/laptop#cari" aria-label="Cari laptop" className="grid size-11 place-items-center rounded-full text-ink-2 hover:bg-surface-2 xl:hidden">
+        <Link href="/laptop#cari" aria-label="Cari laptop" className="grid size-11 place-items-center text-ink xl:hidden">
           <Search aria-hidden="true" className="size-5" />
         </Link>
       )}

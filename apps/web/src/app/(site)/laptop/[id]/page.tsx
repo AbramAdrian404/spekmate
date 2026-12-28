@@ -75,7 +75,7 @@ export default async function ModelPage({ params }: Props) {
       <div className="mt-6 grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         {photo ? (
           <section aria-label="Foto laptop" className="space-y-3 lg:sticky lg:top-24 lg:self-start">
-            <div className="photo-plate aspect-[16/11] rounded-2xl p-6 sm:p-10">
+            <div className="aspect-[4/3]">
               <ModelPhoto image={photo} fallbackAlt={model.name} className="size-full" plate={false} priority sizes="(min-width: 1024px) 50rem, 100vw" />
             </div>
             <PhotoCredit image={photo} />

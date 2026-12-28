@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { BrandGrid } from "@/components/brand-grid";
 import { HomeFinder } from "@/components/home-finder";
+import { ModelPhoto } from "@/components/model-photo";
 import { getMeta, getModels, getNeeds, getRecommendationsCached } from "@/lib/api";
 import { brandsFrom } from "@/lib/brands";
 import { needCoverage } from "@/lib/catalog-browse";
-import { formatDate } from "@/lib/format";
-import { collectAnswers, homeQuestions } from "@/lib/home-answers";
+import { formatDate, formatRupiahCompact } from "@/lib/format";
+import { answerFor, collectAnswers, DEFAULT_BUDGET, DEFAULT_NEED, HOME_BUDGETS, homeQuestions } from "@/lib/home-answers";
 
 export default async function HomePage() {
   // No try/catch on purpose: if the API is down, this page keeps serving its last good copy instead of caching an error.
@@ -23,60 +24,49 @@ export default async function HomePage() {
   const brands = brandsFrom(models.items);
   const coverage = needCoverage(models.items, needs.map((need) => need.id));
 
-  return (
-    <>
-      {needs.length > 0 ? (
-        <section aria-label="Cari laptop" className="bg-accent-soft">
-          <div className="container-page pb-10 pt-10 sm:pb-12 sm:pt-14">
-            <HomeFinder needs={needs.map(({ id, name }) => ({ id, name }))} answers={answers} checked={formatDate(meta.data_last_checked)} />
-          </div>
-        </section>
-      ) : null}
-      <div className="container-page space-y-20 py-16 sm:space-y-28 sm:py-24">
+  // One laptop per need for the pictures: the engine's best, skipping those already shown above it.
+  const shown = new Set(answerFor(answers, DEFAULT_NEED, DEFAULT_BUDGET)?.map((item) => item.modelId));
+  const pictures = needs.map((need) => {
+    const best = [...HOME_BUDGETS].reverse().flatMap((budget) => answerFor(answers, need.id, budget) ?? []);
+    const laptop = best.find((item) => item.image && !shown.has(item.modelId)) ?? best[0];
+    if (laptop) shown.add(laptop.modelId);
+    return { need, laptop, count: coverage.find((entry) => entry.needId === need.id)?.count ?? 0 };
+  });
 
-      <section aria-labelledby="kebutuhan" className="grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_2fr]">
-        <div>
-          <h2 id="kebutuhan" className="text-2xl font-semibold sm:text-3xl">
-            Yang cocok buat…
-          </h2>
-          <p className="mt-2 text-ink-2">Dari {meta.counts.models} laptop di daftar.</p>
-        </div>
-        <ul>
-          {needs.map((need) => (
-            <li key={need.id} className="border-b border-line first:border-t">
-              <Link href={`/laptop?kebutuhan=${encodeURIComponent(need.id)}`} className="group flex items-baseline justify-between gap-6 py-4 text-ink no-underline">
-                <span className="text-2xl font-semibold tracking-[-0.02em] group-hover:text-accent sm:text-4xl">{need.name}</span>
-                <span className="shrink-0 text-ink-2 tabular">{coverage.find((entry) => entry.needId === need.id)?.count ?? 0} laptop</span>
-              </Link>
+  return (
+    <div className="container-page space-y-24 pb-24 pt-10 sm:space-y-36 sm:pt-14">
+      {needs.length > 0 ? <HomeFinder needs={needs.map(({ id, name }) => ({ id, name }))} answers={answers} /> : null}
+
+      <section aria-label="Menurut kebutuhan">
+        <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-6 sm:gap-y-20">
+          {pictures.map(({ need, laptop, count }, index) => (
+            <li key={need.id} className={index < 2 ? "group relative sm:col-span-3" : "group relative sm:col-span-2"}>
+              <ModelPhoto image={laptop?.image} fallbackAlt="" plate={false} className="aspect-[4/3]" sizes={index < 2 ? "(min-width: 640px) 48vw, 100vw" : "(min-width: 640px) 32vw, 100vw"} />
+              <h2 className="mt-4 text-xl font-semibold sm:text-2xl">
+                <Link href={`/laptop?kebutuhan=${encodeURIComponent(need.id)}`} className="text-ink no-underline after:absolute after:inset-0 group-hover:underline">
+                  {need.name}
+                </Link>
+              </h2>
+              <p className="text-ink-2">{count} laptop</p>
+              {laptop ? (
+                <p className="mt-1 text-sm text-ink-3">
+                  Di foto: {laptop.name}, {formatRupiahCompact(laptop.price)}
+                </p>
+              ) : null}
             </li>
           ))}
         </ul>
       </section>
 
       {brands.length > 0 ? (
-        <section aria-labelledby="merek">
-          <h2 id="merek" className="text-2xl font-semibold sm:text-3xl">
-            Merek
-          </h2>
+        <section aria-label="Merek">
           <BrandGrid brands={brands} />
         </section>
       ) : null}
 
-      <section aria-labelledby="penilaian" className="grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_2fr]">
-        <h2 id="penilaian" className="text-2xl font-semibold sm:text-3xl">
-          Cocoknya dari mana?
-        </h2>
-        <div className="measure space-y-4 text-lg text-ink-2">
-          <p>
-            Prosesor, kartu grafis, RAM, penyimpanan, dan layar tiap laptop dibandingkan dengan batas untuk tiap kebutuhan. Yang kurang ditulis kurang, dan
-            alasannya ada di halaman laptopnya. <Link href="/cara-menilai">Lihat batasnya</Link>
-          </p>
-          <p>
-            Harganya dari toko dan marketplace, dengan tanggal cek. Laptop di luar daftar ini tidak ikut dibandingkan. <Link href="/harga">Lihat harga menurut budget</Link>
-          </p>
-        </div>
-      </section>
-      </div>
-    </>
+      <p className="text-ink-2">
+        {meta.counts.models} laptop, harga terakhir dicek {formatDate(meta.data_last_checked)}. <Link href="/cara-menilai">Cara kami menilai</Link>
+      </p>
+    </div>
   );
 }

@@ -1,10 +1,8 @@
 import { ArrowRight, CircleCheck } from "lucide-react";
-import { StoreIcon as Store } from "./icons/spek-icons";
 import Link from "next/link";
 import { formatDate, formatRupiahCompact, formatRupiahRange, specLine } from "@/lib/format";
 import { CONDITION_LABEL, priceFitLabel } from "@/lib/labels";
 import type { Recommendation } from "@/lib/types";
-import { LaptopArt } from "./laptop-art";
 import { ModelPhoto } from "./model-photo";
 import { CriteriaGlance } from "./criteria-glance";
 import { PortabilityFacts } from "./portability-facts";
@@ -26,14 +24,8 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
         data-verdict={item.verdict}
         className="grid gap-8 border-t border-ink pt-6 lg:grid-cols-[17rem_minmax(0,1fr)_15rem]"
       >
-        <div className="photo-plate aspect-[4/3] w-full max-w-sm self-start rounded-2xl p-5">
-          {item.image ? (
-            <ModelPhoto image={item.image} fallbackAlt={item.model_name} className="size-full" plate={false} sizes="(min-width: 1024px) 17rem, 24rem" />
-          ) : (
-            <span aria-hidden="true" className="grid size-full place-items-center">
-              <LaptopArt className="w-40" />
-            </span>
-          )}
+        <div className="photo-plate aspect-[4/3] w-full max-w-sm self-start">
+          <ModelPhoto image={item.image} fallbackAlt={item.model_name} className="size-full" plate={false} sizes="(min-width: 1024px) 17rem, 24rem" />
         </div>
         <div className="min-w-0 space-y-6">
           <header>
@@ -97,7 +89,6 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
                 </span>
               ) : (
                 <span className="badge badge-sm" data-tone="bisa">
-                  <Store aria-hidden="true" className="size-3.5" />
                   {priceFitLabel(item.price_fit)}
                 </span>
               )}
