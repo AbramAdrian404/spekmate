@@ -10,6 +10,7 @@ import type { ModelSummary, Verdict } from "@/lib/types";
 import { CompareToggle } from "./compare-toggle";
 import { LaptopArt } from "./laptop-art";
 import { ModelPhoto } from "./model-photo";
+import { SaveButton } from "./save-button";
 import { SpecChip } from "./spec-chip";
 
 const GROUP_ORDER: Verdict[] = ["cocok", "bisa_dengan_catatan", "data_belum_lengkap", "kurang_cocok"];
@@ -68,6 +69,8 @@ export function ModelCard({ model }: { model: ModelSummary }) {
             ))}
           </span>
         </Link>
+        {/* Above the link that covers the whole card. */}
+        <SaveButton id={model.id} name={model.name} className="absolute right-2.5 top-2.5 z-10" />
 
         <div className="flex flex-1 flex-col gap-3 p-5">
           <header className="space-y-1">

@@ -11,12 +11,20 @@ export function isCurrent(href: string, pathname: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function NavLinks({ className, orientation = "row", onNavigate }: { className?: string; orientation?: "row" | "column"; onNavigate?: () => void }) {
+interface Props {
+  className?: string;
+  orientation?: "row" | "column";
+  /** Leaves out "Temukan laptop", for the wide bar where it is a button of its own. */
+  withoutMain?: boolean;
+  onNavigate?: () => void;
+}
+
+export function NavLinks({ className, orientation = "row", withoutMain = false, onNavigate }: Props) {
   const pathname = usePathname();
   return (
     <nav aria-label="Menu utama" className={className}>
       <ul className={cn("flex gap-1", orientation === "row" ? "items-center" : "flex-col")}>
-        {NAV.map((item) => (
+        {NAV.filter((item) => !withoutMain || item.href !== "/konsultasi").map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
