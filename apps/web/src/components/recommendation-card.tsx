@@ -2,9 +2,12 @@ import { ArrowRight, CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { formatDate, formatRupiahCompact, formatRupiahRange, specLine } from "@/lib/format";
 import { CONDITION_LABEL, priceFitLabel } from "@/lib/labels";
+import { joinWords } from "@/lib/market";
+import { plainNotes } from "@/lib/plain-notes";
 import type { Recommendation } from "@/lib/types";
 import { ModelPhoto } from "./model-photo";
 import { CriteriaGlance } from "./criteria-glance";
+import { PlainVerdict } from "./plain-verdict";
 import { PortabilityFacts } from "./portability-facts";
 import { SaveButton } from "./save-button";
 import { UpgradeFacts } from "./upgrade-facts";
@@ -45,7 +48,8 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
 
           <div className="space-y-2">
             <VerdictBadge verdict={item.verdict} label={item.verdict_label} />
-            <p className="measure text-ink-2">{item.reason}</p>
+            <PlainVerdict need={joinWords(item.need_fit.map((fit) => fit.short_name.toLowerCase()))} notes={plainNotes(item.criteria, item.upgrade)} className="measure text-xl leading-relaxed" />
+            <p className="measure text-ink-3">{item.reason}</p>
             {item.need_fit.length > 1 ? (
               <ul aria-label="Kecocokan per kebutuhan yang dipilih" className="flex flex-wrap gap-x-5 gap-y-1">
                 {item.need_fit.map((fit) => (

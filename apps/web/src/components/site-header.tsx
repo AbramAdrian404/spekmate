@@ -3,6 +3,7 @@ import type { SearchEntry } from "@/lib/laptop-search";
 import { SITE } from "@/lib/site";
 import { HeaderSearch } from "./header-search";
 import { HeaderShell } from "./header-shell";
+import { Wordmark } from "./wordmark";
 import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
 import { SavedLink } from "./saved-link";
@@ -13,7 +14,7 @@ export function SiteHeader({ entries }: { entries: SearchEntry[] }) {
     <HeaderShell>
       <div className="nav-bar">
         <Link href="/" className="flex min-h-11 shrink-0 items-center no-underline" aria-label={`${SITE.name}, ke beranda`}>
-          <span className="text-xl font-semibold tracking-[-0.02em] text-ink">{SITE.name}</span>
+          <Wordmark className="text-[1.4rem]" />
         </Link>
         <NavLinks className="hidden lg:block" />
         <HeaderSearch entries={entries} className="ml-auto xl:w-72" />

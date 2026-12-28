@@ -8,7 +8,7 @@ import { HomeFinder } from "./home-finder";
 
 const study = answerKey(DEFAULT_NEED, DEFAULT_BUDGET);
 const answers = collectAnswers([
-  { key: study, results: [recommendation({ variant_id: "a", model_id: "satu", model_name: "Laptop Satu" }), recommendation({ variant_id: "b", model_id: "dua", model_name: "Laptop Dua", verdict: "bisa_dengan_catatan", verdict_label: "Bisa, dengan catatan" })] },
+  { key: study, results: [recommendation({ variant_id: "a", model_id: "satu", model_name: "Laptop Satu" }), recommendation({ variant_id: "b", model_id: "dua", model_name: "Laptop Dua", verdict: "bisa_dengan_catatan", verdict_label: "Bisa, dengan catatan", criteria: [{ key: "ram", label: "RAM", status: "cukup", status_label: "Cukup", value_text: "8 GB" }] })] },
   { key: answerKey("kuliah-dan-kantor", 15_000_000), results: [] },
   { key: answerKey("kuliah-dan-kantor", 20_000_000), results: [recommendation({ variant_id: "c", model_id: "tiga", model_name: "Laptop Tiga" })] },
 ]);
@@ -30,9 +30,11 @@ describe("HomeFinder", () => {
     expect(within(screen.getByRole("heading", { name: "Laptop Satu" })).getByRole("link")).toHaveAttribute("href", "/laptop/satu#a");
   });
 
-  it("says it when a laptop only fits with a caveat", () => {
+  it("marks what is fine and what to watch out for, in words as well as color", () => {
     show();
-    expect(screen.getAllByText("Bisa, dengan catatan")).toHaveLength(1);
+    expect(screen.getByText("RAM 16 GB")).toHaveClass("mark-good");
+    expect(screen.getByText("RAM 8 GB")).toHaveClass("mark-weak");
+    expect(screen.getByText(/Pas-pasan di/)).toBeInTheDocument();
   });
 
   it("changes the answer with the word, and points to a budget that does have laptops", async () => {

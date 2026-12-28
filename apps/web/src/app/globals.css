@@ -4,8 +4,8 @@
  * Design tokens. One light theme that does not follow the system's dark mode, so the page always looks the way it was
  * designed. Every text color pair below was picked for at least 4.5:1 contrast (design-tokens.test.ts checks it).
  *
- * White page, black text, grey for the rest. The laptops' own photos bring all the color there is. The only colored
- * things the site adds are the small verdict icons and error texts.
+ * White page, black text, grey for the rest. The laptops' own photos bring all the color there is. What the
+ * site adds is a yellow highlighter and a red pen: they mark a laptop's good and weak parts, like notes in a brochure.
  * ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
@@ -34,11 +34,15 @@
   --on-accent: #ffffff;
   --focus: #0b63ce;
 
+  /* The highlighter: the one color the site itself uses. Marks what is fine, what is chosen and where you are. */
+  --marker: #ffe45c;
+  --marker-strong: #ffd91f;
+
   /* Verdict colors: text, background, border, and a solid edge. Never used without an icon and a label. */
   --cocok-fg: #166534;
   --cocok-bg: #eef3ef;
   --cocok-line: #b4dcbf;
-  --cocok-edge: #1a1a1a;
+  --cocok-edge: #ffd91f;
   --bisa-fg: #8a3b0a;
   --bisa-bg: #f6f2ea;
   --bisa-line: #e8cf8c;
@@ -74,7 +78,7 @@
   --color-cocok: var(--cocok-fg);
 
   /* One family for everything. Headings differ by size and weight only. */
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-familjen), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
 }
 
@@ -106,8 +110,8 @@
   h4 {
     font-family: var(--font-display);
     color: var(--ink);
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -136,7 +140,7 @@
   }
 
   ::selection {
-    background: var(--accent-soft);
+    background: var(--marker);
     color: var(--ink);
   }
 
@@ -478,8 +482,8 @@
   }
   .nav-link[aria-current="page"] {
     color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 6px;
+    font-weight: 600;
+    background: linear-gradient(var(--marker), var(--marker)) 0.5rem 58% / calc(100% - 1rem) 1.35rem no-repeat;
   }
 
   /* Saved laptops: the count in the header and the button on every laptop. A filled bookmark means saved. */
@@ -514,7 +518,7 @@
 }
 
 /* ------------------------------------------------------------------ *
- * Choosing: options in a filter, tabs, and the two questions on the home page
+ * Choosing: options in a filter, tabs, the question on the home page, and the marks
  * ------------------------------------------------------------------ */
 @layer components {
   .option {
@@ -525,8 +529,8 @@
     @apply text-ink underline;
   }
   .option[aria-pressed="true"] {
-    @apply font-semibold text-ink underline;
-    text-decoration-thickness: 2px;
+    @apply font-semibold text-ink no-underline;
+    background: linear-gradient(var(--marker), var(--marker)) center / 100% 1.4rem no-repeat;
   }
 
   .tabs {
@@ -543,13 +547,65 @@
     @apply border-ink text-ink;
   }
 
-  /* The two questions on the home page: a small word above a plain drop-down with a line under it. */
-  .pick {
-    @apply grid gap-0.5 text-sm text-ink-3;
+  /* The question on the home page, with two words that can be changed. */
+  .home-ask {
+    @apply text-[1.75rem] font-bold sm:text-[2.6rem];
+    line-height: 1.35;
+    letter-spacing: -0.03em;
   }
-  .pick select {
-    @apply min-h-11 cursor-pointer appearance-none rounded-none border-b border-ink bg-transparent pr-8 text-xl font-medium text-ink;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center / 1.1rem no-repeat;
+  .blank {
+    @apply relative inline-flex items-center whitespace-nowrap rounded-[0.12em] px-[0.18em];
+    background: var(--marker);
+    line-height: 1.12;
+  }
+  .blank:hover {
+    background: var(--marker-strong);
+  }
+  .blank:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .blank select {
+    @apply absolute inset-0 size-full cursor-pointer opacity-0;
+    font-size: 1rem; /* the list that opens; also stops iOS from zooming in */
+  }
+  .blank svg {
+    @apply ml-[0.1em] shrink-0;
+    width: 0.62em;
+    height: 0.62em;
+  }
+
+  /* The site's signature: highlighter over what is fine, a red pen line under what is not. */
+  .mark-good,
+  .mark-weak {
+    @apply text-ink;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    animation: mark-in 420ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  }
+  .mark-good {
+    padding: 0.02em 0.14em;
+    margin: 0 -0.06em;
+    background-image: linear-gradient(var(--marker), var(--marker));
+    background-size: 100% 82%;
+    background-position: 0 62%;
+    border-radius: 0.14em 0.3em 0.18em 0.26em;
+  }
+  .mark-weak {
+    padding-bottom: 0.1em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.2C18 2.6 34 3 51 4.2s32 .6 48-1.4' fill='none' stroke='%23d92d20' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    background-size: 100% 0.28em;
+    background-position: 0 100%;
+  }
+  .mark-still {
+    animation: none;
+  }
+  @keyframes mark-in {
+    from {
+      background-size: 0% 82%;
+    }
   }
 }
 
@@ -646,13 +702,13 @@
 
   /* The one large heading at the top of a page. */
   .page-title {
-    @apply text-3xl font-semibold sm:text-[2.75rem];
+    @apply text-4xl font-bold sm:text-5xl;
     line-height: 1.1;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.035em;
   }
   /* A price. */
   .price {
-    @apply font-medium text-ink;
+    @apply font-bold text-ink;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
   }

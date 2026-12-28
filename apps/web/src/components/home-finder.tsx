@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import Form from "next/form";
 import Link from "next/link";
 import { useState } from "react";
@@ -7,17 +8,30 @@ import { formatRupiahCompact } from "@/lib/format";
 import { answerFor, DEFAULT_BUDGET, DEFAULT_NEED, firstBudgetWith, HOME_BUDGETS, HOME_CONDITION, type HomeAnswers, type HomeLaptop } from "@/lib/home-answers";
 import type { NeedInfo } from "@/lib/types";
 import { ModelPhoto } from "./model-photo";
+import { PlainCatch, PlainVerdict } from "./plain-verdict";
 
 const inWords = (budget: number) => `Rp${budget / 1_000_000} juta`;
 const hrefOf = (laptop: HomeLaptop) => `/laptop/${encodeURIComponent(laptop.modelId)}#${encodeURIComponent(laptop.variantId)}`;
 
-/** Only said when it is not a plain "Cocok", because then the buyer should know before clicking. */
-function Reservation({ laptop }: { laptop: HomeLaptop }) {
-  return laptop.verdict === "cocok" ? null : <p className="text-ink-3">{laptop.verdictLabel}</p>;
+/** A word in the question that can be changed. The chosen text sets the width; the real select lies invisibly on top. */
+function Blank<T extends string | number>({ label, name, value, options, onChange }: { label: string; name: string; value: T; options: { value: T; text: string }[]; onChange: (value: string) => void }) {
+  return (
+    <span className="blank">
+      <span aria-hidden="true">{options.find((option) => option.value === value)?.text}</span>
+      <ChevronDown aria-hidden="true" strokeWidth={2.5} />
+      <select aria-label={label} name={name} value={value} onChange={(event) => onChange(event.target.value)}>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.text}
+          </option>
+        ))}
+      </select>
+    </span>
+  );
 }
 
 /**
- * The home page's opening: two questions, and the best laptop for the answer as large as the page allows. It is a real
+ * The home page's opening: one question with two blanks, and the best laptop for it with its good and weak parts marked. It is a real
  * GET form, so without JavaScript the button still takes both choices to /konsultasi, where the reasons are.
  */
 export function HomeFinder({ needs, answers }: { needs: Pick<NeedInfo, "id" | "name">[]; answers: HomeAnswers }) {
@@ -30,31 +44,18 @@ export function HomeFinder({ needs, answers }: { needs: Pick<NeedInfo, "id" | "n
 
   return (
     <Form action="/konsultasi#hasil" aria-label="Cari laptop">
-      <div className="flex flex-col items-start gap-x-10 gap-y-5 lg:flex-row lg:items-end lg:justify-between">
-        <h1 className="page-title">Cari laptop</h1>
-        <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
-          <label className="pick">
-            <span>Buat</span>
-            <select aria-label="Untuk apa laptopnya?" name="kebutuhan" value={need} onChange={(event) => setNeed(event.target.value)}>
-              {needs.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="pick">
-            <span>Maksimal</span>
-            <select aria-label="Anggaran maksimal" name="anggaran" value={budget} onChange={(event) => setBudget(Number(event.target.value))}>
-              {HOME_BUDGETS.map((amount) => (
-                <option key={amount} value={amount}>
-                  {inWords(amount)}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-      </div>
+      <h1 className="home-ask">
+        <span className="sr-only">
+          Laptop buat {needName} maksimal {inWords(budget)}
+        </span>
+        {/* The line above says it once for screen readers; the two blanks below are its controls. */}
+        <span aria-hidden="true">Laptop buat </span>
+        <Blank label="Untuk apa laptopnya?" name="kebutuhan" value={need} options={needs.map((item) => ({ value: item.id, text: item.name.toLowerCase() }))} onChange={setNeed} />{" "}
+        <span className="whitespace-nowrap">
+          <span aria-hidden="true">maksimal </span>
+          <Blank label="Anggaran maksimal" name="anggaran" value={budget} options={HOME_BUDGETS.map((amount) => ({ value: amount as number, text: inWords(amount) }))} onChange={(value) => setBudget(Number(value))} />
+        </span>
+      </h1>
       <input type="hidden" name="kondisi" value={HOME_CONDITION} />
 
       <p role="status" className="sr-only">
@@ -63,31 +64,31 @@ export function HomeFinder({ needs, answers }: { needs: Pick<NeedInfo, "id" | "n
 
       {lead ? (
         <>
-          <article className="group relative mt-6">
-            <ModelPhoto key={lead.variantId} image={lead.image} fallbackAlt="" plate={false} priority className="aspect-[4/3] max-h-[44rem] w-full sm:aspect-[16/9]" sizes="100vw" />
-            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-1">
-              <h2 className="text-2xl font-semibold sm:text-3xl">
+          <article key={`${need}-${budget}`} className="group relative mt-8 grid items-center gap-x-14 gap-y-6 lg:mt-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <ModelPhoto image={lead.image} fallbackAlt="" plate={false} priority className="aspect-[4/3]" sizes="(min-width: 1024px) 55vw, 100vw" />
+            <div>
+              <h2 className="text-3xl font-bold sm:text-5xl">
                 <Link href={hrefOf(lead)} className="text-ink no-underline after:absolute after:inset-0 group-hover:underline">
                   {lead.name}
                 </Link>
               </h2>
-              <p className="price text-2xl sm:text-3xl">{formatRupiahCompact(lead.price)}</p>
+              <p className="mt-2 text-ink-2 sm:text-lg">{lead.specs}</p>
+              <p className="price mt-4 text-3xl sm:text-4xl">{formatRupiahCompact(lead.price)}</p>
+              <PlainVerdict need={needName} notes={lead.notes} className="mt-6 text-xl leading-relaxed sm:text-2xl sm:leading-relaxed" />
             </div>
-            <p className="mt-1 text-ink-2">{lead.specs}</p>
-            <Reservation laptop={lead} />
           </article>
           {others.length > 0 ? (
-            <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:mt-20 lg:grid-cols-3">
+            <ul className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 sm:mt-24 lg:grid-cols-3 lg:gap-x-12">
               {others.map((laptop, index) => (
                 <li key={laptop.variantId} className={index === 2 ? "group relative max-lg:hidden" : "group relative"}>
                   <ModelPhoto image={laptop.image} fallbackAlt="" plate={false} className="aspect-[4/3]" sizes="(min-width: 1024px) 30vw, 50vw" />
-                  <h2 className="mt-3 font-semibold leading-snug sm:text-lg">
+                  <h2 className="mt-4 text-lg font-bold leading-snug sm:text-2xl">
                     <Link href={hrefOf(laptop)} className="text-ink no-underline after:absolute after:inset-0 group-hover:underline">
                       {laptop.name}
                     </Link>
                   </h2>
-                  <p className="price mt-0.5">{formatRupiahCompact(laptop.price)}</p>
-                  <Reservation laptop={laptop} />
+                  <p className="price mt-1 sm:text-xl">{formatRupiahCompact(laptop.price)}</p>
+                  <PlainCatch notes={laptop.notes} className="mt-2 text-ink-2 sm:text-lg" />
                 </li>
               ))}
             </ul>
@@ -108,8 +109,8 @@ export function HomeFinder({ needs, answers }: { needs: Pick<NeedInfo, "id" | "n
         </div>
       )}
 
-      <button type="submit" className="btn btn-primary mt-10">
-        Lihat semua hasil dan alasannya
+      <button type="submit" className="btn btn-primary mt-12">
+        Lihat semua hasilnya
       </button>
     </Form>
   );

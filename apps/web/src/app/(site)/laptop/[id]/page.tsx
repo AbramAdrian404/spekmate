@@ -11,6 +11,8 @@ import { ShopLinks } from "@/components/shop-links";
 import { VariantSection } from "@/components/variant-section";
 import { VerdictBadge } from "@/components/verdict-badge";
 import { ApiError, getModel, getModels, getPriceHistory, load } from "@/lib/api";
+import { plainNotes } from "@/lib/plain-notes";
+import { PlainVerdict } from "@/components/plain-verdict";
 import { formatDate, formatRupiahRange, specLine } from "@/lib/format";
 import { CONDITION_LABEL, salesStatusLabel, sentenceCase } from "@/lib/labels";
 import type { ModelDetail } from "@/lib/types";
@@ -57,6 +59,9 @@ export default async function ModelPage({ params }: Props) {
     model.variant_count === 1 ? "1 konfigurasi" : `${model.variant_count} konfigurasi`,
   ].filter(Boolean);
   const [photo, ...more] = model.images;
+  // The marked sentence is about the first configuration and the need it suits best.
+  const assessed = model.variants[0]?.assessments ?? [];
+  const noted = assessed.find((item) => item.verdict === "cocok") ?? assessed.find((item) => item.verdict === "bisa_dengan_catatan") ?? assessed[0];
 
   return (
     <div className="container-page pb-16 pt-6 sm:pb-24">
@@ -108,7 +113,9 @@ export default async function ModelPage({ params }: Props) {
             </section>
           ) : null}
 
-          {model.summary ? <p className="measure text-lg text-ink-2">{model.summary}</p> : null}
+          {noted ? <PlainVerdict need={noted.need_name.toLowerCase()} notes={plainNotes(noted.criteria)} className="text-xl leading-relaxed sm:text-2xl sm:leading-relaxed" /> : null}
+
+          {model.summary ? <p className="measure text-ink-2">{model.summary}</p> : null}
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <SaveButton id={model.id} name={model.name} variant="text" />

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { type ReactNode, useState } from "react";
+import { photoFrame } from "@/lib/photo-frame";
 import { isOptimisablePhoto } from "@/lib/photo-hosts";
 import type { ModelImage } from "@/lib/types";
 
@@ -22,6 +23,8 @@ interface Props {
 /**
  * A laptop photo shown whole (never cropped, so no port or edge is cut off).
  *
+ * Give it a 4:3 box: that is the shape the positions in photo-frame.ts are measured in.
+ *
  * Photos from a maker's image server go through the Next.js optimiser, which serves a file sized for the card. If
  * that fails (the maker's server refused the optimiser, say), the original file is shown instead. Renders nothing
  * when there is no photo: a missing picture is simply absent, not a grey stand-in that looks like an error.
@@ -40,15 +43,19 @@ export function ModelPhoto({ image, fallbackAlt, className = "", priority = fals
   }
   const alt = image.alt?.trim() || fallbackAlt;
   const optimise = isOptimisablePhoto(image.url) && !optimiserFailed;
+  const frame = photoFrame(image.url);
+  // A photo that is enlarged needs a larger file.
+  const fileSizes = frame ? sizes.replace(/([\d.]+)(vw|rem)/g, (_, size, unit) => `${Math.ceil(Number(size) * Math.max(1, frame.zoom))}${unit}`) : sizes;
 
   return (
     <div className={`${plate ? "photo-plate" : ""} relative overflow-hidden ${className}`}>
+      <div className="absolute inset-0 origin-top-left" style={frame ? { transform: frame.transform, clipPath: frame.clipPath } : undefined}>
       {optimise ? (
         <Image
           src={image.url}
           alt={alt}
           fill
-          sizes={sizes}
+          sizes={fileSizes}
           className="photo-img object-contain"
           loading={priority ? "eager" : "lazy"}
           {...(priority ? { fetchPriority: "high" as const } : {})}
@@ -66,6 +73,7 @@ export function ModelPhoto({ image, fallbackAlt, className = "", priority = fals
           {...(priority ? { fetchPriority: "high" as const } : {})}
         />
       )}
+      </div>
     </div>
   );
 }

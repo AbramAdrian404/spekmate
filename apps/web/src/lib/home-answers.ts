@@ -1,4 +1,5 @@
 import { BUDGET_SUGGESTIONS } from "./consult";
+import { plainNotes, type PlainNotes } from "./plain-notes";
 import type { ModelImage, NeedInfo, Recommendation, RecommendationRequest, Verdict } from "./types";
 
 /**
@@ -27,6 +28,7 @@ export interface HomeLaptop {
   verdict: Verdict;
   verdictLabel: string;
   image: ModelImage | null;
+  notes: PlainNotes;
 }
 
 export interface HomeAnswers {
@@ -71,6 +73,7 @@ export function collectAnswers(results: readonly { key: string; results: readonl
         verdict: item.verdict,
         verdictLabel: item.verdict_label,
         image: item.image ?? null,
+        notes: plainNotes(item.criteria, item.upgrade),
       };
     }
   }
