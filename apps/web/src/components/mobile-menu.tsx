@@ -46,7 +46,7 @@ export function MobileMenu({ entries }: { entries: SearchEntry[] }) {
   }, [open]);
 
   return (
-    <div ref={root} className="md:hidden">
+    <div ref={root} className="lg:hidden">
       <button
         ref={button}
         type="button"

@@ -42,6 +42,8 @@ bertanggal, dan jawaban jujur soal RAM dan SSD: bisa ditambah atau tidak.
 - **Jujur soal upgrade.** Untuk tiap konfigurasi: RAM menempel di papan, ada slot, atau setengah-setengah,
   dan SSD-nya bisa diganti atau tidak.
 - **Daftar laptop.** Semua laptop di database, dengan penilaian per kebutuhan dan rincian per konfigurasi.
+- **Simpan laptop** (`/tersimpan`). Id laptop yang disimpan dicatat di `localStorage` browser pengunjung, jadi tidak perlu login
+  dan tidak ada data pengunjung yang dikirim ke server. Nama dan harganya tetap diambil dari API.
 - **Data masih terbatas**: 124 model dan 176 konfigurasi, dan terus bertambah bertahap. Itu disengaja; lebih baik
   sedikit dan dicek daripada banyak dan asal. Data baru ditambah lewat spreadsheet ([Memperbarui data](#memperbarui-data)).
 
@@ -379,7 +381,7 @@ Mulai dari `python scripts/smoke_test.py …`. Ia membaca pola lulus dan gagalny
 
 - Kamus dan bagian *Belajar*: arti RAM 8, 16, 32 GB, jenis SSD, istilah prosesor, dan seterusnya dalam bahasa biasa.
 - Panduan membeli laptop bekas (apa yang dicek, tanda bahaya).
-- Bandingkan dua sampai tiga laptop berdampingan.
+- Simpanan laptop ikut pindah antar perangkat. Sekarang disimpan di browser masing-masing (`localStorage`), tanpa login.
 - Ulasan berbintang.
 - Lebih banyak laptop di database.
 

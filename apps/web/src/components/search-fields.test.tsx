@@ -67,10 +67,25 @@ describe("HeaderSearch", () => {
     pathname.value = "/";
   });
 
-  it.each(["/", "/laptop"])("stays out of %s, which carries its own search", (path) => {
+  it.each(["/", "/laptop"])("keeps the field in the bar on %s, without the phone icon and menu field, because the page has its own", (path) => {
     pathname.value = path;
-    const { container } = render(<HeaderSearch entries={entries} />);
+    render(<HeaderSearch entries={entries} />);
+    expect(screen.getByRole("search")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Cari laptop" })).toBeNull();
+    const { container } = render(<HeaderSearch entries={entries} variant="menu" />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it("is reached with Ctrl K, and only while the field is on screen", () => {
+    render(<HeaderSearch entries={entries} />);
+    const input = screen.getByRole("combobox");
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    expect(input).not.toHaveFocus(); // jsdom lays nothing out, the same as a hidden field
+    input.getClientRects = () => [{}] as unknown as DOMRectList;
+    fireEvent.keyDown(document, { key: "k" });
+    expect(input).not.toHaveFocus();
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    expect(input).toHaveFocus();
   });
 
   it("searches the catalog from any other page", () => {
