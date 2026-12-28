@@ -698,5 +698,173 @@
     "alt": "MacBook Air 15 inci M5 warna sky blue",
     "source_name": "iBox (Apple Authorized Reseller)",
     "source_url": "https://ibox.co.id/product/apple-macbook-air-15-inci-m5-2026-10c-cpu-10c-gpu-16gb-512gb-sky-blue"
+  },
+  {
+    "model_id": "lenovo-thinkpad-e14-gen-8",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/thinkpad-e14-gen-8-ryzen-ai-5-430-512gb-ssd-16gb-wuxga-ips-fhd-win11pro-L1rWtcR5PJ.jpg.webp",
+    "alt": "Lenovo ThinkPad E14 Gen 8",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/thinkpad-e14-gen-8-ryzen-ai-5-430-512gb-ssd-16gb-wuxga-ips-fhd-win11pro"
+  },
+  {
+    "model_id": "lenovo-legion-5-ryzen-ai-7",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-legion-5-ryzen-ai-7-350-rtx5060-512gb-ssd-16gb-wqxga-oled-100srgb-165hz-win11ohs-cCjqj0VEgD.jpg.webp",
+    "alt": "Lenovo Legion 5 dengan Ryzen AI 7 350",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-legion-5-ryzen-ai-7-350-rtx5060-512gb-ssd-16gb-wqxga-oled-100srgb-165hz-win11ohs"
+  },
+  {
+    "model_id": "lenovo-v15-i3-1315u",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-v15-i3-1315u-512gb-ssd-8gb-ips-win11ohs-eXJUuiWVGV.jpg.webp",
+    "alt": "Lenovo V15 dengan Core i3-1315U",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-v15-i3-1315u-512gb-ssd-8gb-ips-win11ohs"
+  },
+  {
+    "model_id": "lenovo-v14-ryzen-3-7320u",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-v14-ryzen-3-7320u-256gb-ssd-8gb-win11ohs-sOgmNdup9F.jpg.webp",
+    "alt": "Lenovo V14 dengan Ryzen 3 7320U",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-v14-ryzen-3-7320u-256gb-ssd-8gb-win11ohs"
+  },
+  {
+    "model_id": "lenovo-yoga-slim-7-14akp10",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-yoga-slim-7i-ryzen-ai-7-345-512gb-ssd-16gb-wuxga-oled-100srgb-win11ohs-9Rpuz2O4cy.jpg.webp",
+    "alt": "Lenovo Yoga Slim 7 dengan Ryzen AI 5 330",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-yoga-slim-7i-ryzen-ai-7-345-512gb-ssd-16gb-wuxga-oled-100srgb-win11ohs"
+  },
+  {
+    "model_id": "lenovo-yoga-slim-7-ryzen-ai-7-445",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-yoga-slim-7-ryzen-ai-7-445-512gb-ssd-16gb-wuxga-oled-100srgb-win11ohs-nIM7woq2kZ.jpg.webp",
+    "alt": "Lenovo Yoga Slim 7 dengan Ryzen AI 7 445",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-yoga-slim-7-ryzen-ai-7-445-512gb-ssd-16gb-wuxga-oled-100srgb-win11ohs"
+  },
+  {
+    "model_id": "lenovo-yoga-slim-7i-aura-14-gen-11",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-yoga-slim-7i-aura-edition-ultra-7-355-512gb-ssd-16gb-wuxga-oled-100srgb-win11ohs-pnYZ7KAqND.jpg.webp",
+    "alt": "Lenovo Yoga Slim 7i Aura Edition",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-yoga-slim-7i-aura-edition-ultra-7-355-512gb-ssd-16gb-wuxga-oled-100srgb-win11ohs"
+  },
+  {
+    "model_id": "lenovo-yoga-7i-2in1-aura",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-yoga-7i-2in1-aura-edition-ultra-7-355-512gb-ssd-16gb-wuxga-oled-100srgb-touch-win11ohs-OJVJZ80HyT.jpg.webp",
+    "alt": "Lenovo Yoga 7i 2-in-1 Aura Edition",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-yoga-7i-2in1-aura-edition-ultra-7-355-512gb-ssd-16gb-wuxga-oled-100srgb-touch-win11ohs"
+  },
+  {
+    "model_id": "lenovo-ideapad-slim-3i-core-seri-3",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-ideapad-slim-3i-core-5-320-512gb-ssd-8gb-wuxga-ips-win11ohs-XoKotCwP2g.jpg.webp",
+    "alt": "Lenovo IdeaPad Slim 3i dengan Core 5 320",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-ideapad-slim-3i-core-5-320-512gb-ssd-8gb-wuxga-ips-win11ohs"
+  },
+  {
+    "model_id": "lenovo-ideapad-slim-3i-core-ultra-seri-3",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-ideapad-slim-3i-ultra-7-355-512gb-ssd-16gb-wuxga-ips-win11ohs-TZaTWmV74O.jpg.webp",
+    "alt": "Lenovo IdeaPad Slim 3i dengan Core Ultra 7 355",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-ideapad-slim-3i-ultra-7-355-512gb-ssd-16gb-wuxga-ips-win11ohs"
+  },
+  {
+    "model_id": "lenovo-ideapad-slim-3i-i3-1315u",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-ideapad-slim-3i-i3-1315u-512gb-ssd-8gb-win11ohs-i7nB1XqdDB.jpg.webp",
+    "alt": "Lenovo IdeaPad Slim 3i dengan Core i3-1315U",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-ideapad-slim-3i-i3-1315u-512gb-ssd-8gb-win11ohs"
+  },
+  {
+    "model_id": "acer-swift-air-14-sfa14-i31",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/acer-swift-air-14-sfa14-i31-core-5-320-512gb-ssd-8gb-ips-120hz-100srgb-win11ohs-pWPGLusJTr.jpg.webp",
+    "alt": "Acer Swift Air 14 SFA14-I31",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/acer-swift-air-14-sfa14-i31-core-5-320-512gb-ssd-8gb-ips-120hz-100srgb-win11ohs"
+  },
+  {
+    "model_id": "acer-aspire-lite-14-al14-44p",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/acer-aspire-go-al14-44p-ryzen-7-7730u-512gb-ssd-8gb-wuxga-ips-win11ohs-Q9hAE2ej5Q.jpg.webp",
+    "alt": "Acer Aspire AL14-44P",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/acer-aspire-go-al14-44p-ryzen-7-7730u-512gb-ssd-8gb-wuxga-ips-win11ohs"
+  },
+  {
+    "model_id": "asus-vivobook-14-a1404va",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/asus-vivobook-14-a1404va-i3-1315u-512gb-ssd-8gb-ips-win11ohs-QybYDFtbCd.jpg.webp",
+    "alt": "ASUS Vivobook 14 A1404VA",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/asus-vivobook-14-a1404va-i3-1315u-512gb-ssd-8gb-ips-win11ohs"
+  },
+  {
+    "model_id": "asus-tuf-gaming-a16-fa607nuq",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/asus-tuf-gaming-a16-fa607nuq-ryzen-7-170-rtx4050-512gb-ssd-16gb-ips-165hz-100srgb-win11ohs-ukQh7YpXaq.jpg.webp",
+    "alt": "ASUS TUF Gaming A16 FA607NUQ",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/asus-tuf-gaming-a16-fa607nuq-ryzen-7-170-rtx4050-512gb-ssd-16gb-ips-165hz-100srgb-win11ohs"
+  },
+  {
+    "model_id": "asus-expertbook-p3-p3406ccap",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/asus-expertbook-p3-g1-p3406ccap-ultra-7-255h-512gb-ssd-8gb-fhd-wuxga-win11ohs-VNI05MTS0F.jpg.webp",
+    "alt": "ASUS ExpertBook P3 P3406CCAP",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/asus-expertbook-p3-g1-p3406ccap-ultra-7-255h-512gb-ssd-8gb-fhd-wuxga-win11ohs"
+  },
+  {
+    "model_id": "asus-expertbook-p5-p5405caa",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/asus-expertbook-p5-g2-p5405caa-ultra-7-356h-512gb-ssd-16gb-wqxga-100srgb-win11ohs-cSCCueiJhA.jpg.webp",
+    "alt": "ASUS ExpertBook P5 G2 P5405CAA",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/asus-expertbook-p5-g2-p5405caa-ultra-7-356h-512gb-ssd-16gb-wqxga-100srgb-win11ohs"
+  },
+  {
+    "model_id": "asus-expertbook-p3-pm3406chap",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/asus-expertbook-p3-pm3406chap-ryzen-7-8840hs-512gb-ssd-16gb-fhd-wuxga-win11ohs-3JqnWhnRrk.jpg.webp",
+    "alt": "ASUS ExpertBook P3 PM3406CHAP",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/asus-expertbook-p3-pm3406chap-ryzen-7-8840hs-512gb-ssd-16gb-fhd-wuxga-win11ohs"
+  },
+  {
+    "model_id": "asus-expertbook-p5-pm5406cga",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/asus-expertbook-p5-g2-pm5406cga-ryzen-ai-7-445-512gb-ssd-16gb-oled-wuxga-100srgb-win11ohs-Xbf5AqldBI.jpg.webp",
+    "alt": "ASUS ExpertBook P5 G2 PM5406CGA",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/asus-expertbook-p5-g2-pm5406cga-ryzen-ai-7-445-512gb-ssd-16gb-oled-wuxga-100srgb-win11ohs"
+  },
+  {
+    "model_id": "asus-vivobook-s14-m3407ha",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/asus-vivobook-s14-m3407ha-ryzen-7-260-512gb-ssd-16gb-wuxga-oled-win11ohs-DuEqSe2qkY.jpg.webp",
+    "alt": "ASUS Vivobook S14 M3407HA",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/asus-vivobook-s14-m3407ha-ryzen-7-260-512gb-ssd-16gb-wuxga-oled-win11ohs"
+  },
+  {
+    "model_id": "asus-zenbook-duo-ux8406ca",
+    "url": "https://megacom.id/wp-content/uploads/2024/03/2-3.jpg",
+    "alt": "ASUS Zenbook DUO UX8406CA",
+    "source_name": "Toko Megacom",
+    "source_url": "https://megacom.id/asus-zenbook-duo-ux8406ca-oled9311tm-ultra-9-285h-ram-32gb-ssd-1tb-win11-ohs24-365/"
+  },
+  {
+    "model_id": "asus-zenbook-14-oled-ux3405ca",
+    "url": "https://dlcdnwebimgs.asus.com/gain/ee320356-c9eb-441f-840d-1a2126e7c3da/w800/fwebp",
+    "alt": "ASUS Zenbook 14 OLED UX3405",
+    "source_name": "Situs resmi ASUS (UX3405, seri yang sama)",
+    "source_url": "https://www.asus.com/laptops/for-home/zenbook/asus-zenbook-14-oled-ux3405/techspec/"
+  },
+  {
+    "model_id": "asus-gaming-k16-k3605vc",
+    "url": "https://megacom.id/wp-content/uploads/2025/03/No-FingerPrint-1200x1200.jpg",
+    "alt": "ASUS Gaming K16 K3605VC",
+    "source_name": "Toko Megacom",
+    "source_url": "https://megacom.id/asus-gaming-k16-k3605vc-i535b6t-hm-i5-13420h-rtx-3050-ram-16gb-ssd-512gb-win11-ohs24-365/"
+  },
+  {
+    "model_id": "lenovo-ideapad-slim-3i-15-core-seri-3",
+    "url": "https://www.sinarmulia.com/images/thumbs/600/lenovo-ideapad-slim-3i-core-7-350-512gb-ssd-16gb-wuxga-ips-win11ohs-xL4oPY1NaI.jpg.webp",
+    "alt": "Lenovo IdeaPad Slim 3i 15,3 inci dengan Core 7 350",
+    "source_name": "Toko Sinarmulia",
+    "source_url": "https://www.sinarmulia.com/lenovo-ideapad-slim-3i-core-7-350-512gb-ssd-16gb-wuxga-ips-win11ohs"
   }
 ]

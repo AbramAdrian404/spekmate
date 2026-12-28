@@ -14,7 +14,7 @@ export default async function ImagesPage({ searchParams }: { searchParams: Promi
   const only = raw.tanpa === "1";
   const { token } = await requireAdmin(only ? "/admin/gambar?tanpa=1" : "/admin/gambar");
   const params = parseListParams({ status: "aktif", per: "100", urut: "nama" });
-  const result = await adminApi.listModels(token, { ...toApiQuery(params), photos: only ? "without" : "all", page_size: 100 });
+  const result = await adminApi.listAllModels(token, { ...toApiQuery(params), photos: only ? "without" : "all" });
   if (!result.ok) {
     if (result.kind === "auth") await requireAdmin("/admin/gambar");
     return (

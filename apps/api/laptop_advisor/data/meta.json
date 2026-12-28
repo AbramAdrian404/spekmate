@@ -1,14 +1,14 @@
 {
   "source_file": "data-laptop.xlsx",
-  "source_sha256": "30ed92268be28ece6b274b5e2d43f024a9b54599c61a6e08c3fae180013e5370",
-  "generated_at": "2026-12-26T07:22:06+00:00",
-  "last_checked": "2026-12-26",
+  "source_sha256": "54a206c2891458ab9de5bd0593963ac2222766bdb9373568d86f31b6281768bd",
+  "generated_at": "2026-12-28T01:31:25+00:00",
+  "last_checked": "2026-12-28",
   "counts": {
-    "models": 100,
-    "variants": 120,
-    "cpus": 59,
-    "gpus": 42,
-    "prices": 243,
+    "models": 124,
+    "variants": 176,
+    "cpus": 69,
+    "gpus": 46,
+    "prices": 301,
     "needs": 5
   },
   "issues": []
