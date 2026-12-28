@@ -5,7 +5,7 @@ Membuka halaman produk sendiri di browser lalu mencatat harganya bukan pengambil
 bisa dipakai untuk semua toko.
 
 **Hasilnya: belum ada toko yang jelas mengizinkan, jadi belum ada pengambilan otomatis di proyek ini.**
-Tokopedia dan Plaza IT, sumber 204 dari 243 harga, termasuk yang jelas melarangnya.
+Tokopedia dan Plaza IT, sumber 204 dari 301 harga, termasuk yang jelas melarangnya.
 
 | Situs | Harga | Status | Dasarnya |
 |---|---:|---|---|
@@ -23,11 +23,13 @@ Tokopedia dan Plaza IT, sumber 204 dari 243 harga, termasuk yang jelas melarangn
 | id.store.asus.com | 1 | Belum jelas | Belum diperiksa terpisah dari syarat ASUS ROG |
 | poinxtra.cimbniaga.co.id | 3 | Belum jelas | Belum diperiksa |
 | ekatalog.its.ac.id | 2 | Belum jelas | Belum diperiksa |
+| sinarmulia.com | 42 | Belum jelas | `robots.txt` membolehkan asisten AI, dan [syaratnya](https://www.sinarmulia.com/p/terms-conditions) tidak membahas pengambilan harga otomatis |
+| megacom.id | 16 | Belum jelas | `robots.txt` membolehkan halaman produk, dan [syaratnya](https://megacom.id/syarat-ketentuan/) tidak membahas robot |
 | ibox.co.id | 2 | Belum jelas | `robots.txt` membolehkan halaman produk, tetapi syarat penggunaannya tidak ditemukan |
 
 Aturannya: **belum jelas dianggap tidak boleh.**
 
-Selain iBox dan Digimap, `robots.txt` situs di tabel ini belum terbaca, karena alat yang dipakai memeriksa tidak bisa membukanya. Untuk lima
+Selain Sinarmulia, Megacom, iBox, dan Digimap, `robots.txt` situs di tabel ini belum terbaca, karena alat yang dipakai memeriksa tidak bisa membukanya. Untuk lima
 situs yang melarang, ini tidak mengubah hasil. Untuk yang lain, `robots.txt` dan syaratnya perlu dibaca dulu sebelum
 statusnya boleh diganti menjadi "boleh".
 
@@ -45,7 +47,8 @@ bukan izin untuk mengambil harga secara rutin.
 | datascripmall.id | Tidak | [Syarat](https://datascripmall.id/syarat-dan-ketentuan) melarang robot dan penyalinan konten |
 | els.id, enterkomputer.com | Tidak | Meminta verifikasi bahwa pengunjungnya manusia |
 
-Kalau SpekMate nanti menghasilkan uang, ganti dulu foto dari sinarmulia.com (HP OmniBook 5 14-hm dan 14-km).
+Kalau SpekMate nanti menghasilkan uang, ganti dulu 23 foto dari sinarmulia.com. Daftarnya bisa dicari di
+`photos.json` lewat `sinarmulia.com`.
 
 ## Kalau nanti ada yang boleh
 
@@ -88,7 +91,7 @@ Skrip ini mengisi database. Kalau situsnya masih memakai JSON (`DATABASE_URL` ko
 
 ## Jadwal
 
-Pengingat dikirim sekali seminggu (Sabtu pagi) untuk mengecek 15 laptop, sekitar 50 link. Dengan 100 laptop, semuanya
-kebagian dalam 7 minggu, dan setelah tiga putaran (sekitar 21 minggu) tiap harga punya cukup tanggal untuk mulai
+Pengingat dikirim sekali seminggu (Sabtu pagi) untuk mengecek 15 laptop, sekitar 50 link. Dengan 124 laptop, semuanya
+kebagian dalam 9 minggu, dan setelah tiga putaran (sekitar 27 minggu) tiap harga punya cukup tanggal untuk mulai
 melihat tren. Kalau mau lebih cepat, tambah jumlah laptop per minggunya. Pengingatnya hanya mengirim pesan; harganya
 tetap dicek orang.

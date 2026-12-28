@@ -11,7 +11,7 @@ di [analisis_harga.ipynb](analisis_harga.ipynb).
 | 4 | Berapa selisih baru dan bekas? | Belum bisa dijawab: cuma 2 konfigurasi yang punya keduanya | [04](sql/04_baru_dan_bekas.sql) |
 | 5 | Data mana yang kosong, lama, atau aneh? | 153 dari 186 harga sudah lewat 60 hari | [05](sql/05_data_perlu_dicek.sql) |
 
-Angkanya per 26 Desember 2026, saat daftarnya masih 60 laptop. Notebook-nya belum dijalankan ulang dengan 100 laptop.
+Angkanya per 26 Desember 2026, saat daftarnya masih 60 laptop. Notebook-nya belum dijalankan ulang dengan 124 laptop.
 
 ## Perkiraan harga dari spek
 

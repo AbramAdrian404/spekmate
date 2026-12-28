@@ -28,5 +28,15 @@
     "note": "Toko menulis ukuran yang berbeda untuk laptop ini. Tanyakan ke penjual sebelum membeli.",
     "source_name": "Toko ELS Computer (52,5 Wh) dan Pusat IT Bali (70 Wh)",
     "source_url": "https://pusatitbali.com/product/hp-victus-gaming-15-fa2883tx-b7nl5pa/"
+  },
+  {
+    "model_id": "lenovo-v14-g4-iru",
+    "options_wh": [
+      38,
+      45
+    ],
+    "note": "Lenovo membuat dua ukuran baterai untuk laptop ini. Tanyakan ke penjual sebelum membeli.",
+    "source_name": "Lembar resmi Lenovo (PSREF)",
+    "source_url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo/Lenovo_V14_G4_IRU/Lenovo_V14_G4_IRU_Spec.html"
   }
 ]
