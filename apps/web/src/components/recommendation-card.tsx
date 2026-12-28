@@ -9,6 +9,7 @@ import { LaptopArt } from "./laptop-art";
 import { ModelPhoto } from "./model-photo";
 import { CriteriaGlance } from "./criteria-glance";
 import { PortabilityFacts } from "./portability-facts";
+import { SaveButton } from "./save-button";
 import { UpgradeFacts } from "./upgrade-facts";
 import { VerdictBadge } from "./verdict-badge";
 import { WarningList } from "./warning-list";
@@ -88,6 +89,7 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
             <input type="checkbox" data-compare="true" value={item.variant_id} className="size-4 rounded border-line-strong accent-accent" />
             Bandingkan laptop ini
           </label>
+          <SaveButton id={item.model_id} name={item.model_name} variant="text" className="w-fit" />
           <div className="rounded-xl bg-surface-2 p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-3">Harga acuan</p>
             <p className="font-display text-3xl font-semibold tabular text-ink">{formatRupiahCompact(price.reference)}</p>

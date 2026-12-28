@@ -18,6 +18,8 @@ interface Props {
   inputClassName?: string;
   /** Shows a "Cari" button at the end of the field. */
   withButton?: boolean;
+  /** The keyboard shortcut to show at the end of the field while it is empty. */
+  hint?: string;
   /** Take the laptop instead of opening its page. Enter then takes the first one found. */
   onPick?: (entry: SearchEntry) => void;
 }
@@ -26,7 +28,7 @@ interface Props {
  * The search box. Typing lists matching laptops; picking one opens its page. Enter without picking opens the catalog
  * with the words typed, which also works without JavaScript because it is a plain GET form.
  */
-export function LaptopSearch({ entries, inputId, placeholder = "Cari laptop", className, inputClassName, withButton = false, onPick }: Props) {
+export function LaptopSearch({ entries, inputId, placeholder = "Cari laptop", className, inputClassName, withButton = false, hint, onPick }: Props) {
   const router = useRouter();
   const base = useId();
   const id = inputId ?? `${base}-input`;
@@ -103,6 +105,11 @@ export function LaptopSearch({ entries, inputId, placeholder = "Cari laptop", cl
           onKeyDown={onKeyDown}
           className={inputClassName}
         />
+        {hint && !typed ? (
+          <kbd aria-hidden="true" className="search-hint">
+            {hint}
+          </kbd>
+        ) : null}
         {withButton ? (
           <button type="submit" className="btn btn-primary">
             Cari

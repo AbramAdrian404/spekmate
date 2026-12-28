@@ -6,6 +6,7 @@ import { CompareToggle } from "@/components/compare-toggle";
 import { groupVerdicts } from "@/components/model-card";
 import { ModelPhoto } from "@/components/model-photo";
 import { PhotoCredit } from "@/components/photo-credit";
+import { SaveButton } from "@/components/save-button";
 import { ShopLinks } from "@/components/shop-links";
 import { VariantSection } from "@/components/variant-section";
 import { VerdictBadge } from "@/components/verdict-badge";
@@ -52,7 +53,7 @@ export default async function ModelPage({ params }: Props) {
 
   return (
     <>
-      <div className="border-b border-line bg-surface-2/60">
+      <div className="border-b border-line">
         <div className="container-page space-y-4 py-8 sm:py-10">
           <nav aria-label="Posisi halaman" className="text-sm text-ink-3">
             <ol className="flex flex-wrap items-center gap-2">
@@ -71,7 +72,10 @@ export default async function ModelPage({ params }: Props) {
             {status ? <span className="tag">{status}</span> : null}
             <span>{model.variant_count === 1 ? "1 konfigurasi" : `${model.variant_count} konfigurasi`}</span>
           </p>
-          <CompareToggle id={model.id} name={model.name} />
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <SaveButton id={model.id} name={model.name} variant="text" />
+            <CompareToggle id={model.id} name={model.name} />
+          </div>
           {model.summary ? <p className="measure text-lg text-ink-2">{model.summary}</p> : null}
         </div>
       </div>
