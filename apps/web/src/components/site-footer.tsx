@@ -17,7 +17,7 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
       <div className="container-page py-14">
         <div className="flex flex-col gap-6 border-b border-line-strong pb-10 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
-            <Wordmark className="text-2xl font-semibold tracking-[-0.01em] text-ink" />
+            <Wordmark className="text-2xl font-bold tracking-[-0.03em] text-ink" />
             <p className="text-ink-2">{SITE.tagline}.</p>
           </div>
           <FooterCta />

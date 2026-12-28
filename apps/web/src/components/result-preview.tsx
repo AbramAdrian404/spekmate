@@ -1,11 +1,8 @@
-import { ArrowRight, CircleCheck } from "lucide-react";
-import { RamIcon as MemoryStick, StorageIcon as HardDrive, StoreIcon as Store } from "./icons/spek-icons";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { formatDate, formatRupiah, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL, priceFitLabel, sentenceCase } from "@/lib/labels";
 import type { ConditionFilter, Recommendation } from "@/lib/types";
-import { needVisual } from "@/lib/need-visuals";
-import { LaptopArt } from "./laptop-art";
 import { ModelPhoto } from "./model-photo";
 import { StatusBadge, VerdictBadge } from "./verdict-badge";
 
@@ -65,7 +62,7 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
                     <ModelPhoto image={item.image} fallbackAlt={item.model_name} className="aspect-[4/3] w-full" sizes="(min-width: 1024px) 24rem, 90vw" />
                   ) : (
                     <div aria-hidden="true" className="grid aspect-[4/3] place-items-center rounded-xl bg-surface-2">
-                      <LaptopArt tone={needVisual(item.need_fit[0]?.need_id ?? "").tone} className="w-3/5 max-w-[12rem]" />
+                      <span className="text-sm text-ink-3">Belum ada foto</span>
                     </div>
                   )}
                   <header className="space-y-1.5">
@@ -99,7 +96,6 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
 
                   <dl className="space-y-1.5 text-sm">
                     <div className="flex items-start gap-2">
-                      <MemoryStick aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
                       <div>
                         <dt className="sr-only">RAM</dt>
                         <dd>
@@ -108,7 +104,6 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
                       </div>
                     </div>
                     <div className="flex items-start gap-2">
-                      <HardDrive aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
                       <div>
                         <dt className="sr-only">Penyimpanan</dt>
                         <dd>
@@ -128,12 +123,10 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
                       <p className="mt-2">
                         {item.price_fit === "dalam_anggaran" ? (
                           <span className="badge badge-sm" data-tone="cocok">
-                            <CircleCheck aria-hidden="true" className="size-3.5" />
                             {priceFitLabel(item.price_fit)}
                           </span>
                         ) : (
                           <span className="badge badge-sm" data-tone="bisa">
-                            <Store aria-hidden="true" className="size-3.5" />
                             {priceFitLabel(item.price_fit)}
                           </span>
                         )}

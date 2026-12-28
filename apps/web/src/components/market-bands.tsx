@@ -35,13 +35,10 @@ export function MarketBands({ bands, caption }: { bands: PriceBand[]; caption: s
             <tr>
               <th scope="col">Harga</th>
               {needs.map((need) => {
-                const { Icon, tone } = needVisual(need.need_id);
+                const { tone } = needVisual(need.need_id);
                 return (
                   <th key={need.need_id} scope="col" className={`tone-${tone}`}>
-                    <span className="flex items-center gap-2">
-                      <Icon aria-hidden="true" className="size-5 shrink-0" />
-                      {need.short_name}
-                    </span>
+                    {need.short_name}
                   </th>
                 );
               })}

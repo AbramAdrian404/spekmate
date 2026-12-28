@@ -9,13 +9,11 @@ const groups: SpecGroup[] = [
   {
     id: "ram",
     title: "RAM",
-    icon: "ram",
     rows: [{ label: "RAM", value: "8 GB · DDR4", detail: "Bisa dinaikkan lewat slot sampai 32 GB." }],
   },
   {
     id: "layar",
     title: "Layar",
-    icon: "display",
     rows: [
       { label: "Jenis panel", value: null },
       { label: "Ukuran", value: "14 inci" },
@@ -24,7 +22,6 @@ const groups: SpecGroup[] = [
   {
     id: "cpu",
     title: "Prosesor",
-    icon: "cpu",
     rows: [{ label: "Prosesor", value: "Intel Core i5-8350U", tier: { value: 2, meaning: "Cukup untuk dokumen dan browsing." } }],
   },
 ];

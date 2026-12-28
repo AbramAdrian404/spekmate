@@ -1,4 +1,3 @@
-import { BrandsIcon as Store, CpuIcon as Cpu, LaptopIcon as Laptop, TagIcon as Tags } from "@/components/icons/spek-icons";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BrandGrid } from "@/components/brand-grid";
@@ -144,10 +143,10 @@ export default async function HomePage() {
           <div className="mx-auto mt-12 max-w-4xl text-left">
             <StatTiles
               stats={[
-                { label: "model", value: meta.counts.models, Icon: Laptop },
-                { label: "konfigurasi", value: meta.counts.variants, Icon: Cpu },
-                { label: "catatan harga", value: meta.counts.prices, Icon: Tags },
-                { label: "merek", value: brands.length, Icon: Store },
+                { label: "model", value: meta.counts.models },
+                { label: "konfigurasi", value: meta.counts.variants },
+                { label: "catatan harga", value: meta.counts.prices },
+                { label: "merek", value: brands.length },
               ]}
             />
           </div>

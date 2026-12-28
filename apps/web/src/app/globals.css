@@ -303,7 +303,7 @@
 
   /* Verdict badge ---------------------------------------------------- */
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-semibold leading-tight;
+    @apply inline-flex items-center gap-1.5 rounded-[0.9rem] border px-3 py-1 text-sm font-semibold leading-tight;
   }
   .badge-sm {
     @apply px-2.5 py-0.5 text-xs;
@@ -442,7 +442,7 @@
   /* Icons sit on a plain pale disc in the ink color. The tone is kept for the few places that still need to tell
      things apart by color, but never paints an icon: no tinted boxes, no colored outlines. */
   /* Icon tiles: a small glassy "jewel" in the tone of what it stands for. A soft gradient body, a light top edge and a
-     tinted shadow give it depth; the two-tone icon inside (spek-icons.tsx) takes the same tone. Without a .tone-*
+     tinted shadow give it depth; what is inside takes the same tone. Without a .tone-*
      parent it falls back to the site's blue. */
   .tone-chip {
     --tone-local: var(--tone, var(--blue));
@@ -803,7 +803,7 @@
      on hover they lift and their edge picks up the tone, when picked they fill with a wash of it. */
   .chip {
     --chip-tone: var(--tone, var(--accent));
-    @apply relative inline-flex min-h-12 cursor-pointer select-none items-center gap-2.5 rounded-full bg-surface py-1.5 pl-1.5 pr-5 font-medium text-ink;
+    @apply relative inline-flex min-h-12 cursor-pointer select-none items-center gap-2.5 rounded-full bg-surface px-5 py-1.5 font-medium text-ink;
     border: 1px solid var(--line-strong);
     box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 6px 16px -12px rgb(36 59 83 / 0.35);
     transition:
@@ -830,30 +830,6 @@
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
-  /* A small blue check pops onto the icon when the chip is picked. It sits on the icon, not beside the label,
-     so picking a chip never changes its width and the chips around it never jump. */
-  .chip-badge {
-    position: absolute;
-    right: -0.15rem;
-    bottom: -0.15rem;
-    display: grid;
-    place-items: center;
-    width: 1.05rem;
-    height: 1.05rem;
-    border-radius: 9999px;
-    background: var(--chip-tone, var(--accent));
-    color: var(--on-accent);
-    box-shadow: 0 0 0 2px var(--surface);
-    opacity: 0;
-    transform: scale(0.3);
-    transition:
-      opacity 160ms,
-      transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .chip-input:checked + .chip .chip-badge {
-    opacity: 1;
-    transform: scale(1);
-  }
 }
 
 /* ------------------------------------------------------------------ *
@@ -871,7 +847,7 @@
     align-items: center;
     gap: 0.45rem;
     min-height: 2.5rem;
-    padding: 0.35rem 0.95rem 0.35rem 0.6rem;
+    padding: 0.35rem 0.95rem;
     border-radius: 9999px;
     border: 1px solid var(--line-strong);
     background: color-mix(in srgb, var(--surface) 80%, transparent);

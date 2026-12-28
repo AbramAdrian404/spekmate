@@ -5,7 +5,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { AssessmentFlow } from "@/components/assessment-flow";
 import { ComponentGuide } from "@/components/component-guide";
-import { CpuIcon, DisplayIcon, GpuIcon, RamIcon, StorageIcon } from "@/components/icons/spek-icons";
 import { NeedLimits } from "@/components/need-limits";
 import { PageHeader } from "@/components/page-header";
 import { StatusRadar } from "@/components/status-radar";
@@ -36,16 +35,6 @@ const SECTIONS = [
   { id: "detail", label: "Detail teknis" },
 ] as const;
 
-/** The parts a criterion key stands for, as icons, for the first summary card. */
-const CRITERION_ICONS: Record<string, typeof CpuIcon> = {
-  cpu: CpuIcon,
-  gpu: GpuIcon,
-  ram: RamIcon,
-  storage: StorageIcon,
-  display: DisplayIcon,
-  refresh: DisplayIcon,
-};
-
 /** The whole method in three cards: what is checked, how each is marked, and what comes out. */
 function Summary({
   criteria,
@@ -67,18 +56,12 @@ function Summary({
         <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
           <h3 className="text-xl font-semibold">Cek {criteria.length} hal penting</h3>
           <p className="mt-1 text-ink-2">Spesifikasi tiap laptop dibandingkan dengan kebutuhanmu.</p>
-          <ul className="mt-5 grid grid-cols-3 gap-2">
-            {criteria.map(({ key, label }) => {
-              const Icon = CRITERION_ICONS[key] ?? CpuIcon;
-              return (
-                <li key={key} className="flex flex-col items-center gap-1.5 rounded-2xl bg-surface-2 p-2.5 text-center">
-                  <span className="tone-chip grid size-10 place-items-center rounded-xl">
-                    <Icon className="size-6" />
-                  </span>
-                  <span className="text-xs font-medium leading-tight text-ink-2">{label}</span>
-                </li>
-              );
-            })}
+          <ul className="mt-5 grid grid-cols-2 gap-2">
+            {criteria.map(({ key, label }) => (
+              <li key={key} className="rounded-xl bg-surface-2 px-3 py-2 text-sm font-medium text-ink-2">
+                {label}
+              </li>
+            ))}
           </ul>
         </div>
       </li>

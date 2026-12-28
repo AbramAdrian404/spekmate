@@ -1,4 +1,3 @@
-import { CalendarClock } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import { CONDITION_LABEL, salesStatusLabel, yesNo } from "@/lib/labels";
 import { buildSpecGroups } from "@/lib/specs";
@@ -100,8 +99,7 @@ export function VariantSection({ variant, model, history = [], estimate }: { var
           hint="Harga terbaru ada di tautan sumbernya."
         >
           <PriceList prices={variant.prices} />
-          <p className="flex items-center gap-2 text-sm text-ink-3">
-            <CalendarClock aria-hidden="true" className="size-4" />
+          <p className="text-sm text-ink-3">
             Catatan paling baru bertanggal{" "}
             {formatDate(
               variant.prices

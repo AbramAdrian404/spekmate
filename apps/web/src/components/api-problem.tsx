@@ -1,11 +1,10 @@
-import { RefreshCw, TriangleAlert } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import type { ApiError } from "@/lib/api";
 
 /** What visitors see when the data service cannot be reached. Technical detail stays in the server log. */
 export function ApiProblem({ error, retryHref }: { error: Pick<ApiError, "visitorMessage">; retryHref?: string }) {
   return (
     <div className="callout" data-tone="bad" role="alert">
-      <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
       <div className="space-y-2">
         <p className="font-semibold">Data belum bisa dimuat</p>
         <p>{error.visitorMessage}</p>

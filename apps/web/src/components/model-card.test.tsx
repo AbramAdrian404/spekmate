@@ -77,12 +77,12 @@ describe("ModelCard", () => {
   it("shows processor, RAM, storage and graphics from the configurations", () => {
     renderCard();
     expect(screen.getByText("Core i5-8350U +1")).toBeInTheDocument();
-    expect(screen.getByText("8–16 GB")).toBeInTheDocument();
-    expect(screen.getByText("256 GB–512 GB")).toBeInTheDocument();
+    expect(screen.getByText("RAM 8–16 GB")).toBeInTheDocument();
+    expect(screen.getByText("Penyimpanan 256 GB–512 GB")).toBeInTheDocument();
     expect(screen.getByText("Intel UHD Graphics 620")).toBeInTheDocument();
   });
 
-  it("leaves out a chip when the data for it is missing, rather than inventing one", () => {
+  it("leaves out a line when the data for it is missing, rather than inventing one", () => {
     renderCard({ highlights: { cpus: [], gpus: [], ram_gb: [], storage_gb: [] } });
     expect(screen.queryByText(/GB/)).toBeNull();
     expect(screen.queryByText(/GPU/)).toBeNull();
@@ -94,16 +94,16 @@ describe("ModelCard", () => {
     expect(screen.queryByText("Game berat")).toBeNull();
   });
 
-  it("draws the laptop illustration as decoration when there is no photo", () => {
+  it("says so when there is no photo, instead of drawing one", () => {
     const { container } = renderCard({ image: null });
-    expect(container.querySelector("svg[viewBox='0 0 240 150']")).not.toBeNull();
+    expect(screen.getByText("Belum ada foto")).toBeInTheDocument();
     expect(container.querySelector("img")).toBeNull();
   });
 
-  it("shows the photo instead of the illustration when there is one", () => {
+  it("shows the photo when there is one", () => {
     const { container } = renderCard({ image: { url: "/api/media/x.jpg", alt: "T480 dari depan", is_primary: true } });
     expect(container.querySelector("img")).toHaveAttribute("src", "/api/media/x.jpg");
-    expect(container.querySelector("svg[viewBox='0 0 240 150']")).toBeNull();
+    expect(screen.queryByText("Belum ada foto")).toBeNull();
   });
 
   it("copes with a model that has no year, status or summary", () => {

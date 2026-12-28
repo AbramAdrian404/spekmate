@@ -5,7 +5,6 @@ import { type ReactNode, useState } from "react";
 import { photoFrame } from "@/lib/photo-frame";
 import { isOptimisablePhoto } from "@/lib/photo-hosts";
 import type { ModelImage } from "@/lib/types";
-import { LaptopArt } from "./laptop-art";
 
 interface Props {
   image: ModelImage | null | undefined;
@@ -17,7 +16,7 @@ interface Props {
   sizes?: string;
   /** Draw the photo's own plate. Off when the photo sits on a plate its parent already draws. */
   plate?: boolean;
-  /** Shown when the photo cannot be loaded at all (the maker's server is down or blocks it). Defaults to the drawn laptop. */
+  /** Shown when the photo cannot be loaded at all (the maker's server is down or blocks it). Defaults to one short line. */
   fallback?: ReactNode;
 }
 
@@ -33,10 +32,10 @@ export function ModelPhoto({ image, fallbackAlt, className = "", priority = fals
   const [failed, setFailed] = useState(false);
   if (!image) return null;
   if (failed) {
-    // A broken photo would show its alt text over the card. The drawn laptop keeps the card whole instead.
+    // A broken photo would show its alt text over the card. One short line says it instead.
     return (
       <div className={`${plate ? "photo-plate rounded-xl" : ""} relative grid place-items-center overflow-hidden ${className}`}>
-        {fallback ?? <LaptopArt className="w-3/4 max-w-[15rem]" />}
+        {fallback ?? <span className="px-3 text-center text-sm text-ink-3">Foto belum bisa dimuat</span>}
       </div>
     );
   }

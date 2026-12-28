@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, CircleAlert, CircleCheck, Search } from "lucide-react";
-import { SearchIcon, SlidersIcon, TargetIcon, WalletIcon } from "./icons/spek-icons";
 import Form from "next/form";
 import { useId, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
@@ -23,10 +22,10 @@ interface ConsultFormProps {
 }
 
 const STEPS = [
-  { id: "kebutuhan", label: "Kebutuhan", Icon: TargetIcon },
-  { id: "anggaran", label: "Anggaran", Icon: WalletIcon },
-  { id: "preferensi", label: "Preferensi", Icon: SlidersIcon },
-  { id: "cari", label: "Cari", Icon: SearchIcon },
+  { id: "kebutuhan", label: "Kebutuhan" },
+  { id: "anggaran", label: "Anggaran" },
+  { id: "preferensi", label: "Preferensi" },
+  { id: "cari", label: "Cari" },
 ] as const;
 
 const LAST = STEPS.length - 1;
@@ -106,7 +105,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
       {ready ? (
         <nav aria-label="Langkah" className="border-b border-line bg-surface-2/60 px-4 py-4 sm:px-7">
           <ol className="flex items-center gap-2">
-            {STEPS.map(({ id, label, Icon }, index) => {
+            {STEPS.map(({ id, label }, index) => {
               const done = index < step && stepOk[index];
               const current = index === step;
               return (
@@ -126,7 +125,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                         current ? "border-accent bg-accent text-on-accent" : done ? "border-accent bg-accent-soft text-accent" : "border-line-strong bg-surface",
                       )}
                     >
-                      {done ? <CircleCheck aria-hidden="true" className="size-5" /> : <Icon aria-hidden="true" className="size-4" />}
+                      {done ? <CircleCheck aria-hidden="true" className="size-5" /> : <span aria-hidden="true" className="tabular">{index + 1}</span>}
                     </span>
                     <span className={cn(!current && "hidden sm:inline")}>{label}</span>
                   </button>
@@ -151,7 +150,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {needs.map((need) => {
-                const { Icon, tone } = needVisual(need.id);
+                const { tone } = needVisual(need.id);
                 return (
                   <div key={need.id} className={`tone-${tone} relative`}>
                     <input
@@ -167,13 +166,8 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                       }}
                     />
                     <label htmlFor={`need-${need.id}`} className="choice need-choice flex h-full flex-col gap-4 p-5">
-                      <span className="flex items-start justify-between gap-2">
-                        <span className="tone-chip flex size-14 shrink-0 items-center justify-center rounded-2xl">
-                          <Icon aria-hidden="true" className="size-8" />
-                        </span>
-                        <CircleCheck aria-hidden="true" className="choice-mark size-6 shrink-0 text-accent" />
-                      </span>
                       <span>
+                        <CircleCheck aria-hidden="true" className="choice-mark float-right ml-2 size-6 text-accent" />
                         <span className="block text-lg font-semibold text-ink">{need.name}</span>
                         {need.description ? <span className="mt-1 block text-sm leading-snug text-ink-2">{need.description}</span> : null}
                       </span>

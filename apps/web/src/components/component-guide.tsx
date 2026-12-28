@@ -1,10 +1,7 @@
 "use client";
 
 import { type ReactNode, useId, useState } from "react";
-import { needVisual } from "@/lib/need-visuals";
 import type { Methodology } from "@/lib/types";
-import { BatteryIcon, CpuIcon, DisplayIcon, GpuIcon, RamIcon, StorageIcon, WeightIcon } from "./icons/spek-icons";
-import type { IconComponent } from "@/lib/need-visuals";
 
 /**
  * "Kenali komponennya": one tab per part of a laptop, each told as an everyday comparison and a small picture, then
@@ -15,7 +12,6 @@ type Topic = {
   key: string;
   title: string;
   tone: string;
-  Icon: IconComponent;
   /** The part in one line, as an everyday comparison. */
   like: string;
   /** Why it matters, in two short sentences at most. */
@@ -30,7 +26,6 @@ const TOPICS: Topic[] = [
     key: "cpu",
     title: "Prosesor",
     tone: "blue",
-    Icon: CpuIcon,
     like: "Otaknya laptop. Seperti koki di dapur: makin cekatan, makin cepat semua masakan jadi.",
     why: "Menentukan seberapa cepat aplikasi terbuka dan seberapa lancar pekerjaan berat seperti ekspor video atau kompilasi kode.",
     Picture: CpuPicture,
@@ -40,7 +35,6 @@ const TOPICS: Topic[] = [
     key: "ram",
     title: "RAM",
     tone: "violet",
-    Icon: RamIcon,
     like: "Meja kerja. Makin luas mejanya, makin banyak buku yang bisa dibuka bersamaan tanpa harus disimpan dulu.",
     why: "Kalau RAM penuh, laptop mulai lambat saat banyak tab dan aplikasi terbuka.",
     Picture: RamPicture,
@@ -50,7 +44,6 @@ const TOPICS: Topic[] = [
     key: "storage",
     title: "Penyimpanan",
     tone: "amber",
-    Icon: StorageIcon,
     like: "Lemari. Kapasitasnya menentukan berapa banyak yang muat, jenisnya menentukan seberapa cepat barang diambil.",
     why: "SSD jauh lebih cepat daripada HDD: laptop menyala dan aplikasi terbuka lebih cepat.",
     Picture: StoragePicture,
@@ -60,7 +53,6 @@ const TOPICS: Topic[] = [
     key: "gpu",
     title: "Kartu grafis",
     tone: "coral",
-    Icon: GpuIcon,
     like: "Pelukis khusus gambar. Yang bawaan berbagi tenaga dengan prosesor, yang terpisah punya tenaga sendiri.",
     why: "Penting untuk game 3D dan render. Untuk mengetik dan browsing, grafis bawaan sudah cukup.",
     Picture: GpuPicture,
@@ -70,7 +62,6 @@ const TOPICS: Topic[] = [
     key: "display",
     title: "Layar",
     tone: "mint",
-    Icon: DisplayIcon,
     like: "Jendela untuk melihat pekerjaan. Jenis panel menentukan warna dan sudut pandang, refresh rate menentukan kehalusan gerak.",
     why: "Panel yang lebih baik membuat warna lebih akurat. Refresh rate tinggi membuat gerakan di game terasa lebih mulus.",
     Picture: DisplayPicture,
@@ -80,7 +71,6 @@ const TOPICS: Topic[] = [
     key: "lainnya",
     title: "Baterai & bobot",
     tone: "blue",
-    Icon: BatteryIcon,
     like: "Bekal dan beban di tas. Penting kalau laptopnya sering dibawa.",
     why: "Bobot, kapasitas baterai, dan ukuran layar dinilai terpisah dari kebutuhan. Centang \"Sering dibawa\" di Temukan laptop supaya ikut menentukan urutan.",
     Picture: CarryPicture,
@@ -120,7 +110,6 @@ export function ComponentGuide({ needs }: { needs: Methodology["needs"] }) {
                 }
               }}
             >
-              <item.Icon aria-hidden="true" className="size-5" />
               {item.title}
             </button>
           );
@@ -135,9 +124,6 @@ export function ComponentGuide({ needs }: { needs: Methodology["needs"] }) {
         className={`tone-${topic.tone} guide-panel step-in mt-5 grid gap-6 rounded-[1.75rem] p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10`}
       >
         <div className="space-y-4">
-          <span className="tone-chip grid size-16 place-items-center rounded-[1.15rem]">
-            <topic.Icon className="size-9" />
-          </span>
           <h3 className="text-2xl font-semibold">{topic.title}</h3>
           <p className="text-lg text-ink">{topic.like}</p>
           <p className="text-ink-2">{topic.why}</p>
@@ -164,13 +150,9 @@ function Limits({ needs, keys }: { needs: Methodology["needs"]; keys: string[] }
             <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface text-sm">
               {needs.map(({ need, criteria }) => {
                 const criterion = criteria.find((item) => item.key === key);
-                const { Icon, tone } = needVisual(need.id);
                 return (
                   <li key={need.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5">
-                    <span className={`tone-${tone} flex min-w-0 items-center gap-2 text-ink`}>
-                      <Icon aria-hidden="true" className="size-5 shrink-0" />
-                      <span className="truncate">{need.short_name}</span>
-                    </span>
+                    <span className="truncate text-ink">{need.short_name}</span>
                     {criterion?.assessed ? (
                       <span className="text-right text-ink-2">
                         <span className="sr-only">minimal </span>
@@ -277,7 +259,7 @@ function GpuPicture() {
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-surface p-4">
           <div className="relative grid size-20 place-items-center rounded-2xl bg-surface-2">
-            <CpuIcon className="size-10" />
+            <span className="text-sm font-semibold text-ink">CPU</span>
             <span className="absolute -bottom-1 -right-1 rounded-full bg-surface px-2 py-0.5 text-[0.65rem] font-semibold text-ink-2 ring-1 ring-line">+ grafis</span>
           </div>
           <span className="text-sm font-semibold text-ink">Bawaan</span>
@@ -286,10 +268,10 @@ function GpuPicture() {
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-surface p-4">
           <div className="flex items-center gap-1.5">
             <span className="grid size-12 place-items-center rounded-xl bg-surface-2">
-              <CpuIcon className="size-7" />
+              <span className="text-xs font-semibold text-ink">CPU</span>
             </span>
             <span className="tone-chip grid size-14 place-items-center rounded-xl">
-              <GpuIcon className="size-8" />
+              <span className="text-sm font-semibold">GPU</span>
             </span>
           </div>
           <span className="text-sm font-semibold text-ink">Terpisah</span>
@@ -325,13 +307,13 @@ function CarryPicture() {
     <figure className="w-full max-w-sm">
       <div className="flex items-center justify-center gap-6">
         <span className="tone-chip grid size-24 place-items-center rounded-3xl">
-          <BatteryIcon className="size-14" />
+          <span className="text-3xl font-semibold">Wh</span>
         </span>
         <span className="tone-chip grid size-24 place-items-center rounded-3xl">
-          <WeightIcon className="size-14" />
+          <span className="text-3xl font-semibold">kg</span>
         </span>
       </div>
-      <Caption>Belum ikut dinilai. Lihat bagian Yang belum kami nilai di bawah.</Caption>
+      <Caption>Baterai dalam Wh, bobot dalam kg. Belum ikut dinilai. Lihat bagian Yang belum kami nilai di bawah.</Caption>
     </figure>
   );
 }

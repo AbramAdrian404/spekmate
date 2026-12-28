@@ -1,4 +1,3 @@
-import { SearchX } from "lucide-react";
 import Link from "next/link";
 import { ApiProblem } from "@/components/api-problem";
 import { ComparisonPanel } from "@/components/comparison-panel";
@@ -58,7 +57,6 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
 
       {count === 0 ? (
         <div className="callout" data-tone="info" role="status">
-          <SearchX aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
           <div className="space-y-1">
             <p className="font-semibold">Tidak ada laptop di database kami yang memenuhi semua syarat.</p>
             <p>

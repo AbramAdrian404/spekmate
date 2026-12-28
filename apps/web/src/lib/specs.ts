@@ -6,8 +6,6 @@ import { formatNumber, formatStorage } from "./format";
 import { sentenceCase, storageTypeLabel, yesNo } from "./labels";
 import type { ModelDetail, Variant } from "./types";
 
-export type SpecIcon = "cpu" | "gpu" | "ram" | "storage" | "display" | "battery" | "connect" | "system" | "identity";
-
 export interface SpecRow {
   label: string;
   /** null = not known. Rows marked `important` are still shown then, as "Belum diketahui". */
@@ -20,7 +18,6 @@ export interface SpecRow {
 export interface SpecGroup {
   id: string;
   title: string;
-  icon: SpecIcon;
   rows: SpecRow[];
 }
 
@@ -65,7 +62,6 @@ export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "scr
     {
       id: "cpu",
       title: "Prosesor",
-      icon: "cpu",
       rows: [
         {
           label: "Prosesor",
@@ -84,7 +80,6 @@ export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "scr
     {
       id: "gpu",
       title: "Grafis",
-      icon: "gpu",
       rows: [
         {
           label: "Grafis",
@@ -99,7 +94,6 @@ export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "scr
     {
       id: "ram",
       title: "RAM",
-      icon: "ram",
       rows: [
         {
           label: "RAM",
@@ -112,7 +106,6 @@ export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "scr
     {
       id: "storage",
       title: "Penyimpanan",
-      icon: "storage",
       rows: [
         {
           label: "Penyimpanan",
@@ -126,7 +119,6 @@ export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "scr
     {
       id: "display",
       title: "Layar",
-      icon: "display",
       rows: [
         { label: "Jenis panel", value: display.panel ?? null, detail: display.panel_note, important: true },
         { label: "Ukuran", value: model && present(model.screen_inches) ? `${formatNumber(model.screen_inches)} inci` : null },
@@ -138,7 +130,6 @@ export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "scr
     {
       id: "battery",
       title: "Baterai dan bodi",
-      icon: "battery",
       rows: [
         {
           label: "Baterai",
@@ -153,7 +144,6 @@ export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "scr
     {
       id: "connect",
       title: "Port dan konektivitas",
-      icon: "connect",
       rows: [
         { label: "Port", value: ports.value, detail: ports.missing ? `Tidak ada: ${ports.missing}.` : null },
         { label: "Wi-Fi", value: specs.wifi ?? null },
@@ -166,7 +156,6 @@ export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "scr
     {
       id: "system",
       title: "Sistem dan garansi",
-      icon: "system",
       rows: [
         { label: "Sistem operasi", value: join([specs.os, specs.os_edition], " ") },
         { label: "Microsoft Office", value: specs.office ?? null },
@@ -183,7 +172,6 @@ export function buildSpecGroups(variant: Variant, model?: Pick<ModelDetail, "scr
     {
       id: "identity",
       title: "Identitas produk",
-      icon: "identity",
       rows: [
         { label: "Kode produk", value: variant.code ?? null },
         { label: "Tahun", value: present(variant.year) ? String(variant.year) : null },

@@ -1,11 +1,8 @@
-import { ArrowRight, CircleCheck } from "lucide-react";
-import { StoreIcon as Store } from "./icons/spek-icons";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { formatDate, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL, priceFitLabel } from "@/lib/labels";
 import type { Recommendation } from "@/lib/types";
-import { needVisual } from "@/lib/need-visuals";
-import { LaptopArt } from "./laptop-art";
 import { ModelPhoto } from "./model-photo";
 import { CriteriaGlance } from "./criteria-glance";
 import { PortabilityFacts } from "./portability-facts";
@@ -32,7 +29,7 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
             <ModelPhoto image={item.image} fallbackAlt={item.model_name} className="h-36 w-52 max-w-full" sizes="13rem" />
           ) : (
             <div aria-hidden="true" className="grid h-36 w-52 max-w-full place-items-center overflow-hidden rounded-xl bg-surface-2">
-              <LaptopArt tone={needVisual(item.need_fit[0]?.need_id ?? "").tone} className="w-40" />
+              <span className="text-sm text-ink-3">Belum ada foto</span>
             </div>
           )}
           <header>
@@ -71,11 +68,10 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
 
           <section aria-label="Alasan urutan" className="space-y-1.5">
             <p className="text-sm font-semibold text-ink">Kenapa di urutan ini</p>
-            <ul className="space-y-1">
+            <ul className="list-disc space-y-1 pl-5 marker:text-ink-3">
               {item.why.map((line) => (
-                <li key={line} className="flex gap-2 text-[0.95rem] text-ink-2">
-                  <CircleCheck aria-hidden="true" className="mt-1 size-4 shrink-0 text-ink-3" />
-                  <span>{line}</span>
+                <li key={line} className="text-[0.95rem] text-ink-2">
+                  {line}
                 </li>
               ))}
             </ul>
@@ -99,12 +95,10 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
             <p className="mt-3">
               {item.price_fit === "dalam_anggaran" ? (
                 <span className="badge badge-sm" data-tone="cocok">
-                  <CircleCheck aria-hidden="true" className="size-3.5" />
                   {priceFitLabel(item.price_fit)}
                 </span>
               ) : (
                 <span className="badge badge-sm" data-tone="bisa">
-                  <Store aria-hidden="true" className="size-3.5" />
                   {priceFitLabel(item.price_fit)}
                 </span>
               )}

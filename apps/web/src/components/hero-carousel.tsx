@@ -54,7 +54,7 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
       {count > 1 ? (
         <div role="group" aria-label="Pilih kebutuhan" className="mt-12 flex flex-wrap justify-center gap-2 lg:-mx-16">
           {slides.map((slide, i) => {
-            const { Icon, tone } = needVisual(slide.need.id);
+            const { tone } = needVisual(slide.need.id);
             const selected = i === index;
             return (
               <button
@@ -65,7 +65,6 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
                 data-selected={selected}
                 onClick={() => go(i, i >= index ? 1 : -1)}
               >
-                <Icon aria-hidden="true" className="size-5" />
                 {slide.need.short_name}
               </button>
             );

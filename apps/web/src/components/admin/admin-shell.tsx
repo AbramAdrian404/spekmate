@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { logoutAction } from "@/app/admin/actions";
-import { Logo } from "@/components/logo";
 
 interface NavItem {
   href: string;
@@ -29,10 +28,9 @@ export function isActive(item: Pick<NavItem, "href" | "match">, pathname: string
   return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
 
-function Brand({ logoId }: { logoId: string }) {
+function Brand() {
   return (
     <Link href="/admin" className="flex items-center gap-2 text-ink no-underline">
-      <Logo className="size-8" gradientId={logoId} />
       <span className="text-base font-semibold">
         SpekMate <span className="font-normal text-ink-3">Admin</span>
       </span>
@@ -40,11 +38,11 @@ function Brand({ logoId }: { logoId: string }) {
   );
 }
 
-function Nav({ pathname, email, logoId }: { pathname: string; email: string; logoId: string }) {
+function Nav({ pathname, email }: { pathname: string; email: string }) {
   return (
     <div className="flex h-full flex-col">
       <div className="px-4 py-5">
-        <Brand logoId={logoId} />
+        <Brand />
       </div>
       <nav aria-label="Menu admin" className="flex-1 space-y-1 overflow-y-auto px-3">
         {ADMIN_NAV.map((item) => (
@@ -109,11 +107,11 @@ export function AdminShell({ email, children }: { email: string; children: React
   return (
     <div className="admin-page min-h-dvh lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-dvh border-r border-line bg-surface lg:block">
-        <Nav pathname={pathname} email={email} logoId="logo-sidebar" />
+        <Nav pathname={pathname} email={email} />
       </aside>
 
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-surface px-4 lg:hidden">
-        <Brand logoId="logo-bar" />
+        <Brand />
         <button
           ref={toggle}
           type="button"
@@ -137,7 +135,7 @@ export function AdminShell({ email, children }: { email: string; children: React
             <button type="button" aria-label="Tutup menu" className="absolute right-2 top-3 rounded-md p-2 text-ink-2 hover:bg-surface-2" onClick={() => setOpen(false)}>
               <X aria-hidden="true" className="size-5" />
             </button>
-            <Nav pathname={pathname} email={email} logoId="logo-drawer" />
+            <Nav pathname={pathname} email={email} />
           </div>
         </div>
       ) : null}

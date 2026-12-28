@@ -1,32 +1,23 @@
-import type { IconComponent } from "@/lib/need-visuals";
-import { DataIcon as Database, GaugeIcon as Gauge, PodiumIcon as ListOrdered, RulerIcon as Ruler, ScaleIcon as Scale } from "./icons/spek-icons";
-
 interface Step {
   title: string;
   detail: string;
-  Icon: IconComponent;
 }
 
 /** The scoring pipeline as five connected steps. The counts come from the rules themselves, not from copy. */
 export function AssessmentFlow({ criteria, statuses, verdicts }: { criteria: number; statuses: number; verdicts: number }) {
   const steps: Step[] = [
-    { title: "Data laptop", detail: "Spesifikasi tiap konfigurasi dan harga bertanggal", Icon: Database },
-    { title: "Batas kebutuhan", detail: `${criteria} hal dibandingkan dengan batas minimal dan nyaman`, Icon: Ruler },
-    { title: "Status kriteria", detail: `${statuses} kemungkinan, dari Nyaman sampai Belum ada data`, Icon: Gauge },
-    { title: "Penilaian akhir", detail: `${verdicts} hasil, dicek berurutan`, Icon: Scale },
-    { title: "Urutan", detail: "Yang paling pas tampil di atas", Icon: ListOrdered },
+    { title: "Data laptop", detail: "Spesifikasi tiap konfigurasi dan harga bertanggal" },
+    { title: "Batas kebutuhan", detail: `${criteria} hal dibandingkan dengan batas minimal dan nyaman` },
+    { title: "Status kriteria", detail: `${statuses} kemungkinan, dari Nyaman sampai Belum ada data` },
+    { title: "Penilaian akhir", detail: `${verdicts} hasil, dicek berurutan` },
+    { title: "Urutan", detail: "Yang paling pas tampil di atas" },
   ];
   return (
     <ol className="grid gap-3 md:grid-cols-5">
-      {steps.map(({ title, detail, Icon }, index) => (
+      {steps.map(({ title, detail }, index) => (
         <li key={title} className="relative flex gap-4 rounded-3xl border border-line bg-surface p-5 md:flex-col md:gap-3">
-          <span className="flex items-center gap-3 md:justify-between">
-            <span className="tone-chip grid size-12 shrink-0 place-items-center rounded-2xl">
-              <Icon aria-hidden="true" className="size-6" />
-            </span>
-            <span aria-hidden="true" className="hidden text-sm font-semibold text-ink-3 tabular md:block">
-              {index + 1}
-            </span>
+          <span aria-hidden="true" className="w-4 shrink-0 text-lg font-semibold text-accent tabular">
+            {index + 1}
           </span>
           <span>
             <span className="block text-lg font-semibold text-ink">{title}</span>

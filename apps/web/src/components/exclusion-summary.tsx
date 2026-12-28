@@ -1,4 +1,3 @@
-import { ListFilter } from "lucide-react";
 import { summarizeExclusions } from "@/lib/consult";
 import type { RecommendationResponse } from "@/lib/types";
 
@@ -10,7 +9,6 @@ export function ExclusionSummary({ response }: { response: RecommendationRespons
   return (
     <details className="card group p-5 open:pb-6" open={response.results.length === 0}>
       <summary className="flex min-h-11 items-center gap-2.5 font-semibold text-ink">
-        <ListFilter aria-hidden="true" className="size-5 text-accent" />
         Kenapa tidak semua laptop muncul?
       </summary>
       <div className="mt-3 space-y-3 text-[0.95rem] text-ink-2">

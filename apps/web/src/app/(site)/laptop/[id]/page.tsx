@@ -1,4 +1,3 @@
-import { TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -100,7 +99,6 @@ export default async function ModelPage({ params }: Props) {
           <ShopLinks model={model} className="lg:hidden" />
           {model.watch_out ? (
             <aside className="callout" data-tone="warn" aria-label="Yang perlu diperhatikan">
-              <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
               <div className="space-y-1">
                 <p className="font-semibold">Perlu diperhatikan</p>
                 <p>{model.watch_out}</p>

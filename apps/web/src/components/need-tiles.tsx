@@ -13,18 +13,14 @@ export function NeedTiles({ needs, coverage }: { needs: NeedInfo[]; coverage: { 
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {needs.map((need) => {
-        const { Icon, tone } = needVisual(need.id);
+        const { tone } = needVisual(need.id);
         const entry = coverage.find((item) => item.needId === need.id);
         const share = entry && entry.total > 0 ? entry.count / entry.total : 0;
         return (
           <li key={need.id} className={`tone-${tone}`}>
             <Link href={`/laptop?kebutuhan=${encodeURIComponent(need.id)}`} className="need-tile group flex h-full flex-col gap-6 rounded-[1.75rem] p-6 text-ink no-underline">
-              <span className="flex items-start justify-between">
-                <span className="tone-chip grid size-16 place-items-center rounded-[1.15rem] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                  <Icon className="size-9" />
-                </span>
                 {entry ? (
-                  <span className="relative grid size-16 place-items-center" aria-hidden="true">
+                  <span className="relative -ml-1 grid size-16 place-items-center" aria-hidden="true">
                     <svg viewBox="0 0 64 64" className="absolute inset-0 -rotate-90">
                       <circle cx="32" cy="32" r="26" fill="none" stroke="var(--surface-2)" strokeWidth="6" />
                       <circle
@@ -42,7 +38,6 @@ export function NeedTiles({ needs, coverage }: { needs: NeedInfo[]; coverage: { 
                     <span className="font-display text-lg font-semibold tabular text-ink">{entry.count}</span>
                   </span>
                 ) : null}
-              </span>
               <span className="flex-1">
                 <span className="block text-lg font-semibold leading-snug">{need.short_name}</span>
                 {entry ? (

@@ -1,15 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SpekMate">
-  <defs>
-    <linearGradient id="g" x1="8" y1="0" x2="56" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5a78ee"/>
-      <stop offset="1" stop-color="#2a3fb5"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="18" fill="url(#g)"/>
-  <rect x="12" y="13" width="40" height="28" rx="5.5" fill="#fff"/>
-  <rect x="18.5" y="29" width="7" height="6.5" rx="2" fill="#40c59b"/>
-  <rect x="28.5" y="23.5" width="7" height="12" rx="2" fill="#f7c041"/>
-  <rect x="38.5" y="18" width="7" height="17.5" rx="2" fill="#f37d65"/>
-  <rect x="7" y="45.5" width="50" height="6" rx="3" fill="#fff"/>
-  <rect x="26" y="45.5" width="12" height="2.2" rx="1.1" fill="#3750cc" opacity=".55"/>
+  <rect width="64" height="64" rx="12" fill="#3a59db"/>
+  <path fill="#fff" d="M32.3 51Q27.8 51 24.4 49.6Q21.1 48.2 19.2 45.5Q17.3 42.7 17.2 38.6H25.1Q25.3 40.5 26.2 41.7Q27.1 42.9 28.7 43.5Q30.2 44.2 32.2 44.2Q34.2 44.2 35.6 43.6Q37 43.1 37.7 42.1Q38.5 41.1 38.5 39.8Q38.5 38.7 37.8 37.9Q37.1 37.1 35.7 36.5Q34.4 35.9 32.3 35.4L28.4 34.4Q23.6 33.3 20.9 30.9Q18.2 28.4 18.2 24.3Q18.2 20.9 20 18.4Q21.9 15.8 25.1 14.4Q28.3 13 32.4 13Q36.6 13 39.7 14.4Q42.8 15.9 44.5 18.4Q46.2 20.9 46.3 24.3H38.4Q38.2 22.2 36.6 21Q35.1 19.8 32.3 19.8Q30.5 19.8 29.2 20.3Q27.9 20.8 27.3 21.7Q26.6 22.6 26.6 23.8Q26.6 25 27.4 25.8Q28.1 26.7 29.4 27.2Q30.7 27.8 32.3 28.1L35.6 28.9Q38.1 29.5 40.1 30.4Q42.2 31.4 43.7 32.7Q45.2 34 46 35.8Q46.8 37.6 46.8 39.9Q46.8 43.3 45 45.8Q43.3 48.3 40.1 49.6Q36.9 51 32.3 51Z"/>
 </svg>

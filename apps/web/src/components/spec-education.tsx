@@ -1,6 +1,4 @@
-import { ChevronDown, Info, TriangleAlert } from "lucide-react";
-import type { IconComponent } from "@/lib/need-visuals";
-import { CpuIcon as Cpu, GpuIcon as Microchip, RamIcon as MemoryStick, StorageIcon as HardDrive, SystemIcon as AppWindow } from "./icons/spek-icons";
+import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { ComparisonScale } from "./comparison-scale";
 import type { NeedTone } from "@/lib/need-visuals";
@@ -26,7 +24,7 @@ export function SpecEducation() {
       </div>
 
       <div className="space-y-3">
-        <Topic id="ram" tone="blue" Icon={MemoryStick} title="RAM" teaser="Kenapa laptop bisa lemot kalau buka banyak aplikasi">
+        <Topic id="ram" title="RAM" teaser="Kenapa laptop bisa lemot kalau buka banyak aplikasi">
           <p>
             RAM menyimpan data dari aplikasi yang <strong className="text-ink">sedang aktif dipakai</strong>, supaya prosesor
             dapat mengambilnya dengan cepat. Semakin banyak aplikasi dan tab yang terbuka bersamaan, semakin banyak RAM yang
@@ -46,7 +44,7 @@ export function SpecEducation() {
           </Caveat>
         </Topic>
 
-        <Topic id="storage" tone="violet" Icon={HardDrive} title="Penyimpanan (storage)" teaser="SSD, HDD, dan beda 256 GB / 512 GB / 1 TB">
+        <Topic id="storage" title="Penyimpanan (storage)" teaser="SSD, HDD, dan beda 256 GB / 512 GB / 1 TB">
           <p>
             RAM ibarat <strong className="text-ink">meja kerja</strong>: tempat meletakkan apa yang sedang dipakai, cepat
             dijangkau, tetapi dikosongkan setiap laptop dimatikan. Penyimpanan ibarat <strong className="text-ink">lemari arsip</strong>:
@@ -71,7 +69,7 @@ export function SpecEducation() {
           </Caveat>
         </Topic>
 
-        <Topic id="os" tone="mint" Icon={AppWindow} title="Sistem operasi: Windows" teaser="Beda Windows 11 Home dan Pro, dan mengapa bukan soal performa">
+        <Topic id="os" title="Sistem operasi: Windows" teaser="Beda Windows 11 Home dan Pro, dan mengapa bukan soal performa">
           <p>
             Sistem operasi adalah penghubung antara perangkat keras laptop dan aplikasi yang dipakai. Sistem operasi mengatur
             file, koneksi internet, dan tampilan, serta menjalankan semua perangkat lunak. Windows adalah sistem operasi yang
@@ -96,7 +94,7 @@ export function SpecEducation() {
           </Caveat>
         </Topic>
 
-        <Topic id="intel" tone="amber" Icon={Cpu} title="Intel Core dan Core Ultra" teaser="i3, i5, i7, i9, dan apa bedanya dengan Core Ultra">
+        <Topic id="intel" title="Intel Core dan Core Ultra" teaser="i3, i5, i7, i9, dan apa bedanya dengan Core Ultra">
           <ComparisonScale
             tone="amber"
             steps={[
@@ -120,7 +118,7 @@ export function SpecEducation() {
           </Caveat>
         </Topic>
 
-        <Topic id="amd" tone="coral" Icon={Microchip} title="AMD Ryzen" teaser="Ryzen 3-9, arti U/HS/HX, dan Intel vs AMD">
+        <Topic id="amd" title="AMD Ryzen" teaser="Ryzen 3-9, arti U/HS/HX, dan Intel vs AMD">
           <ComparisonScale
             tone="coral"
             steps={[
@@ -164,15 +162,11 @@ export function SpecEducation() {
 
 function Topic({
   id,
-  tone,
-  Icon,
   title,
   teaser,
   children,
 }: {
   id: string;
-  tone: NeedTone;
-  Icon: IconComponent;
   title: string;
   teaser: string;
   children: ReactNode;
@@ -180,9 +174,6 @@ function Topic({
   return (
     <details id={`edukasi-${id}`} className="group scroll-mt-24 rounded-xl border border-line bg-surface">
       <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-surface-2">
-        <span className={`tone-${tone} tone-chip flex size-12 shrink-0 items-center justify-center rounded-2xl transition-transform group-open:rotate-[-6deg]`}>
-          <Icon aria-hidden="true" className="size-7" />
-        </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-ink">{title}</span>
           <span className="block truncate text-sm text-ink-2">{teaser}</span>
@@ -220,10 +211,8 @@ function ExampleUser({ name, need }: { name: string; need: string }) {
 }
 
 function Caveat({ tone = "info", children }: { tone?: "info" | "warn"; children: ReactNode }) {
-  const Icon = tone === "warn" ? TriangleAlert : Info;
   return (
     <p className="callout text-sm" data-tone={tone}>
-      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
       <span>{children}</span>
     </p>
   );

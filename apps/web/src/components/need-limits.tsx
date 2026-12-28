@@ -2,7 +2,6 @@
 
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
-import { needVisual } from "@/lib/need-visuals";
 import type { Methodology } from "@/lib/types";
 import { LimitBar } from "./limit-bar";
 import { LinkifiedText } from "./linkified-text";
@@ -23,7 +22,6 @@ export function NeedLimits({ needs }: { needs: Methodology["needs"] }) {
     <div>
       <div role="tablist" aria-label="Kebutuhan" className="flex flex-wrap gap-2">
         {needs.map(({ need }, index) => {
-          const { Icon } = needVisual(need.id);
           const on = index === active;
           return (
             <button
@@ -44,7 +42,6 @@ export function NeedLimits({ needs }: { needs: Methodology["needs"] }) {
                 on ? "border-accent bg-accent text-on-accent" : "border-line-strong bg-surface text-ink-2 hover:border-ink-3",
               )}
             >
-              <Icon aria-hidden="true" className="size-4" />
               {need.short_name}
             </button>
           );

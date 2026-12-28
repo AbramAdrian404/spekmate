@@ -15,7 +15,6 @@ import {
 } from "@/lib/catalog-browse";
 import { cn } from "@/lib/cn";
 import { formatRupiah } from "@/lib/format";
-import { needVisual } from "@/lib/need-visuals";
 import type { ModelSummary, NeedInfo } from "@/lib/types";
 import { ModelCard } from "./model-card";
 
@@ -77,15 +76,11 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
   const filters = (
     <div className="space-y-6">
       <Group label="Cocok untuk">
-        {needs.map((need) => {
-          const { Icon } = needVisual(need.id);
-          return (
-            <Chip key={need.id} on={state.need === need.id} onClick={() => set({ need: state.need === need.id ? "" : need.id })}>
-              <Icon aria-hidden="true" className="size-4" />
-              {need.short_name}
-            </Chip>
-          );
-        })}
+        {needs.map((need) => (
+          <Chip key={need.id} on={state.need === need.id} onClick={() => set({ need: state.need === need.id ? "" : need.id })}>
+            {need.short_name}
+          </Chip>
+        ))}
       </Group>
 
       {price ? (

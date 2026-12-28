@@ -1,17 +1,13 @@
 import { ArrowRight } from "lucide-react";
-import { CpuIcon as Cpu, DisplayIcon as ScreenIcon, GpuIcon as MonitorPlay, RamIcon as MemoryStick, StorageIcon as HardDrive } from "./icons/spek-icons";
 import Link from "next/link";
 import { shortGpu } from "@/lib/gpu-name";
 import { highlightsOf, modelLowPrice } from "@/lib/catalog-browse";
 import { formatNumber, formatRupiahCompact, formatStorage } from "@/lib/format";
 import { CONDITION_LABEL, salesStatusLabel } from "@/lib/labels";
-import { needVisual } from "@/lib/need-visuals";
 import type { ModelSummary, Verdict } from "@/lib/types";
 import { CompareToggle } from "./compare-toggle";
-import { LaptopArt } from "./laptop-art";
 import { ModelPhoto } from "./model-photo";
 import { SaveButton } from "./save-button";
-import { SpecChip } from "./spec-chip";
 
 const GROUP_ORDER: Verdict[] = ["cocok", "bisa_dengan_catatan", "data_belum_lengkap", "kurang_cocok"];
 
@@ -58,7 +54,7 @@ export function ModelCard({ model }: { model: ModelSummary }) {
             </span>
           ) : (
             <span className="grid size-full place-items-center p-6">
-              <LaptopArt tone={needVisual(lead?.need_id ?? "").tone} className="product-art w-4/5 max-w-[15rem]" />
+              <span className="text-sm text-ink-3">Belum ada foto</span>
             </span>
           )}
           <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
@@ -97,23 +93,24 @@ export function ModelCard({ model }: { model: ModelSummary }) {
             )}
           </p>
 
-          <div className="flex flex-wrap gap-1.5">
+          {/* Written out, one line per part: what it runs on, what it holds, how big it is. */}
+          <div className="space-y-0.5 text-sm text-ink-2">
             {cpus[0] ? (
-              <SpecChip Icon={Cpu} title={cpus.map((cpu) => cpu.name).join(", ")}>
+              <p title={cpus.map((cpu) => cpu.name).join(", ")}>
                 {shortCpu(cpus[0].name)}
                 {cpus.length > 1 ? ` +${cpus.length - 1}` : ""}
-              </SpecChip>
-            ) : null}
-            {ram_gb.length ? <SpecChip Icon={MemoryStick}>{sizeSpread(ram_gb)}</SpecChip> : null}
-            {storage ? <SpecChip Icon={HardDrive}>{storage}</SpecChip> : null}
-            {screen_inches || weight_kg ? (
-              <SpecChip Icon={ScreenIcon}>{[screen_inches ? `${formatNumber(screen_inches)} inci` : null, weight_kg ? `${formatNumber(weight_kg)} kg` : null].filter(Boolean).join(", ")}</SpecChip>
+              </p>
             ) : null}
             {topGpu ? (
-              <SpecChip Icon={MonitorPlay} title={gpus.map((gpu) => gpu.name).join(", ")}>
+              <p title={gpus.map((gpu) => gpu.name).join(", ")}>
                 {shortGpu(topGpu.name)}
                 {gpus.length > 1 ? ` +${gpus.length - 1}` : ""}
-              </SpecChip>
+              </p>
+            ) : null}
+            {ram_gb.length ? <p>RAM {sizeSpread(ram_gb)}</p> : null}
+            {storage ? <p>Penyimpanan {storage}</p> : null}
+            {screen_inches || weight_kg ? (
+              <p>{[screen_inches ? `${formatNumber(screen_inches)} inci` : null, weight_kg ? `${formatNumber(weight_kg)} kg` : null].filter(Boolean).join(", ")}</p>
             ) : null}
           </div>
 
@@ -121,16 +118,12 @@ export function ModelCard({ model }: { model: ModelSummary }) {
           <CompareToggle id={model.id} name={model.name} className="relative z-10 mt-auto" />
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            {suits.slice(0, 2).map((entry) => {
-              const { Icon } = needVisual(entry.need_id);
-              return (
-                <span key={entry.need_id} className="badge badge-sm" data-tone="cocok" data-verdict="cocok">
-                  <Icon aria-hidden="true" className="size-3.5 shrink-0" />
-                  <span className="sr-only">Cocok untuk </span>
-                  {entry.short_name}
-                </span>
-              );
-            })}
+            {suits.slice(0, 2).map((entry) => (
+              <span key={entry.need_id} className="badge badge-sm" data-tone="cocok" data-verdict="cocok">
+                <span className="sr-only">Cocok untuk </span>
+                {entry.short_name}
+              </span>
+            ))}
             {suits.length === 0 && lead ? <span className="text-sm text-ink-2">{lead.verdict_label}: {lead.short_name}</span> : null}
             <ArrowRight aria-hidden="true" className="ml-auto size-5 text-ink-3 transition-transform group-hover:translate-x-1 group-hover:text-accent" />
           </div>

@@ -1,4 +1,3 @@
-import { CalendarIcon as CalendarCheck, ChecklistIcon as ListChecks, RamIcon as MemoryStick, StorageIcon as HardDrive, TagIcon as Tag } from "./icons/spek-icons";
 import type { CSSProperties } from "react";
 import { formatDate, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
 import { CONDITION_LABEL } from "@/lib/labels";
@@ -46,7 +45,6 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
           {price && featured ? (
             <>
               <p className="flex items-center gap-1.5 text-[0.7rem] font-semibold text-ink-3 sm:text-xs">
-                <Tag className="size-3.5 text-accent" />
                 Harga acuan · {CONDITION_LABEL[featured.condition].toLowerCase()}
               </p>
               <p className="mt-0.5 font-display text-xl font-semibold tabular text-ink sm:text-2xl">{formatRupiahCompact(price.reference)}</p>
@@ -55,14 +53,12 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
               </p>
               {checked ? (
                 <p className="mt-1.5 flex items-center gap-1 text-[0.7rem] text-ink-3 sm:text-xs">
-                  <CalendarCheck className="size-3.5 shrink-0" />
                   Dicek {checked}
                 </p>
               ) : null}
             </>
           ) : (
             <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-              <Tag className="size-4 text-accent" />
               Harga acuan
             </p>
           )}
@@ -82,7 +78,6 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
             </>
           ) : (
             <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-              <ListChecks className="size-4 text-accent" />
               Hasil penilaian
             </p>
           )}
@@ -95,13 +90,11 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
           {featured ? (
             <>
               <p className="flex items-start gap-2 text-xs leading-snug text-ink-2">
-                <MemoryStick className="mt-px size-4 shrink-0 text-accent" />
                 <span>
                   <span className="font-semibold text-ink">RAM:</span> {featured.upgrade.ram.label}
                 </span>
               </p>
               <p className="flex items-start gap-2 text-xs leading-snug text-ink-2">
-                <HardDrive className="mt-px size-4 shrink-0 text-accent" />
                 <span>
                   <span className="font-semibold text-ink">Penyimpanan:</span> {featured.upgrade.storage.label}
                 </span>
@@ -109,7 +102,6 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
             </>
           ) : (
             <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-              <MemoryStick className="size-4 text-accent" />
               Info upgrade RAM dan SSD
             </p>
           )}
