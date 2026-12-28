@@ -1,10 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { formatDate, formatRupiah, formatRupiahCompact, formatRupiahRange } from "@/lib/format";
-import { CONDITION_LABEL, priceFitLabel, sentenceCase } from "@/lib/labels";
+import { formatDate, formatRupiah, formatRupiahCompact } from "@/lib/format";
+import { CONDITION_LABEL, priceFitLabel } from "@/lib/labels";
 import type { ConditionFilter, Recommendation } from "@/lib/types";
 import { ModelPhoto } from "./model-photo";
-import { StatusBadge, VerdictBadge } from "./verdict-badge";
+import { VerdictNotes } from "./verdict-notes";
 
 interface ResultPreviewProps {
   results: Recommendation[];
@@ -27,121 +27,49 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
   return (
     <section id="contoh-hasil" aria-labelledby="contoh-judul" className="py-20 sm:py-28">
       <div className="container-page">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <h2 id="contoh-judul" className="section-title">
-              Contoh hasil
-            </h2>
-            <p className="section-lead">
-              Tiga teratas dari satu pencarian.
-            </p>
-          </div>
-          <p
-            className="tag w-fit max-w-full self-start !rounded-2xl py-2 text-[0.8rem] lg:max-w-sm lg:self-end"
-          >
-            <span>
-              <span className="font-semibold text-ink">Pencarian:</span> {needName.toLowerCase()}{condition && condition !== "semua" ? `, laptop ${condition}` : null}, anggaran {formatRupiah(budget)}
-              {checkedText ? `, harga dicek ${checkedText}` : null}
-            </span>
-          </p>
-        </div>
+        <h2 id="contoh-judul" className="section-title">
+          Contoh hasil
+        </h2>
+        <p className="section-lead">
+          Tiga teratas untuk {needName.toLowerCase()}
+          {condition && condition !== "semua" ? `, laptop ${condition}` : null}, anggaran {formatRupiah(budget)}
+          {checkedText ? `. Harga dicek ${checkedText}` : null}.
+        </p>
 
-        <ul className="mt-10 grid gap-5 lg:grid-cols-3">
+        <ol className="card mt-10 divide-y divide-line px-5 sm:px-8">
           {results.map((item) => {
             const href = `/laptop/${encodeURIComponent(item.model_id)}#${encodeURIComponent(item.variant_id)}`;
-            const assessed = item.criteria.filter((criterion) => criterion.status !== "tidak_dinilai");
             const headingId = `contoh-${item.rank}`;
             return (
-              <li key={item.variant_id} className="flex">
-                <article
-                  aria-labelledby={headingId}
-                  data-verdict={item.verdict}
-                  className="card card-edge card-hover flex w-full flex-col gap-4 p-6"
-                >
+              <li key={item.variant_id}>
+                <article aria-labelledby={headingId} className="grid grid-cols-[6.5rem_minmax(0,1fr)] grid-rows-[auto] gap-x-4 gap-y-3 py-6 sm:grid-rows-[auto_auto_1fr] lg:grid-rows-[auto_1fr] sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-x-8 sm:py-8 lg:grid-cols-[13rem_minmax(0,1fr)_11rem]">
                   {item.image ? (
-                    <ModelPhoto image={item.image} fallbackAlt={item.model_name} className="aspect-[4/3] w-full" sizes="(min-width: 1024px) 24rem, 90vw" />
+                    <ModelPhoto image={item.image} fallbackAlt={item.model_name} plate={false} className="aspect-[4/3] w-full self-start sm:row-span-3 lg:row-span-2" sizes="13rem" />
                   ) : (
-                    <div aria-hidden="true" className="grid aspect-[4/3] place-items-center rounded-xl bg-surface-2">
-                      <span className="text-sm text-ink-3">Belum ada foto</span>
-                    </div>
+                    <span className="text-sm text-ink-3">Belum ada foto</span>
                   )}
-                  <header className="space-y-1.5">
-                    <div className="flex items-center gap-2.5">
-                      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-on-accent tabular">
-                        {item.rank}
-                      </span>
-                      <span className="tag">{CONDITION_LABEL[item.condition]}</span>
-                    </div>
-                    <h3 id={headingId} className="text-lg font-semibold leading-snug">
+                  <div className="min-w-0">
+                    <h3 id={headingId} className="text-lg font-semibold leading-snug sm:text-xl">
                       <Link href={href} className="text-ink no-underline hover:underline">
                         {item.model_name}
                       </Link>
                     </h3>
-                    <p className="text-sm text-ink-2">{item.variant_title}</p>
-                  </header>
-
-                  <VerdictBadge verdict={item.verdict} label={item.verdict_label} className="self-start" />
-
-                  <dl className="space-y-2 border-y border-line py-3">
-                    {assessed.map((criterion) => (
-                      <div key={criterion.key} className="flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <dt className="text-xs text-ink-3">{criterion.label}</dt>
-                          <dd className="truncate text-sm font-semibold text-ink">{criterion.value_text ? sentenceCase(criterion.value_text) : "Belum diketahui"}</dd>
-                        </div>
-                        <StatusBadge status={criterion.status} label={criterion.status_label} size="sm" className="shrink-0" />
-                      </div>
-                    ))}
-                  </dl>
-
-                  <dl className="space-y-1.5 text-sm">
-                    <div className="flex items-start gap-2">
-                      <div>
-                        <dt className="sr-only">RAM</dt>
-                        <dd>
-                          <span className="font-semibold text-ink">RAM:</span> <span className="text-ink-2">{item.upgrade.ram.label}</span>
-                        </dd>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <div>
-                        <dt className="sr-only">Penyimpanan</dt>
-                        <dd>
-                          <span className="font-semibold text-ink">Penyimpanan:</span> <span className="text-ink-2">{item.upgrade.storage.label}</span>
-                        </dd>
-                      </div>
-                    </div>
-                  </dl>
-
-                  <div className="mt-auto space-y-3 pt-1">
-                    <div className="rounded-2xl bg-surface-2 p-4">
-                      <p className="text-xs font-semibold text-ink-3">Harga acuan</p>
-                      <p className="font-display text-2xl font-semibold tabular text-ink">{formatRupiahCompact(item.price.reference)}</p>
-                      <p className="text-sm text-ink-2">
-                        Kisaran <span className="tabular">{formatRupiahRange(item.price.low, item.price.high)}</span>
-                      </p>
-                      <p className="mt-2">
-                        {item.price_fit === "dalam_anggaran" ? (
-                          <span className="badge badge-sm" data-tone="cocok">
-                            {priceFitLabel(item.price_fit)}
-                          </span>
-                        ) : (
-                          <span className="badge badge-sm" data-tone="bisa">
-                            {priceFitLabel(item.price_fit)}
-                          </span>
-                        )}
-                      </p>
-                    </div>
-                    <Link href={href} className="btn btn-secondary w-full">
-                      Lihat detail
-                      <ArrowRight aria-hidden="true" className="size-4" />
-                    </Link>
+                    <p className="mt-1 text-sm text-ink-2">
+                      <span>{CONDITION_LABEL[item.condition]}</span>, {item.variant_title.replaceAll(" · ", ", ")}
+                    </p>
+                  </div>
+                  <div className="col-span-2 sm:col-span-1 sm:col-start-2 sm:row-start-2">
+                    <VerdictNotes item={item} />
+                  </div>
+                  <div className="col-span-2 flex flex-wrap items-baseline gap-x-3 sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:row-start-1 lg:block lg:text-right">
+                    <p className="font-display text-2xl font-semibold tabular text-ink">{formatRupiahCompact(item.price.reference)}</p>
+                    <p className="text-sm text-ink-2">{priceFitLabel(item.price_fit)}</p>
                   </div>
                 </article>
               </li>
             );
           })}
-        </ul>
+        </ol>
 
         <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="measure text-sm text-ink-2">

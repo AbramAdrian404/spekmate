@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Fragment } from "react";
 import { shortGpu } from "@/lib/gpu-name";
 import { highlightsOf, modelLowPrice } from "@/lib/catalog-browse";
 import { formatNumber, formatRupiahCompact, formatStorage } from "@/lib/format";
@@ -117,13 +118,17 @@ export function ModelCard({ model }: { model: ModelSummary }) {
           {/* Above the link that covers the whole card. */}
           <CompareToggle id={model.id} name={model.name} className="relative z-10 mt-auto" />
 
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            {suits.slice(0, 2).map((entry) => (
-              <span key={entry.need_id} className="badge badge-sm" data-tone="cocok" data-verdict="cocok">
-                <span className="sr-only">Cocok untuk </span>
-                {entry.short_name}
-              </span>
-            ))}
+          <div className="flex items-end gap-2 pt-1">
+            {suits.length > 0 ? (
+              <p className="min-w-0 flex-1 text-sm" style={{ color: "var(--cocok-fg)" }}>
+                Cocok buat {suits.slice(0, 2).map((entry, index) => (
+                  <Fragment key={entry.need_id}>
+                    {index > 0 ? ", " : null}
+                    <span>{entry.short_name.toLowerCase()}</span>
+                  </Fragment>
+                ))}
+              </p>
+            ) : null}
             {suits.length === 0 && lead ? <span className="text-sm text-ink-2">{lead.verdict_label}: {lead.short_name}</span> : null}
             <ArrowRight aria-hidden="true" className="ml-auto size-5 text-ink-3 transition-transform group-hover:translate-x-1 group-hover:text-accent" />
           </div>

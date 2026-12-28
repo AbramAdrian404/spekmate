@@ -18,15 +18,15 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
   const headingId = `hasil-${item.rank}`;
 
   return (
-    <li >
+    <li>
       <article
         aria-labelledby={headingId}
         data-verdict={item.verdict}
-        className="card card-edge card-hover grid gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_16rem]"
+        className="card grid gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_16rem]"
       >
         <div className="min-w-0 space-y-4">
           {item.image ? (
-            <ModelPhoto image={item.image} fallbackAlt={item.model_name} className="h-36 w-52 max-w-full" sizes="13rem" />
+            <ModelPhoto image={item.image} fallbackAlt={item.model_name} plate={false} className="aspect-[4/3] w-60 max-w-full" sizes="15rem" />
           ) : (
             <div aria-hidden="true" className="grid h-36 w-52 max-w-full place-items-center overflow-hidden rounded-xl bg-surface-2">
               <span className="text-sm text-ink-3">Belum ada foto</span>
@@ -34,24 +34,25 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
           )}
           <header>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-on-accent tabular">
-                {item.rank}
-              </span>
               <h3 id={headingId} className="text-xl font-semibold sm:text-2xl">
+                <span aria-hidden="true" className="text-ink-3 tabular">
+                  {item.rank}.{" "}
+                </span>
                 <Link href={href} className="text-ink no-underline hover:underline">
                   {item.model_name}
                 </Link>
               </h3>
-              <span className="tag">{CONDITION_LABEL[item.condition]}</span>
             </div>
-            <p className="mt-1.5 text-[0.95rem] text-ink-2">{item.variant_title}</p>
+            <p className="mt-1.5 text-[0.95rem] text-ink-2">
+              <span>{CONDITION_LABEL[item.condition]}</span>, <span>{item.variant_title.replaceAll(" · ", ", ")}</span>
+            </p>
           </header>
 
           <div className="space-y-2">
             <VerdictBadge verdict={item.verdict} label={item.verdict_label} />
             <p className="measure text-ink-2">{item.reason}</p>
             {item.need_fit.length > 1 ? (
-              <ul aria-label="Kecocokan per kebutuhan yang dipilih" className="flex flex-wrap gap-1.5 pt-0.5">
+              <ul aria-label="Kecocokan per kebutuhan yang dipilih" className="flex flex-wrap gap-x-4 gap-y-1">
                 {item.need_fit.map((fit) => (
                   <li key={fit.need_id}>
                     <VerdictBadge verdict={fit.verdict} label={`${fit.short_name}: ${fit.verdict_label}`} size="sm" />
@@ -86,13 +87,13 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
             Bandingkan laptop ini
           </label>
           <SaveButton id={item.model_id} name={item.model_name} variant="text" className="w-fit" />
-          <div className="rounded-xl bg-surface-2 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink-3">Harga acuan</p>
+          <div>
+            <p className="text-sm text-ink-3">Harga acuan</p>
             <p className="font-display text-3xl font-semibold tabular text-ink">{formatRupiahCompact(price.reference)}</p>
             <p className="mt-0.5 text-sm text-ink-2">
               Kisaran <span className="tabular">{formatRupiahRange(price.low, price.high)}</span>
             </p>
-            <p className="mt-3">
+            <p className="mt-1">
               {item.price_fit === "dalam_anggaran" ? (
                 <span className="badge badge-sm" data-tone="cocok">
                   {priceFitLabel(item.price_fit)}

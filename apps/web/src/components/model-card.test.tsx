@@ -88,10 +88,10 @@ describe("ModelCard", () => {
     expect(screen.queryByText(/GPU/)).toBeNull();
   });
 
-  it("badges only the needs the model suits, with the need in words", () => {
+  it("names only the needs the model suits, with the need in words", () => {
     renderCard();
-    expect(screen.getByText("Kuliah & kantor")).toBeInTheDocument();
-    expect(screen.queryByText("Game berat")).toBeNull();
+    expect(screen.getByText("kuliah & kantor")).toBeInTheDocument();
+    expect(screen.queryByText("game berat")).toBeNull();
   });
 
   it("says so when there is no photo, instead of drawing one", () => {

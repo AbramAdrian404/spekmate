@@ -4,7 +4,7 @@ import { contrastingResult, HOME_SAMPLE, homeSampleRequest, methodSampleRequest,
 
 describe("homeSampleRequest", () => {
   it("asks one fixed, ordinary question: a single need, new laptops, a handful of results", () => {
-    expect(homeSampleRequest(NEEDS)).toEqual({
+    expect(homeSampleRequest([...NEEDS, { ...NEEDS[0], id: HOME_SAMPLE.needId }])).toEqual({
       needs: [HOME_SAMPLE.needId],
       budget_max: HOME_SAMPLE.budget,
       condition: "baru",

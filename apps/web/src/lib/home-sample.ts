@@ -6,10 +6,11 @@ import type { NeedInfo, RecommendationRequest } from "./types";
  * consultation: the answer is whatever the database returns today, never copy written by hand.
  */
 /**
- * New laptops only: most visitors are buying new, and with used units in the catalog the unfiltered answer is
- * a row of used Latitudes, which says little about what a first-time buyer would see.
+ * New laptops only: most visitors are buying new. Design graphics up to Rp15 juta, because its answer teaches
+ * something: laptops at different prices, and one that comes with a caveat. The cheaper questions all return three
+ * near-identical laptops where every part is "Nyaman".
  */
-export const HOME_SAMPLE = { needId: "kuliah-dan-kantor", budget: 9_000_000, condition: "baru", limit: 3 } as const;
+export const HOME_SAMPLE = { needId: "desain-grafis", budget: 15_000_000, condition: "baru", limit: 3 } as const;
 
 /** The sample question, or null when the catalog no longer has that need (then the home page skips the sample). */
 export function homeSampleRequest(needs: readonly NeedInfo[]): RecommendationRequest | null {

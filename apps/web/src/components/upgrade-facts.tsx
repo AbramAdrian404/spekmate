@@ -8,7 +8,7 @@ export function UpgradeFacts({ upgrade }: { upgrade: Recommendation["upgrade"] }
     { key: "storage", title: "Penyimpanan", fact: upgrade.storage },
   ];
   return (
-    <section aria-label="Bisa ditingkatkan nanti?" className="panel p-4">
+    <section aria-label="Bisa ditingkatkan nanti?">
       <p className="mb-2 text-sm font-semibold text-ink">Bisa ditingkatkan nanti?</p>
       <dl className="grid gap-3 sm:grid-cols-2">
         {rows.map(({ key, title, fact }) => (

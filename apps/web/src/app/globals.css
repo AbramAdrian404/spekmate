@@ -302,37 +302,43 @@
   }
 
   /* Verdict badge ---------------------------------------------------- */
+  /* A verdict or status is a colored word, not a pill: a page of results has dozens of them. */
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-[0.9rem] border px-3 py-1 text-sm font-semibold leading-tight;
+    @apply text-[0.95rem] font-semibold leading-snug;
   }
   .badge-sm {
-    @apply px-2.5 py-0.5 text-xs;
+    @apply text-sm;
   }
   .badge[data-tone="cocok"] {
     color: var(--cocok-fg);
-    background: var(--cocok-bg);
-    border-color: var(--cocok-line);
   }
   .badge[data-tone="bisa"] {
     color: var(--bisa-fg);
-    background: var(--bisa-bg);
-    border-color: var(--bisa-line);
   }
   .badge[data-tone="data"] {
     color: var(--data-fg);
-    background: var(--data-bg);
-    border-color: var(--data-line);
-    border-style: dashed;
   }
   .badge[data-tone="kurang"] {
     color: var(--kurang-fg);
-    background: var(--kurang-bg);
-    border-color: var(--kurang-line);
   }
   .badge[data-tone="netral"] {
     color: var(--netral-fg);
-    background: var(--netral-bg);
-    border-color: var(--netral-line);
+  }
+  /* The three zones of a limit are a picture, so those do have a fill. */
+  .limit-zone {
+    @apply flex h-9 items-center justify-center text-sm font-semibold;
+  }
+  .limit-zone[data-tone="cocok"] {
+    color: var(--cocok-fg);
+    background: var(--cocok-bg);
+  }
+  .limit-zone[data-tone="bisa"] {
+    color: var(--bisa-fg);
+    background: var(--bisa-bg);
+  }
+  .limit-zone[data-tone="kurang"] {
+    color: var(--kurang-fg);
+    background: var(--kurang-bg);
   }
 
   /* Callouts --------------------------------------------------------- */
@@ -708,21 +714,6 @@
   }
 
   /* A recommendation card gets the color of its verdict on top. The badge inside still says it in words. */
-  .card-edge {
-    border-top: 4px solid var(--netral-edge);
-  }
-  .card-edge[data-verdict="cocok"] {
-    border-top-color: var(--cocok-edge);
-  }
-  .card-edge[data-verdict="bisa_dengan_catatan"] {
-    border-top-color: var(--bisa-edge);
-  }
-  .card-edge[data-verdict="data_belum_lengkap"] {
-    border-top-color: var(--data-edge);
-  }
-  .card-edge[data-verdict="kurang_cocok"] {
-    border-top-color: var(--kurang-edge);
-  }
 }
 
 /* ------------------------------------------------------------------ *

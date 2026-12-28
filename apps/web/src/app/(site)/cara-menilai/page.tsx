@@ -95,7 +95,7 @@ function Summary({
         <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
           <h3 className="text-xl font-semibold">Simpulkan hasilnya</h3>
           <p className="mt-1 text-ink-2">Satu hasil untuk tiap kebutuhan.</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
+          <ul className="mt-5 flex flex-col gap-1.5">
             {[...results].reverse().map((verdict) => (
               <li key={verdict.code}>
                 {isVerdict(verdict.code) ? <VerdictBadge verdict={verdict.code} label={verdict.label} /> : <span className="tag">{verdict.label}</span>}

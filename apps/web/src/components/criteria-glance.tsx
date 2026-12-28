@@ -1,8 +1,9 @@
+import { sentenceCase } from "@/lib/labels";
 import type { Criterion } from "@/lib/types";
 import { StatusBadge } from "./verdict-badge";
 
 /**
- * A compact grid of the real numbers behind the verdict -- processor and graphics tier, RAM,
+ * The real numbers behind the verdict -- processor and graphics tier, RAM,
  * storage, screen type, refresh rate -- each with its own status badge. This is the card's
  * "kelebihan dan kekurangan" at a glance: not a separate pros/cons list written in prose, but the
  * actual assessed criteria, so a strength or a weak spot is always traceable to a real number
@@ -14,16 +15,16 @@ export function CriteriaGlance({ criteria }: { criteria: Criterion[] }) {
   if (assessed.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+    <dl className="divide-y divide-line border-y border-line text-[0.95rem]">
       {assessed.map((criterion) => (
-        <div key={criterion.key} className="rounded-lg border border-line bg-surface-2/60 px-3 py-2">
-          <p className="truncate text-xs text-ink-3">{criterion.label}</p>
-          <p className="truncate text-sm font-semibold text-ink" title={criterion.value_text ?? undefined}>
-            {criterion.value_text ?? "Belum diketahui"}
-          </p>
-          <StatusBadge status={criterion.status} label={criterion.status_label} size="sm" className="mt-1" />
+        <div key={criterion.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-2 sm:grid-cols-[9rem_minmax(0,1fr)_auto]">
+          <dt className="col-span-2 text-sm text-ink-3 sm:col-span-1">{criterion.label}</dt>
+          <dd className="font-medium text-ink">{criterion.value_text ? sentenceCase(criterion.value_text) : "Belum diketahui"}</dd>
+          <dd>
+            <StatusBadge status={criterion.status} label={criterion.status_label} />
+          </dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }
