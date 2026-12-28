@@ -138,6 +138,19 @@ export interface ListQuery {
 export const listModels = (token: string, query: ListQuery) =>
   call<AdminModelList>("/models", { token, query: { ...query } });
 
+/** Every page of the list, for screens that show all laptops at once (the API returns at most 100 per request). */
+export async function listAllModels(token: string, query: ListQuery) {
+  const result = await listModels(token, { ...query, page: 1, page_size: 100 });
+  if (!result.ok) return result;
+  const items = [...result.data.items];
+  for (let page = 2; page <= result.data.pages; page++) {
+    const next = await listModels(token, { ...query, page, page_size: 100 });
+    if (!next.ok) return next;
+    items.push(...next.data.items);
+  }
+  return { ...result, data: { ...result.data, items } };
+}
+
 export const getModel = (token: string, id: string) => call<AdminModel>(`/models/${encodeURIComponent(id)}`, { token });
 
 export const createModel = (token: string, body: AdminModelInput) =>

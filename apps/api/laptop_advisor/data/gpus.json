@@ -544,5 +544,57 @@
     "plain": "Grafis bawaan untuk tampilan, video, dan aplikasi kantor; bukan untuk game berat.",
     "source": "Intel ARK, halaman Core i5-13420H: https://www.intel.com/content/www/us/en/products/sku/232173/intel-core-i513420h-processor-12m-cache-up-to-4-60-ghz/specifications.html",
     "checked_on": "2026-12-26"
+  },
+  {
+    "name": "Intel Graphics (Wildcat Lake, 2 inti Xe3)",
+    "maker": "Intel",
+    "kind": "bawaan",
+    "architecture": "Xe3",
+    "year": 2026,
+    "vram_gb": 0,
+    "tier": 2,
+    "tier_reason": "2 inti Xe3 sampai sekitar 2,5 GHz, dua kali versi 1 inti di Core 3 304 (tingkat 1). Batas bawah tingkat 2.",
+    "plain": "Grafis bawaan untuk tampilan, video, dan aplikasi kantor; game hanya yang ringan.",
+    "source": "https://www.notebookcheck.net/Intel-Core-5-320-Processor-Benchmarks-and-Specs.1276868.0.html",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "name": "Intel Graphics (Panther Lake, 2 inti Xe3)",
+    "maker": "Intel",
+    "kind": "bawaan",
+    "architecture": "Xe3",
+    "year": 2026,
+    "vram_gb": 0,
+    "tier": 2,
+    "tier_reason": "2 inti Xe3, separuh dari versi 4 inti di Core Ultra 7 355 (tingkat 2). Batas bawah tingkat 2.",
+    "plain": "Grafis bawaan untuk tampilan, video, dan aplikasi kantor; game hanya yang ringan.",
+    "source": "https://cputronic.com/en/cpu/intel-core-ultra-5-322",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "name": "Intel Arc Graphics 140T (8 inti)",
+    "maker": "Intel",
+    "kind": "bawaan",
+    "architecture": "Xe-LPG+",
+    "year": 2025,
+    "vram_gb": 0,
+    "tier": 2,
+    "tier_reason": "Grafis bawaan 8 inti Xe sampai 2,25 GHz, sama jumlah intinya dengan Arc 8 inti di Core Ultra 7 155H (tingkat 2). Tetap memakai RAM utama, jadi tingkat 2 (maksimal untuk bawaan).",
+    "plain": "Grafis bawaan yang cukup kuat untuk video, desain, dan game ringan; bukan pengganti kartu grafis terpisah.",
+    "source": "https://www.notebookcheck.net/Intel-Arc-140T-Benchmarks-and-Specs.942050.0.html",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "name": "AMD Radeon Graphics (8 inti)",
+    "maker": "AMD",
+    "kind": "bawaan",
+    "architecture": "Vega",
+    "year": 2023,
+    "vram_gb": 0,
+    "tier": 2,
+    "tier_reason": "Grafis Vega 8 inti di Ryzen 7 7730U, satu inti lebih banyak dari versi 7 inti di Ryzen 5 7530U (tingkat 2).",
+    "plain": "Grafis bawaan yang cukup untuk video, desain ringan, dan game ringan.",
+    "source": "https://www.notebookcheck.com/AMD-Ryzen-7-7730U-Prozessor-Benchmarks-und-Specs.681468.0.html",
+    "checked_on": "2026-12-26"
   }
 ]
