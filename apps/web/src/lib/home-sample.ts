@@ -60,15 +60,19 @@ export function heroSampleRequests(needs: readonly NeedInfo[]): { need: NeedInfo
   }));
 }
 
+/** Photos that do not work this large: an advertisement on the laptop's screen, or a file of only 300 pixels. */
+const NOT_FOR_LARGE = new Set(["axioo-hype-5-amd-x3-1", "infinix-xbook-15", "infinix-xbook-b14", "infinix-xbook-14-neo"]);
+
 /**
  * One slide per need, each a different laptop: the best result for that need that an earlier slide has not shown
- * already. A need whose results are all taken (or that returned nothing) is left out, so no laptop repeats.
+ * already, and whose photo can be shown large when there is one. A need whose results are all taken (or that returned nothing) is left out, so no laptop repeats.
  */
 export function pickHeroSlides<R extends { model_id: string }>(perNeed: ReadonlyArray<{ need: NeedInfo; results: readonly R[] }>): { need: NeedInfo; item: R }[] {
   const used = new Set<string>();
   const slides: { need: NeedInfo; item: R }[] = [];
   for (const { need, results } of perNeed) {
-    const item = results.find((result) => !used.has(result.model_id));
+    const left = results.filter((result) => !used.has(result.model_id));
+    const item = left.find((result) => !NOT_FOR_LARGE.has(result.model_id)) ?? left[0];
     if (!item) continue;
     used.add(item.model_id);
     slides.push({ need, item });

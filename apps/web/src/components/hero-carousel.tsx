@@ -52,7 +52,7 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
       }}
     >
       {count > 1 ? (
-        <div role="group" aria-label="Pilih kebutuhan" className="mt-12 flex flex-wrap justify-center gap-2">
+        <div role="group" aria-label="Pilih kebutuhan" className="mt-12 flex flex-wrap justify-center gap-2 lg:-mx-16">
           {slides.map((slide, i) => {
             const { Icon, tone } = needVisual(slide.need.id);
             const selected = i === index;

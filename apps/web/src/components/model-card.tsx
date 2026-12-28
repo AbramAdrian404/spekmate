@@ -53,7 +53,7 @@ export function ModelCard({ model }: { model: ModelSummary }) {
       <article aria-labelledby={headingId} className="product-card group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface">
         <Link href={href} tabIndex={-1} aria-hidden="true" className={`product-media relative block aspect-[4/3] ${model.image ? "photo-plate" : "bg-surface-2"}`}>
           {model.image ? (
-            <span className="absolute inset-3 sm:inset-4">
+            <span className="absolute inset-x-3 bottom-3 top-8">
               <ModelPhoto image={model.image} fallbackAlt="" className="product-photo size-full" plate={false} sizes="(min-width: 1280px) 22rem, (min-width: 640px) 45vw, 90vw" />
             </span>
           ) : (

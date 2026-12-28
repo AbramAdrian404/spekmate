@@ -27,7 +27,7 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
   const checked = formatDate(price?.last_checked);
 
   return (
-    <div aria-hidden="true" className="hero-stage mx-auto w-full max-w-[40rem] px-3 pb-10 pt-14 sm:px-0">
+    <div aria-hidden="true" className="hero-stage mx-auto w-full max-w-[40rem] px-3 text-left pb-10 pt-14 sm:px-0">
       <div className="stage-in" style={at(120)}>
         {featured?.image ? (
           // The real product photo of the featured result, lit like a studio shot. The drawn laptop is only the
@@ -75,7 +75,7 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
           {featured ? (
             <>
               <VerdictBadge verdict={featured.verdict} label={featured.verdict_label} size="sm" />
-              <p className="mt-1.5 text-sm font-semibold leading-snug text-ink">{featured.model_name}</p>
+              <p className="mt-1.5 line-clamp-2 text-sm font-semibold leading-snug text-ink">{featured.model_name}</p>
               <p className="mt-0.5 text-[0.7rem] leading-snug text-ink-2 sm:text-xs">
                 {needName ? `Untuk ${needName.toLowerCase()}` : "Hasil rekomendasi"}
               </p>

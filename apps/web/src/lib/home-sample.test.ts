@@ -59,4 +59,11 @@ describe("pickHeroSlides", () => {
       [b.id, "z"],
     ]);
   });
+
+  it("skips a photo that cannot be shown large, unless it is all there is", () => {
+    const [a] = NEEDS;
+    const advert = { model_id: "axioo-hype-5-amd-x3-1" };
+    expect(pickHeroSlides([{ need: a, results: [advert, { model_id: "x" }] }])[0].item.model_id).toBe("x");
+    expect(pickHeroSlides([{ need: a, results: [advert] }])[0].item).toBe(advert);
+  });
 });

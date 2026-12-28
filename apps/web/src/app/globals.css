@@ -1290,12 +1290,13 @@
   .photo-img {
     mix-blend-mode: multiply;
   }
-  /* The hero's product photo: a pool of light under the laptop instead of a box around it. */
+  /* The hero's product photo: on the page itself, no box around it. */
   .hero-spotlight {
     border-radius: 2rem;
-    background: none;
+    background: var(--bg); /* the photo's white background is multiplied into this; without it the photo is a white box */
   }
   .product-photo {
+    mix-blend-mode: multiply; /* on the moving box too, or the photo turns into a white box while it is hovered */
     transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .product-card:hover .product-photo {

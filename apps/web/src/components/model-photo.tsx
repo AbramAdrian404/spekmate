@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { type ReactNode, useState } from "react";
+import { photoFrame } from "@/lib/photo-frame";
 import { isOptimisablePhoto } from "@/lib/photo-hosts";
 import type { ModelImage } from "@/lib/types";
 import { LaptopArt } from "./laptop-art";
@@ -41,16 +42,23 @@ export function ModelPhoto({ image, fallbackAlt, className = "", priority = fals
   }
   const alt = image.alt?.trim() || fallbackAlt;
   const optimise = isOptimisablePhoto(image.url) && !optimiserFailed;
+  const frame = photoFrame(image.url);
+  // A photo that is enlarged needs a larger file.
+  const fileSizes = frame ? sizes.replace(/([\d.]+)(vw|rem)/g, (_, size, unit) => `${Math.ceil(Number(size) * Math.max(1, frame.zoom))}${unit}`) : sizes;
 
   return (
     <div className={`${plate ? "photo-plate rounded-xl" : ""} relative overflow-hidden ${className}`}>
+      {/* The positions in photo-frame.ts are measured in a 4:3 box, so the photo gets one whatever shape its parent is. No transform on these two: it would stop the blending with the page. */}
+      <div className="absolute inset-0 flex justify-center">
+      <div className={`relative h-full shrink-0 ${frame ? "aspect-[4/3]" : "w-full"}`}>
+      <div className="photo-img absolute inset-0 origin-top-left" style={frame ? { transform: frame.transform, clipPath: frame.clipPath } : undefined}>
       {optimise ? (
         <Image
           src={image.url}
           alt={alt}
           fill
-          sizes={sizes}
-          className="photo-img object-contain"
+          sizes={fileSizes}
+          className="object-contain"
           loading={priority ? "eager" : "lazy"}
           {...(priority ? { fetchPriority: "high" as const } : {})}
           onError={() => setOptimiserFailed(true)}
@@ -60,13 +68,16 @@ export function ModelPhoto({ image, fallbackAlt, className = "", priority = fals
         <img
           src={image.url}
           alt={alt}
-          className="photo-img absolute inset-0 size-full object-contain"
+          className="absolute inset-0 size-full object-contain"
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           onError={() => setFailed(true)}
           {...(priority ? { fetchPriority: "high" as const } : {})}
         />
       )}
+      </div>
+      </div>
+      </div>
     </div>
   );
 }
