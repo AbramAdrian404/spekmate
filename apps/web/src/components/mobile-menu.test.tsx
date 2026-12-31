@@ -16,7 +16,7 @@ describe("MobileMenu", () => {
     render(<MobileMenu entries={[]} />);
     const button = screen.getByRole("button", { name: "Buka menu" });
     expect(button).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("link", { name: "Beranda" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Home" })).toBeNull();
   });
 
   it("opens with the menu links, and closes with the button, Escape, a tap outside, or a link", async () => {
@@ -30,7 +30,7 @@ describe("MobileMenu", () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Buka menu" }));
     const nav = screen.getByRole("navigation", { name: "Menu utama" });
-    expect(Array.from(nav.querySelectorAll("a")).map((a) => a.textContent)).toEqual(["Beranda", "Temukan laptop", "Daftar laptop", "Harga", "Cara menilai"]);
+    expect(Array.from(nav.querySelectorAll("a")).map((a) => a.textContent)).toEqual(["Home", "Cari rekomendasi", "Semua laptop", "Harga", "Cara kerja"]);
     expect(screen.getByRole("button", { name: "Tutup menu" })).toHaveAttribute("aria-expanded", "true");
 
     await user.click(screen.getByRole("button", { name: "Tutup menu" }));
@@ -45,7 +45,7 @@ describe("MobileMenu", () => {
     expect(screen.getByRole("button", { name: "Buka menu" })).toHaveAttribute("aria-expanded", "false");
 
     await user.click(screen.getByRole("button", { name: "Buka menu" }));
-    await user.click(screen.getByRole("link", { name: "Cara menilai" }));
+    await user.click(screen.getByRole("link", { name: "Cara kerja" }));
     expect(screen.getByRole("button", { name: "Buka menu" })).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -54,12 +54,12 @@ describe("MobileMenu", () => {
     render(<MobileMenu entries={[]} />);
     await userEvent.click(screen.getByRole("button", { name: "Buka menu" }));
     const current = screen.getAllByRole("link").filter((a) => a.getAttribute("aria-current") === "page");
-    expect(current.map((a) => a.textContent)).toEqual(["Daftar laptop"]);
+    expect(current.map((a) => a.textContent)).toEqual(["Semua laptop"]);
   });
 });
 
 describe("isCurrent", () => {
-  it("treats Beranda as current only on the home page", () => {
+  it("treats Home as current only on the home page", () => {
     expect(isCurrent("/", "/")).toBe(true);
     expect(isCurrent("/", "/laptop")).toBe(false);
   });

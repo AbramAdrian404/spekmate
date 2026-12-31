@@ -21,7 +21,7 @@ describe("HeroSearch", () => {
     render(<HeroSearch entries={entries} />);
     const form = screen.getByRole("search");
     expect(form).toHaveAttribute("action", "/laptop");
-    const input = screen.getByLabelText("Cari laptop");
+    const input = screen.getByLabelText("Search laptop");
     expect(input).toHaveAttribute("name", "q");
     expect(input).toHaveAttribute("maxlength", "80");
     expect(screen.getByRole("button", { name: "Cari" })).toHaveAttribute("type", "submit");
@@ -29,7 +29,7 @@ describe("HeroSearch", () => {
 
   it("lists matching laptops while typing and opens the one that is clicked", () => {
     render(<HeroSearch entries={entries} />);
-    const input = screen.getByRole("combobox", { name: "Cari laptop" });
+    const input = screen.getByRole("combobox", { name: "Search laptop" });
     expect(input).toHaveAttribute("aria-expanded", "false");
     fireEvent.change(input, { target: { value: "thinkpad" } });
     expect(input).toHaveAttribute("aria-expanded", "true");
@@ -56,7 +56,7 @@ describe("HeroSearch", () => {
     const input = screen.getByRole("combobox");
     fireEvent.change(input, { target: { value: "toshiba" } });
     expect(screen.queryAllByRole("option")).toHaveLength(0);
-    expect(screen.getByRole("status")).toHaveTextContent("Tidak ada laptop");
+    expect(screen.getByRole("status")).toHaveTextContent("Nggak ketemu laptop");
     fireEvent.keyDown(input, { key: "Escape" });
     expect(input).toHaveAttribute("aria-expanded", "false");
   });
@@ -71,7 +71,7 @@ describe("HeaderSearch", () => {
     pathname.value = path;
     render(<HeaderSearch entries={entries} />);
     expect(screen.getByRole("search")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Cari laptop" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Search laptop" })).toBeNull();
     const { container } = render(<HeaderSearch entries={entries} variant="menu" />);
     expect(container).toBeEmptyDOMElement();
   });
@@ -92,12 +92,12 @@ describe("HeaderSearch", () => {
     pathname.value = "/konsultasi";
     render(<HeaderSearch entries={entries} />);
     expect(screen.getByRole("search")).toHaveAttribute("action", "/laptop");
-    expect(screen.getByLabelText("Cari laptop", { selector: "input" })).toHaveAttribute("name", "q");
+    expect(screen.getByLabelText("Search laptop", { selector: "input" })).toHaveAttribute("name", "q");
   });
 
   it("gives phones an icon link to the catalog's search field", () => {
     pathname.value = "/cara-menilai";
     render(<HeaderSearch entries={entries} />);
-    expect(screen.getByRole("link", { name: "Cari laptop" })).toHaveAttribute("href", "/laptop#cari");
+    expect(screen.getByRole("link", { name: "Search laptop" })).toHaveAttribute("href", "/laptop#cari");
   });
 });

@@ -4,7 +4,7 @@ import { contrastingResult, HOME_SAMPLE, homeSampleRequest, methodSampleRequest,
 
 describe("homeSampleRequest", () => {
   it("asks one fixed, ordinary question: a single need, new laptops, a handful of results", () => {
-    expect(homeSampleRequest(NEEDS)).toEqual({
+    expect(homeSampleRequest([...NEEDS, { ...NEEDS[0], id: HOME_SAMPLE.needId }])).toEqual({
       needs: [HOME_SAMPLE.needId],
       budget_max: HOME_SAMPLE.budget,
       condition: "baru",
@@ -58,5 +58,12 @@ describe("pickHeroSlides", () => {
       [a.id, "x"],
       [b.id, "z"],
     ]);
+  });
+
+  it("skips a photo that cannot be shown large, unless it is all there is", () => {
+    const [a] = NEEDS;
+    const advert = { model_id: "axioo-hype-5-amd-x3-1" };
+    expect(pickHeroSlides([{ need: a, results: [advert, { model_id: "x" }] }])[0].item.model_id).toBe("x");
+    expect(pickHeroSlides([{ need: a, results: [advert] }])[0].item).toBe(advert);
   });
 });

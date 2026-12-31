@@ -31,29 +31,29 @@ describe("saving laptops", () => {
         <SavedLink known={models} />
       </>,
     );
-    const button = screen.getByRole("button", { name: "Simpan Laptop A" });
+    const button = screen.getByRole("button", { name: "Save Laptop A" });
     expect(button).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(button);
-    fireEvent.click(screen.getByRole("button", { name: "Simpan Laptop B" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save Laptop B" }));
     expect(button).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("link", { name: "Laptop tersimpan: 2" })).toHaveAttribute("href", "/tersimpan");
+    expect(screen.getByRole("link", { name: "Saved: 2" })).toHaveAttribute("href", "/tersimpan");
     expect(JSON.parse(window.localStorage.getItem(KEY)!)).toEqual(["b", "a"]);
     fireEvent.click(button);
-    expect(screen.getByRole("link", { name: "Laptop tersimpan: 1" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Saved: 1" })).toBeInTheDocument();
   });
 
   it("lists the last saved laptop first, and drops one as soon as it is removed", () => {
     act(() => setSaved(["c", "a"]));
     render(<SavedList models={models} />);
     expect(names()).toEqual(["Laptop C", "Laptop A"]);
-    fireEvent.click(screen.getByRole("button", { name: "Simpan Laptop C" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save Laptop C" }));
     expect(names()).toEqual(["Laptop A"]);
   });
 
   it("explains how to save when the list is empty", () => {
     render(<SavedList models={models} />);
-    expect(screen.getByText(/Belum ada laptop yang disimpan/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Lihat daftar laptop" })).toHaveAttribute("href", "/laptop");
+    expect(screen.getByText(/Belum ada yang di-save/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Lihat semua laptop" })).toHaveAttribute("href", "/laptop");
   });
 
   it("says so when a saved laptop has left our list, and does not count it in the header", () => {
@@ -64,18 +64,18 @@ describe("saving laptops", () => {
         <SavedList models={models} />
       </>,
     );
-    expect(screen.getByRole("link", { name: "Laptop tersimpan: 1" })).toBeInTheDocument();
-    expect(screen.getByText(/1 laptop yang kamu simpan sudah tidak ada/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Saved: 1" })).toBeInTheDocument();
+    expect(screen.getByText(/1 laptop yang kamu save sudah nggak ada/)).toBeInTheDocument();
   });
 
   it("follows changes made in another tab, and ignores stored data it cannot use", () => {
     render(<SavedLink known={models} />);
     fromAnotherTab('["a","b","b",5,""]');
-    expect(screen.getByRole("link", { name: "Laptop tersimpan: 2" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Saved: 2" })).toBeInTheDocument();
     fromAnotherTab("bukan json");
-    expect(screen.getByRole("link", { name: "Laptop tersimpan: 0" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Saved: 0" })).toBeInTheDocument();
     fromAnotherTab('{"a":1}');
-    expect(screen.getByRole("link", { name: "Laptop tersimpan: 0" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Saved: 0" })).toBeInTheDocument();
   });
 
   it("still works for this visit when the browser refuses to store anything", () => {
@@ -84,7 +84,7 @@ describe("saving laptops", () => {
     });
     render(<SavedLink known={models} />);
     act(() => setSaved(["a"]));
-    expect(screen.getByRole("link", { name: "Laptop tersimpan: 1" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Saved: 1" })).toBeInTheDocument();
     setItem.mockRestore();
   });
 

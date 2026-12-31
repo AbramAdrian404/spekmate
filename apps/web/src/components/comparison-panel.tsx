@@ -47,19 +47,19 @@ export function ComparisonPanel({ results }: { results: Recommendation[] }) {
     <section aria-labelledby="perbandingan-judul" className="card space-y-4 p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="perbandingan-judul" className="text-xl font-semibold sm:text-2xl">
-          Membandingkan {items.length} laptop
+          Compare {items.length} laptop
         </h2>
         <button type="button" onClick={clearAll} className="btn btn-secondary">
-          Kosongkan
+          Clear
         </button>
       </div>
 
       <div className="table-wrap">
         <table className="data-table">
-          <caption className="sr-only">Perbandingan spesifikasi dan harga untuk laptop yang dipilih untuk dibandingkan</caption>
+          <caption className="sr-only">Spek dan harga laptop yang di-compare</caption>
           <thead>
             <tr>
-              <th scope="col">Kriteria</th>
+              <th scope="col">Spek</th>
               {items.map((item) => (
                 <th scope="col" key={item.variant_id}>
                   {item.model_name}
@@ -73,7 +73,7 @@ export function ComparisonPanel({ results }: { results: Recommendation[] }) {
           <tbody>
             <tr>
               <th scope="row" className="font-semibold">
-                Kecocokan
+                Cocok buat
               </th>
               {items.map((item) => (
                 <td key={item.variant_id}>
@@ -83,7 +83,7 @@ export function ComparisonPanel({ results }: { results: Recommendation[] }) {
             </tr>
             <tr>
               <th scope="row" className="font-semibold">
-                Harga acuan
+                Harga
               </th>
               {items.map((item) => (
                 <td key={item.variant_id} className="tabular">
@@ -101,7 +101,7 @@ export function ComparisonPanel({ results }: { results: Recommendation[] }) {
                   const criterion = item.criteria.find((candidate) => candidate.key === row.key);
                   return (
                     <td key={item.variant_id} className="tabular">
-                      <span className="block">{criterion?.value_text ?? <span className="italic text-ink-3">belum diketahui</span>}</span>
+                      <span className="block">{criterion?.value_text ?? <span className="italic text-ink-3">belum ada info</span>}</span>
                       {criterion ? <StatusBadge status={criterion.status} label={criterion.status_label} size="sm" className="mt-1" /> : null}
                     </td>
                   );

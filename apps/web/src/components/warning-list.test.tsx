@@ -11,10 +11,10 @@ describe("WarningList", () => {
 
   it("counts them in the singular and the plural", () => {
     const { unmount } = render(<WarningList warnings={[{ code: "P1", text: "Satu." }]} />);
-    expect(screen.getByText("1 peringatan umum")).toBeInTheDocument();
+    expect(screen.getByText("1 hal yang perlu kamu tahu")).toBeInTheDocument();
     unmount();
     render(<WarningList warnings={[{ code: "P1", text: "Satu." }, { code: "P2", text: "Dua." }]} />);
-    expect(screen.getByText("2 peringatan umum")).toBeInTheDocument();
+    expect(screen.getByText("2 hal yang perlu kamu tahu")).toBeInTheDocument();
   });
 
   it("shows each code with its sentence", () => {
@@ -25,9 +25,9 @@ describe("WarningList", () => {
 
   it("reminds that warnings never change the verdict, unless told not to", () => {
     const { unmount } = render(<WarningList warnings={[{ code: "P1", text: "x" }]} />);
-    expect(screen.getByText(/tidak mengubah penilaian/)).toBeInTheDocument();
+    expect(screen.getByText(/nggak ngubah hasil/)).toBeInTheDocument();
     unmount();
     render(<WarningList warnings={[{ code: "P1", text: "x" }]} note={false} />);
-    expect(screen.queryByText(/tidak mengubah penilaian/)).toBeNull();
+    expect(screen.queryByText(/nggak ngubah hasil/)).toBeNull();
   });
 });

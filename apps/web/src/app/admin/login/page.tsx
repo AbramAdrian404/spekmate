@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/admin/login-form";
-import { Logo } from "@/components/logo";
 import { safeNext } from "@/lib/admin/redirect";
 import { adminIsOn, getAdmin } from "@/lib/admin/session";
 
@@ -27,7 +26,6 @@ export default async function LoginPage({ searchParams }: Props) {
     <div className="admin-page grid min-h-dvh place-items-center px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center gap-3 text-center">
-          <Logo className="size-12" />
           <div>
             <h1 className="text-2xl font-semibold">Masuk ke admin</h1>
             <p className="mt-1 text-ink-2">Khusus pengelola data SpekMate.</p>

@@ -11,10 +11,10 @@ export const SORT_KEYS = ["nama", "harga-naik", "harga-turun", "terbaru", "ram",
 export type SortKey = (typeof SORT_KEYS)[number];
 
 export const SORT_LABEL: Record<SortKey, string> = {
-  nama: "Nama (A ke Z)",
-  "harga-naik": "Harga termurah",
-  "harga-turun": "Harga termahal",
-  terbaru: "Rilis terbaru",
+  nama: "Nama (A-Z)",
+  "harga-naik": "Termurah",
+  "harga-turun": "Termahal",
+  terbaru: "Terbaru",
   ram: "RAM terbesar",
   ringan: "Paling ringan",
 };

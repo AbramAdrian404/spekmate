@@ -14,7 +14,7 @@ import type { Market, MarketCondition } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Harga laptop",
-  description: "Budget berapa cukup buat apa, seberapa jauh beda harga antar toko, dan harga mana yang baru berubah.",
+  description: "Budget segini dapat apa, beda harga antar toko, dan harga yang baru berubah.",
 };
 
 const lower = (part: MarketCondition) => CONDITION_LABEL[part.condition].toLowerCase();
@@ -38,7 +38,7 @@ function Spread({ part }: { part: MarketCondition }) {
     <div>
       <h3 className="text-xl font-semibold">Laptop {lower(part)}</h3>
       <p className="measure mt-1 text-ink-2">
-        Biasanya beda {formatPercent(spread.median_percent)}. Untuk laptop {formatRupiahCompact(middle)}, itu sekitar{" "}
+        Biasanya beda {formatPercent(spread.median_percent)}. Buat laptop {formatRupiahCompact(middle)}, itu sekitar{" "}
         {formatRupiahCompact((middle * spread.median_percent) / 100)}. Ini yang bedanya paling jauh:
       </p>
       <div className="mt-2">
@@ -55,8 +55,8 @@ function Changes({ parts }: { parts: MarketCondition[] }) {
     return (
       <p className="measure text-ink-2">
         {rechecked > 0
-          ? `Tidak ada. ${rechecked} harga sudah dicek ulang, dan semuanya masih sama.`
-          : "Belum tahu. Harganya baru dicek sekali di tiap toko, jadi belum ada yang bisa dibandingkan."}
+          ? `Nggak ada. ${rechecked} harga sudah dicek ulang, dan semuanya masih sama.`
+          : "Belum tahu. Harganya baru dicek sekali di tiap toko, jadi belum ada yang bisa dibandingin."}
       </p>
     );
   }
@@ -128,13 +128,13 @@ export default async function HargaPage() {
     <>
       <PageHeader title="Harga laptop">
         <p>
-          Dari laptop yang ada di daftar kami, bukan seluruh pasar.
+          Dari laptop yang ada di list kami, bukan seluruh pasar.
           {freshness.oldest && freshness.newest ? ` Harganya dicek antara ${formatDate(freshness.oldest)} dan ${formatDate(freshness.newest)}.` : null}
         </p>
       </PageHeader>
 
       <div className="container-page space-y-16 py-10 sm:space-y-20 sm:py-14">
-        <Question id="budget" title="Budget segini cukup buat apa?">
+        <Question id="budget" title="Budget segini dapat apa?">
           {conditions.map((part) => (
             <div key={part.condition} className="space-y-4 not-first-of-type:pt-6">
               <h3 className="text-xl font-semibold">Laptop {lower(part)}</h3>
@@ -143,17 +143,17 @@ export default async function HargaPage() {
                   <li key={sentence}>{sentence}</li>
                 ))}
               </ul>
-              <MarketBands bands={part.bands} caption={`Jumlah laptop ${lower(part)} yang cocok untuk tiap kebutuhan, menurut harga`} />
+              <MarketBands bands={part.bands} caption={`Jumlah laptop ${lower(part)} yang cocok buat tiap kebutuhan, per range harga`} />
             </div>
           ))}
           <p className="text-sm text-ink-3">
-            Yang dihitung konfigurasinya. Satu model bisa punya lebih dari satu. <Link href="/cara-menilai">Cara menilainya</Link>
+            Yang dihitung variannya. Satu model bisa punya lebih dari satu. <Link href="/cara-menilai">Cara kerjanya</Link>
           </p>
         </Question>
 
-        <Question id="toko" title="Perlu bandingkan toko dulu?">
+        <Question id="toko" title="Perlu cek beberapa toko?">
           <p className="measure text-ink-2">
-            Perlu. Laptop yang sama persis bisa beda jauh harganya. Tapi cek stoknya juga, karena yang paling murah kadang sudah habis.
+            Perlu. Laptop yang sama bisa beda jauh harganya. Cek stoknya juga, yang paling murah kadang sudah habis.
           </p>
           {conditions.map((part) => (
             <Spread key={part.condition} part={part} />
@@ -171,8 +171,8 @@ export default async function HargaPage() {
         <Question id="umur-harga" title="Harganya masih berlaku?">
           <p className="measure text-ink-2">
             {freshness.stale > 0
-              ? `Belum tentu. ${freshness.stale} dari ${freshness.prices} harga di sini terakhir dicek lebih dari ${freshness.stale_after_days} hari lalu. Buka tautan tokonya sebelum memutuskan.`
-              : `Semua harga di sini dicek dalam ${freshness.stale_after_days} hari terakhir. Tetap buka tautan tokonya sebelum memutuskan.`}
+              ? `Belum tentu. ${freshness.stale} dari ${freshness.prices} harga di sini terakhir dicek lebih dari ${freshness.stale_after_days} hari lalu. Buka link tokonya sebelum beli.`
+              : `Semua harga di sini dicek dalam ${freshness.stale_after_days} hari terakhir. Tetap buka link tokonya sebelum beli.`}
           </p>
         </Question>
       </div>

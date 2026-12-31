@@ -11,13 +11,13 @@ export function SaveButton({ id, name, variant = "icon", className }: { id: stri
     <button
       type="button"
       aria-pressed={active}
-      aria-label={`Simpan ${name}`}
-      title={active ? "Hapus dari simpanan" : "Simpan"}
+      aria-label={`Save ${name}`}
+      title={active ? "Unsave" : "Save"}
       onClick={() => toggleSaved(id)}
       className={cn("save-button", variant === "icon" ? "size-11 justify-center" : "min-h-11 gap-2 px-4 text-sm font-medium", className)}
     >
       <Bookmark aria-hidden="true" className="size-5" />
-      {variant === "text" ? (active ? "Tersimpan" : "Simpan") : null}
+      {variant === "text" ? (active ? "Saved" : "Save") : null}
     </button>
   );
 }

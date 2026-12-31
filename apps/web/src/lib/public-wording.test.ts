@@ -29,9 +29,9 @@ function visibleLines(source: string): string[] {
 }
 
 describe("public wording", () => {
-  it("names the main page 'Temukan laptop' in the menu, in this order", () => {
-    expect(NAV.map((item) => item.label)).toEqual(["Beranda", "Temukan laptop", "Daftar laptop", "Harga", "Cara menilai"]);
-    expect(NAV.find((item) => item.label === "Temukan laptop")?.href).toBe("/konsultasi");
+  it("names the main page 'Cari rekomendasi' in the menu, in this order", () => {
+    expect(NAV.map((item) => item.label)).toEqual(["Home", "Cari rekomendasi", "Semua laptop", "Harga", "Cara kerja"]);
+    expect(NAV.find((item) => item.label === "Cari rekomendasi")?.href).toBe("/konsultasi");
   });
 
   it("does not show the word 'konsultasi' to visitors", () => {

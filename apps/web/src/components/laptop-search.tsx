@@ -28,7 +28,7 @@ interface Props {
  * The search box. Typing lists matching laptops; picking one opens its page. Enter without picking opens the catalog
  * with the words typed, which also works without JavaScript because it is a plain GET form.
  */
-export function LaptopSearch({ entries, inputId, placeholder = "Cari laptop", className, inputClassName, withButton = false, hint, onPick }: Props) {
+export function LaptopSearch({ entries, inputId, placeholder = "Search laptop", className, inputClassName, withButton = false, hint, onPick }: Props) {
   const router = useRouter();
   const base = useId();
   const id = inputId ?? `${base}-input`;
@@ -80,7 +80,7 @@ export function LaptopSearch({ entries, inputId, placeholder = "Cari laptop", cl
       <Form action="/laptop" role="search" className={cn("search-field", className)} onSubmit={() => setOpen(false)}>
         <Search aria-hidden="true" className="size-4 shrink-0 text-ink-3" />
         <label htmlFor={id} className="sr-only">
-          Cari laptop
+          Search laptop
         </label>
         <input
           id={id}
@@ -118,7 +118,7 @@ export function LaptopSearch({ entries, inputId, placeholder = "Cari laptop", cl
       </Form>
 
       <div hidden={!expanded} className="search-results">
-        <ul id={listId} role="listbox" aria-label="Laptop yang ditemukan">
+        <ul id={listId} role="listbox" aria-label="Hasil search">
           {items.map((entry, index) => (
             <li
               key={entry.id}
@@ -140,9 +140,9 @@ export function LaptopSearch({ entries, inputId, placeholder = "Cari laptop", cl
         </ul>
         <p role="status" className={cn("px-3 py-2 text-sm text-ink-3", found.length > 0 && found.length <= SHOWN && "sr-only")}>
           {found.length === 0
-            ? "Tidak ada laptop dengan nama atau prosesor itu."
+            ? "Nggak ketemu laptop dengan nama atau prosesor itu."
             : found.length > SHOWN
-              ? `Ada ${found.length} laptop. ${onPick ? "Ketik lebih lengkap untuk mempersempit." : "Tekan Enter untuk melihat semuanya."}`
+              ? `Ada ${found.length} laptop. ${onPick ? "Ketik lebih lengkap biar ketemu." : "Tekan Enter buat lihat semua."}`
               : `${found.length} laptop ditemukan.`}
         </p>
       </div>

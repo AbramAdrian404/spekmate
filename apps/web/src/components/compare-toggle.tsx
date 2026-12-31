@@ -11,8 +11,8 @@ export function CompareToggle({ id, name, className }: { id: string; name: strin
   const full = !checked && picks.length >= MAX_COMPARE;
   return (
     <label className={cn("inline-flex min-h-9 w-fit items-center gap-2 text-sm font-medium", full ? "cursor-not-allowed text-ink-3" : "cursor-pointer text-ink-2 hover:text-ink", className)}>
-      <input type="checkbox" aria-label={`Bandingkan ${name}`} checked={checked} disabled={full} onChange={() => togglePick({ id, name })} className="size-4 accent-accent" />
-      {full ? `Maksimal ${MAX_COMPARE} laptop` : "Bandingkan"}
+      <input type="checkbox" aria-label={`Compare ${name}`} checked={checked} disabled={full} onChange={() => togglePick({ id, name })} className="size-4 accent-accent" />
+      {full ? `Maksimal ${MAX_COMPARE} laptop` : "Compare"}
     </label>
   );
 }

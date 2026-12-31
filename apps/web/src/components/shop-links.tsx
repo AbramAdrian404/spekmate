@@ -1,5 +1,4 @@
 import { ExternalLink } from "lucide-react";
-import { StoreIcon as Store } from "./icons/spek-icons";
 import { formatDate } from "@/lib/format";
 import { CONDITION_LABEL } from "@/lib/labels";
 import { shopLinks } from "@/lib/shop-links";
@@ -12,13 +11,13 @@ export function ShopLinks({ model, className }: { model: ModelDetail; className?
   const onlyMarketplace = links.length > 0 && links.every((link) => link.kind === "marketplace");
 
   return (
-    <section className={`card space-y-3 p-5 ${className ?? ""}`} aria-label="Cek barangnya sendiri">
+    <section className={`card space-y-3 p-5 ${className ?? ""}`} aria-label="Link toko">
       <h2 className="font-display text-lg font-semibold">
-        Cek di toko
+        Beli di mana?
       </h2>
       {model.spec_url ? (
         <a href={model.spec_url} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full justify-center">
-          Situs resmi {model.brand}
+          Official site {model.brand}
           <ExternalLink aria-hidden="true" className="size-4" />
           <span className="sr-only">(buka di tab baru)</span>
         </a>
@@ -30,14 +29,13 @@ export function ShopLinks({ model, className }: { model: ModelDetail; className?
             return (
               <li key={`${link.condition}-${link.url}`} className="py-2.5 first:pt-0 last:pb-0">
                 <a href={link.url} target="_blank" rel="noopener noreferrer nofollow" className="flex items-start gap-2 font-semibold">
-                  <Store aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-ink-3" />
                   <span className="min-w-0 break-words">{link.store}</span>
                   <ExternalLink aria-hidden="true" className="mt-1 size-3.5 shrink-0" />
                   <span className="sr-only">(buka di tab baru)</span>
                 </a>
-                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-6 text-xs text-ink-3">
+                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-3">
                   <span className="tag">{CONDITION_LABEL[link.condition]}</span>
-                  <span>{link.kind === "toko_resmi" ? "Toko resmi" : "Marketplace"}</span>
+                  <span>{link.kind === "toko_resmi" ? "Official store" : "Marketplace"}</span>
                   <span className="min-w-0">{link.variant}</span>
                   {checked ? <span>dicek {checked}</span> : null}
                 </p>
@@ -47,8 +45,8 @@ export function ShopLinks({ model, className }: { model: ModelDetail; className?
         </ul>
       ) : null}
       <p className="text-xs leading-snug text-ink-3">
-        {onlyMarketplace ? "Belum ada toko resmi yang tercatat. Cek penjual dan garansinya. " : null}
-        Harga dan stok bisa berubah. Kami tidak dapat komisi dari tautan ini.
+        {onlyMarketplace ? "Belum ada official store-nya. Cek dulu penjual dan garansinya. " : null}
+        Harga dan stok bisa berubah. Kami nggak dapat komisi dari link ini.
       </p>
     </section>
   );

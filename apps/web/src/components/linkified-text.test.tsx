@@ -5,10 +5,10 @@ import { LinkifiedText, hostOf, splitLinks } from "./linkified-text";
 
 describe("splitLinks", () => {
   it("finds URLs and keeps the text around them", () => {
-    expect(splitLinks("Lihat https://psref.lenovo.com/a.pdf untuk detail.")).toEqual([
+    expect(splitLinks("Lihat https://psref.lenovo.com/a.pdf buat detail.")).toEqual([
       { type: "text", value: "Lihat " },
       { type: "link", value: "https://psref.lenovo.com/a.pdf" },
-      { type: "text", value: " untuk detail." },
+      { type: "text", value: " buat detail." },
     ]);
   });
 
@@ -21,7 +21,7 @@ describe("splitLinks", () => {
   });
 
   it("handles several links and none", () => {
-    expect(splitLinks("tidak ada tautan")).toEqual([{ type: "text", value: "tidak ada tautan" }]);
+    expect(splitLinks("nggak ada link")).toEqual([{ type: "text", value: "nggak ada link" }]);
     expect(splitLinks("a http://x.id/1 dan https://y.id/2").filter((p) => p.type === "link")).toHaveLength(2);
   });
 

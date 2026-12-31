@@ -23,7 +23,7 @@ interface BudgetFieldProps {
  * type and groups them with dots, so what you see is always the one format the database reads back:
  * "8.000.000". Letters and other shorthand ("jt", "juta") are simply dropped as you type them.
  */
-export function BudgetField({ defaultValue = "", error, id: fixedId, name = "anggaran", label = "Anggaran maksimal", suggestions = true, value: controlled, onValueChange }: BudgetFieldProps) {
+export function BudgetField({ defaultValue = "", error, id: fixedId, name = "anggaran", label = "Max budget", suggestions = true, value: controlled, onValueChange }: BudgetFieldProps) {
   const generatedId = useId();
   const id = fixedId ?? generatedId;
   const hintId = `${id}-hint`;
@@ -69,16 +69,16 @@ export function BudgetField({ defaultValue = "", error, id: fixedId, name = "ang
         </p>
       ) : null}
       <p id={hintId} className="field-hint">
-        Batas paling tinggi, dalam rupiah.
+        Maksimal, dalam rupiah.
       </p>
       {suggestions ? (
-        <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Pilih anggaran cepat">
+        <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Pilih budget cepat">
           {BUDGET_SUGGESTIONS.map((amount) => (
             <button
               key={amount}
               type="button"
               onClick={() => setValue(groupDigits(String(amount)))}
-              aria-label={`Isi anggaran ${formatRupiah(amount)}`}
+              aria-label={`Isi budget ${formatRupiah(amount)}`}
               className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-surface px-3.5 text-sm font-semibold text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
             >
               {formatRupiah(amount)}

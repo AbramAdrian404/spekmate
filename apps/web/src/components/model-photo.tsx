@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { type ReactNode, useState } from "react";
+import { photoFrame } from "@/lib/photo-frame";
 import { isOptimisablePhoto } from "@/lib/photo-hosts";
 import type { ModelImage } from "@/lib/types";
-import { LaptopArt } from "./laptop-art";
 
 interface Props {
   image: ModelImage | null | undefined;
@@ -16,7 +16,7 @@ interface Props {
   sizes?: string;
   /** Draw the photo's own plate. Off when the photo sits on a plate its parent already draws. */
   plate?: boolean;
-  /** Shown when the photo cannot be loaded at all (the maker's server is down or blocks it). Defaults to the drawn laptop. */
+  /** Shown when the photo cannot be loaded at all (the maker's server is down or blocks it). Defaults to one short line. */
   fallback?: ReactNode;
 }
 
@@ -32,25 +32,32 @@ export function ModelPhoto({ image, fallbackAlt, className = "", priority = fals
   const [failed, setFailed] = useState(false);
   if (!image) return null;
   if (failed) {
-    // A broken photo would show its alt text over the card. The drawn laptop keeps the card whole instead.
+    // A broken photo would show its alt text over the card. One short line says it instead.
     return (
       <div className={`${plate ? "photo-plate rounded-xl" : ""} relative grid place-items-center overflow-hidden ${className}`}>
-        {fallback ?? <LaptopArt className="w-3/4 max-w-[15rem]" />}
+        {fallback ?? <span className="px-3 text-center text-sm text-ink-3">Foto belum bisa dimuat</span>}
       </div>
     );
   }
   const alt = image.alt?.trim() || fallbackAlt;
   const optimise = isOptimisablePhoto(image.url) && !optimiserFailed;
+  const frame = photoFrame(image.url);
+  // A photo that is enlarged needs a larger file.
+  const fileSizes = frame ? sizes.replace(/([\d.]+)(vw|rem)/g, (_, size, unit) => `${Math.ceil(Number(size) * Math.max(1, frame.zoom))}${unit}`) : sizes;
 
   return (
     <div className={`${plate ? "photo-plate rounded-xl" : ""} relative overflow-hidden ${className}`}>
+      {/* The positions in photo-frame.ts are measured in a 4:3 box, so the photo gets one whatever shape its parent is. No transform on these two: it would stop the blending with the page. */}
+      <div className="absolute inset-0 flex justify-center">
+      <div className={`relative h-full shrink-0 ${frame ? "aspect-[4/3]" : "w-full"}`}>
+      <div className="photo-img absolute inset-0 origin-top-left" style={frame ? { transform: frame.transform, clipPath: frame.clipPath } : undefined}>
       {optimise ? (
         <Image
           src={image.url}
           alt={alt}
           fill
-          sizes={sizes}
-          className="photo-img object-contain"
+          sizes={fileSizes}
+          className="object-contain"
           loading={priority ? "eager" : "lazy"}
           {...(priority ? { fetchPriority: "high" as const } : {})}
           onError={() => setOptimiserFailed(true)}
@@ -60,13 +67,16 @@ export function ModelPhoto({ image, fallbackAlt, className = "", priority = fals
         <img
           src={image.url}
           alt={alt}
-          className="photo-img absolute inset-0 size-full object-contain"
+          className="absolute inset-0 size-full object-contain"
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           onError={() => setFailed(true)}
           {...(priority ? { fetchPriority: "high" as const } : {})}
         />
       )}
+      </div>
+      </div>
+      </div>
     </div>
   );
 }

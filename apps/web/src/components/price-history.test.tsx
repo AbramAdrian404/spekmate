@@ -79,17 +79,17 @@ describe("PriceHistory", () => {
     const rows = within(table).getAllByRole("row", { hidden: true }).slice(1);
     expect(rows).toHaveLength(4);
     expect(rows[0]).toHaveTextContent("29 Jan 2030");
-    expect(rows[1]).toHaveTextContent("tidak tampil");
+    expect(rows[1]).toHaveTextContent("nggak tampil");
     expect(rows[1]).toHaveTextContent("habis");
   });
 
   it("keeps new and used apart and says when the lowest price was sold out", () => {
     const used = group([shop([["2030-01-15", 4_000_000]])], { condition: "bekas", lowest: { price: 4_000_000, checked_on: "2030-01-15", stock: "habis", source: "Titip teman", source_is_link: false } });
     render(<PriceHistory idPrefix="x" groups={[group([shop(THREE)]), used]} />);
-    const block = screen.getByRole("region", { name: "Riwayat harga bekas" });
+    const block = screen.getByRole("region", { name: "Price history (bekas)" });
     expect(block).toHaveTextContent("Rp4.000.000 di Titip teman, 15 Jan 2030, tapi stoknya habis");
     expect(within(block).queryByRole("link")).toBeNull();
-    expect(screen.getByRole("region", { name: "Riwayat harga baru" })).not.toHaveTextContent("Rp4.000.000");
+    expect(screen.getByRole("region", { name: "Price history (baru)" })).not.toHaveTextContent("Rp4.000.000");
   });
 
   it("renders nothing without any price", () => {

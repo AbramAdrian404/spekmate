@@ -18,7 +18,7 @@ function Counts({ need }: { need: NeedCount }) {
   return (
     <>
       <span className={need.suitable > 0 ? "font-semibold text-ink" : "text-ink-3"}>{need.suitable} cocok</span>
-      {need.with_notes > 0 ? <span className="text-ink-3">{need.with_notes} dengan catatan</span> : null}
+      {need.with_notes > 0 ? <span className="text-ink-3">{need.with_notes} ada minusnya</span> : null}
     </>
   );
 }
@@ -35,13 +35,10 @@ export function MarketBands({ bands, caption }: { bands: PriceBand[]; caption: s
             <tr>
               <th scope="col">Harga</th>
               {needs.map((need) => {
-                const { Icon, tone } = needVisual(need.need_id);
+                const { tone } = needVisual(need.need_id);
                 return (
                   <th key={need.need_id} scope="col" className={`tone-${tone}`}>
-                    <span className="flex items-center gap-2">
-                      <Icon aria-hidden="true" className="size-5 shrink-0" />
-                      {need.short_name}
-                    </span>
+                    {need.short_name}
                   </th>
                 );
               })}

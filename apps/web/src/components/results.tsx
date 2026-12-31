@@ -1,4 +1,3 @@
-import { SearchX } from "lucide-react";
 import Link from "next/link";
 import { ApiProblem } from "@/components/api-problem";
 import { ComparisonPanel } from "@/components/comparison-panel";
@@ -41,16 +40,16 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
     <section aria-labelledby="hasil" className="mt-10 space-y-6">
       <div className="space-y-2">
         <h2 id="hasil" className="text-2xl font-semibold sm:text-3xl" tabIndex={-1}>
-          {count === 0 ? "Belum ada yang cocok" : count === 1 ? "1 rekomendasi" : `${count} rekomendasi`} untuk{" "}
+          {count === 0 ? "Belum ada yang cocok" : count === 1 ? "1 rekomendasi" : `${count} rekomendasi`} buat{" "}
           {joinNeeds(response.needs.map((need) => need.name)).toLowerCase()}
         </h2>
         <p className="text-ink-2">
-          Anggaran sampai <strong className="tabular text-ink">{formatRupiah(input.budget)}</strong>, {conditionText}
-          {input.storageMinGb ? <>, penyimpanan minimal {formatStorage(input.storageMinGb)}</> : null}
+          Budget sampai <strong className="tabular text-ink">{formatRupiah(input.budget)}</strong>, {conditionText}
+          {input.storageMinGb ? <>, min storage {formatStorage(input.storageMinGb)}</> : null}
           {input.portable ? ", sering dibawa" : null}.{" "}
           {count > 0 ? (
             <>
-              Diurutkan dari yang paling pas; <Link href="/cara-menilai#urutan">begini cara urutannya</Link>.
+              Urut dari yang paling pas, <Link href="/cara-menilai#urutan">lihat cara ngurutinnya</Link>.
             </>
           ) : null}
         </p>
@@ -58,12 +57,10 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
 
       {count === 0 ? (
         <div className="callout" data-tone="info" role="status">
-          <SearchX aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
           <div className="space-y-1">
-            <p className="font-semibold">Tidak ada laptop di database kami yang memenuhi semua syarat.</p>
+            <p className="font-semibold">Nggak ada laptop di list kami yang pas sama semua pilihanmu.</p>
             <p>
-              Coba naikkan anggaran, turunkan syarat penyimpanan, atau pilih baru dan bekas sekaligus. Alasan setiap pilihan yang
-              tersingkir ada di bawah.
+              Coba naikin budget, turunin min storage, atau pilih baru dan bekas sekaligus. Alasan yang nggak masuk ada di bawah.
             </p>
           </div>
         </div>
@@ -91,7 +88,7 @@ export async function Results({ input, retryHref }: { input: ConsultInput; retry
         </aside>
       ) : null}
 
-      {checked ? <p className="text-sm text-ink-3">Data terakhir dicek {checked}.</p> : null}
+      {checked ? <p className="text-sm text-ink-3">Data per {checked}.</p> : null}
     </section>
   );
 }

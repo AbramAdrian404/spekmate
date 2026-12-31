@@ -45,9 +45,9 @@ export function budgetSentences(bands: PriceBand[]): string[] {
   const budgets = [...new Set(starts.flatMap((need) => (need.from === null ? [] : [need.from])))].sort((a, b) => a - b);
   const sentences = budgets.map((from) => {
     const names = joinWords(starts.filter((need) => need.from === from).map((need) => need.name.toLowerCase()));
-    return from === 0 ? `Untuk ${names}, yang paling murah pun kebanyakan sudah cocok.` : `Untuk ${names}, mulai ${formatRupiahCompact(from)} paling tidak separuhnya cocok.`;
+    return from === 0 ? `Buat ${names}, yang paling murah pun kebanyakan sudah cocok.` : `Buat ${names}, mulai ${formatRupiahCompact(from)} minimal separuhnya cocok.`;
   });
   const never = starts.filter((need) => need.from === null).map((need) => need.name.toLowerCase());
-  if (never.length > 0) sentences.push(`Untuk ${joinWords(never)}, di harga berapa pun yang benar-benar cocok masih sedikit.`);
+  if (never.length > 0) sentences.push(`Buat ${joinWords(never)}, di harga berapa pun yang beneran cocok masih sedikit.`);
   return sentences;
 }

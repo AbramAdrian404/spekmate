@@ -19,20 +19,20 @@ describe("HeroStage", () => {
     expect(screen.getByText("Dell Latitude 5400")).toBeInTheDocument();
     expect(screen.getByText("Rp3,1 jt")).toBeInTheDocument();
     expect(screen.getByText(/Dicek 8 Okt 2026/)).toBeInTheDocument();
-    expect(screen.getByText(/Harga acuan · bekas/)).toBeInTheDocument();
-    expect(screen.getByText("Untuk kuliah dan kantor")).toBeInTheDocument();
+    expect(screen.getByText(/Harga · bekas/)).toBeInTheDocument();
+    expect(screen.getByText("Buat kuliah dan kantor")).toBeInTheDocument();
     expect(screen.getByText(/Sebagian menempel, sebagian lewat slot/)).toBeInTheDocument();
     expect(screen.getByText(/Bisa diganti/)).toBeInTheDocument();
   });
 
   it("is decoration for screen readers: the same result is listed in full further down the page", () => {
-    const { container } = render(<HeroStage featured={recommendation()} needName="Pemrograman" />);
+    const { container } = render(<HeroStage featured={recommendation()} needName="Coding" />);
     expect(container.firstElementChild).toHaveAttribute("aria-hidden", "true");
   });
 
   it("without a result, names what the site checks and shows no number at all", () => {
     const { container } = render(<HeroStage featured={null} needName={null} />);
-    expect(screen.getByText("Harga acuan")).toBeInTheDocument();
+    expect(screen.getByText("Harga")).toBeInTheDocument();
     expect(screen.getByText("Hasil penilaian")).toBeInTheDocument();
     expect(screen.getByText("Info upgrade RAM dan SSD")).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/Rp\d/);
