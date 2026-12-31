@@ -4,11 +4,11 @@ import type { Assessment, ModelSummary, NeedInfo, Recommendation } from "@/lib/t
 export const PORTABILITY: Recommendation["portability"] = {
   verdict: "cocok",
   label: "Enak dibawa tiap hari",
-  reason: "Bobot 1,4 kg, baterai 50 Wh, ukuran layar 14 inci.",
+  reason: "Berat 1,4 kg, baterai 50 Wh, ukuran layar 14 inch.",
   criteria: [
-    { key: "weight", label: "Bobot", status: "nyaman", status_label: "Nyaman", value_text: "1,4 kg" },
-    { key: "battery", label: "Baterai", status: "nyaman", status_label: "Nyaman", value_text: "50 Wh" },
-    { key: "screen", label: "Ukuran layar", status: "nyaman", status_label: "Nyaman", value_text: "14 inci" },
+    { key: "weight", label: "Berat", status: "nyaman", status_label: "Aman", value_text: "1,4 kg" },
+    { key: "battery", label: "Baterai", status: "nyaman", status_label: "Aman", value_text: "50 Wh" },
+    { key: "screen", label: "Ukuran layar", status: "nyaman", status_label: "Aman", value_text: "14 inch" },
   ],
 };
 
@@ -24,12 +24,12 @@ export function recommendation(overrides: Partial<Recommendation> = {}): Recomme
     price_fit: "dalam_anggaran",
     verdict: "cocok",
     verdict_label: "Cocok",
-    reason: "Semua kriteria yang dinilai sudah nyaman: prosesor, RAM, penyimpanan.",
+    reason: "Semua spek yang dinilai sudah aman: prosesor, RAM, storage.",
     criteria: [
-      { key: "cpu", label: "Prosesor", status: "nyaman", status_label: "Nyaman", value_text: "Tingkat 3 dari 5", minimum_text: "Tingkat 2", comfortable_text: "Tingkat 3" },
-      { key: "ram", label: "RAM", status: "nyaman", status_label: "Nyaman", value_text: "16 GB", minimum_text: "8 GB", comfortable_text: "16 GB" },
+      { key: "cpu", label: "Prosesor", status: "nyaman", status_label: "Aman", value_text: "Level 3 dari 5", minimum_text: "Level 2", comfortable_text: "Level 3" },
+      { key: "ram", label: "RAM", status: "nyaman", status_label: "Aman", value_text: "16 GB", minimum_text: "8 GB", comfortable_text: "16 GB" },
     ],
-    need_fit: [{ need_id: "pemrograman", short_name: "Pemrograman", verdict: "cocok", verdict_label: "Cocok" }],
+    need_fit: [{ need_id: "pemrograman", short_name: "Coding", verdict: "cocok", verdict_label: "Cocok" }],
     portability: PORTABILITY,
     warnings: [],
     upgrade: {
@@ -37,7 +37,7 @@ export function recommendation(overrides: Partial<Recommendation> = {}): Recomme
       storage: { label: "Bisa diganti", note: "bisa diganti dengan yang lebih besar" },
     },
     storage_note: null,
-    why: ["Cocok untuk pemrograman", "Harga acuan Rp8.575.750, di bawah anggaran Rp10.000.000", "Tidak ada peringatan umum"],
+    why: ["Cocok buat coding", "Harga Rp8.575.750, di bawah budget Rp10.000.000", "Nggak ada hal yang perlu tahu"],
     ...overrides,
   };
 }
@@ -48,11 +48,11 @@ export function assessment(overrides: Partial<Assessment> = {}): Assessment {
     need_name: "Kuliah dan kantor",
     verdict: "cocok",
     verdict_label: "Cocok",
-    reason: "Semua kriteria yang dinilai sudah nyaman.",
+    reason: "Semua spek yang dinilai sudah aman.",
     criteria: [
-      { key: "cpu", label: "Prosesor", status: "nyaman", status_label: "Nyaman", value_text: "Tingkat 3 dari 5", minimum_text: "Tingkat 2", comfortable_text: "Tingkat 3" },
-      { key: "ram", label: "RAM", status: "cukup", status_label: "Cukup", value_text: "8 GB", minimum_text: "8 GB", comfortable_text: "16 GB" },
-      { key: "gpu", label: "Grafis", status: "tidak_dinilai", status_label: "Tidak dinilai", value_text: null, minimum_text: null, comfortable_text: null },
+      { key: "cpu", label: "Prosesor", status: "nyaman", status_label: "Aman", value_text: "Level 3 dari 5", minimum_text: "Level 2", comfortable_text: "Level 3" },
+      { key: "ram", label: "RAM", status: "cukup", status_label: "Pas-pasan", value_text: "8 GB", minimum_text: "8 GB", comfortable_text: "16 GB" },
+      { key: "gpu", label: "Grafis", status: "tidak_dinilai", status_label: "Nggak dinilai", value_text: null, minimum_text: null, comfortable_text: null },
     ],
     ...overrides,
   };
@@ -66,14 +66,14 @@ export function modelSummary(overrides: Partial<ModelSummary> = {}): ModelSummar
     name: "Lenovo ThinkPad T480",
     year: 2018,
     sales_status: "bekas_saja",
-    summary: "Laptop bisnis 14 inci rilisan 2018 yang mudah dibongkar.",
+    summary: "Laptop bisnis 14 inch rilisan 2018 yang mudah dibongkar.",
     conditions: ["bekas"],
     variant_count: 2,
     price_ranges: [{ condition: "bekas", low: 3_150_000, high: 5_850_000 }],
     best_verdicts: [
       { need_id: "kuliah-dan-kantor", short_name: "Kuliah & kantor", verdict: "cocok", verdict_label: "Cocok" },
-      { need_id: "pemrograman", short_name: "Pemrograman", verdict: "bisa_dengan_catatan", verdict_label: "Bisa, dengan catatan" },
-      { need_id: "game-ringan", short_name: "Game ringan", verdict: "bisa_dengan_catatan", verdict_label: "Bisa, dengan catatan" },
+      { need_id: "pemrograman", short_name: "Coding", verdict: "bisa_dengan_catatan", verdict_label: "Bisa, tapi ada minusnya" },
+      { need_id: "game-ringan", short_name: "Game ringan", verdict: "bisa_dengan_catatan", verdict_label: "Bisa, tapi ada minusnya" },
       { need_id: "game-berat", short_name: "Game berat", verdict: "kurang_cocok", verdict_label: "Kurang cocok" },
     ],
     highlights: {
@@ -91,5 +91,5 @@ export function modelSummary(overrides: Partial<ModelSummary> = {}): ModelSummar
 
 export const NEEDS: NeedInfo[] = [
   { id: "kuliah-dan-kantor", name: "Kuliah dan kantor", short_name: "Kuliah & kantor", description: "Dokumen, rapat online, browsing." },
-  { id: "pemrograman", name: "Pemrograman", short_name: "Pemrograman", description: "Menulis dan menjalankan kode." },
+  { id: "pemrograman", name: "Coding", short_name: "Coding", description: "Menulis dan menjalankan kode." },
 ];

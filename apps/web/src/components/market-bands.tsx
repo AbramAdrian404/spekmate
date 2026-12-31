@@ -18,7 +18,7 @@ function Counts({ need }: { need: NeedCount }) {
   return (
     <>
       <span className={need.suitable > 0 ? "font-semibold text-ink" : "text-ink-3"}>{need.suitable} cocok</span>
-      {need.with_notes > 0 ? <span className="text-ink-3">{need.with_notes} dengan catatan</span> : null}
+      {need.with_notes > 0 ? <span className="text-ink-3">{need.with_notes} ada minusnya</span> : null}
     </>
   );
 }

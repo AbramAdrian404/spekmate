@@ -17,7 +17,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
   return (
     <>
       <a href="#isi" className="skip-link">
-        Lewati ke isi halaman
+        Skip ke konten
       </a>
       <SiteHeader entries={models.ok ? searchEntries(models.data.items) : []} />
       <main id="isi" className="flex-1">

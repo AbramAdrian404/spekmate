@@ -27,10 +27,10 @@ describe("market wording", () => {
 
   it("says the same in sentences", () => {
     expect(budgetSentences(BANDS)).toEqual([
-      "Untuk kuliah, yang paling murah pun kebanyakan sudah cocok.",
-      "Untuk desain, mulai Rp7 jt paling tidak separuhnya cocok.",
-      "Untuk game, mulai Rp10 jt paling tidak separuhnya cocok.",
-      "Untuk berat, di harga berapa pun yang benar-benar cocok masih sedikit.",
+      "Buat kuliah, yang paling murah pun kebanyakan sudah cocok.",
+      "Buat desain, mulai Rp7 jt minimal separuhnya cocok.",
+      "Buat game, mulai Rp10 jt minimal separuhnya cocok.",
+      "Buat berat, di harga berapa pun yang beneran cocok masih sedikit.",
     ]);
   });
 

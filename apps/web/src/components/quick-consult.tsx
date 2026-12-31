@@ -42,20 +42,20 @@ export function QuickConsult({ needs }: { needs: NeedInfo[] }) {
 
   const status =
     picked.length === 0
-      ? "Boleh pilih lebih dari satu."
+      ? "Bisa pilih lebih dari satu."
       : picked.length === 1
         ? "1 kebutuhan dipilih."
-        : `${picked.length} kebutuhan dipilih. Laptopnya harus cocok untuk semuanya sekaligus.`;
+        : `${picked.length} kebutuhan dipilih. Nanti dicari yang cocok buat semuanya.`;
 
   return (
     <Form
       action="/konsultasi#hasil"
       onSubmit={onSubmit}
       className="grid gap-8 rounded-3xl bg-surface-2 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14"
-      aria-label="Temukan laptop cepat"
+      aria-label="Cari rekomendasi cepat"
     >
       <fieldset ref={fieldsetRef} aria-required="true" aria-describedby={missing ? `${statusId} ${errorId}` : statusId} className="min-w-0">
-        <legend className="field-label">Untuk apa laptopnya?</legend>
+        <legend className="field-label">Laptopnya buat apa?</legend>
         <div className="flex flex-wrap gap-2.5">
           {needs.map((need) => {
             const { tone } = needVisual(need.id);
@@ -91,7 +91,7 @@ export function QuickConsult({ needs }: { needs: NeedInfo[] }) {
         <BudgetField suggestions />
         <button type="submit" className="btn btn-primary btn-lg w-full">
           <Search aria-hidden="true" className="size-5" />
-          Cari laptop
+          Cari sekarang
         </button>
       </div>
     </Form>

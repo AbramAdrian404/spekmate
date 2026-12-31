@@ -6,17 +6,17 @@
 const STEPS = [
   {
     title: "Pilih kebutuhan",
-    text: "Boleh lebih dari satu.",
+    text: "Bisa lebih dari satu.",
     tone: "blue",
   },
   {
-    title: "Isi anggaran",
-    text: "Batas paling tinggi yang mau dikeluarkan.",
+    title: "Isi budget",
+    text: "Maksimal mau keluar berapa.",
     tone: "violet",
   },
   {
-    title: "Baca alasannya",
-    text: "Tiap laptop ada keterangan bagian mana yang cukup dan mana yang kurang.",
+    title: "Lihat hasilnya",
+    text: "Tiap laptop ada plus minusnya, jadi tahu kenapa direkomendasiin.",
     tone: "mint",
   },
 ] as const;
@@ -26,7 +26,7 @@ export function HowItWorks() {
     <section id="cara-kerja" aria-labelledby="cara-kerja-judul" className="steps-section relative overflow-hidden py-20 sm:py-28">
       <div className="container-page relative">
         <h2 id="cara-kerja-judul" className="section-title">
-          Cara kerjanya
+          How it works
         </h2>
 
         <ol className="steps-podium mt-16 grid items-end gap-6 lg:grid-cols-3 lg:gap-5">

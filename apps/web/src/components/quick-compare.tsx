@@ -18,13 +18,13 @@ export function QuickCompare({ results }: { results: Recommendation[] }) {
     <section aria-labelledby="banding-cepat" className="card space-y-6 p-5 sm:p-7">
       <div>
         <h2 id="banding-cepat" className="text-xl font-semibold sm:text-2xl">
-          Perbandingan sekilas
+          Quick compare
         </h2>
-        <p className="mt-1 text-ink-2">Harga acuan dan posisi tiap laptop terhadap batas kebutuhanmu. Rincian ada di kartu masing-masing.</p>
+        <p className="mt-1 text-ink-2">Harga dan seberapa pas tiap laptop buat kebutuhanmu. Detailnya ada di bawah.</p>
       </div>
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-ink">Harga acuan</h3>
+        <h3 className="mb-3 text-sm font-semibold text-ink">Harga</h3>
         <ul className="space-y-2.5">
           {results.map((item) => (
             <li key={`${item.variant_id}-${item.condition}`} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 sm:grid-cols-[1.75rem_minmax(0,14rem)_minmax(0,1fr)_6rem]">
@@ -47,11 +47,11 @@ export function QuickCompare({ results }: { results: Recommendation[] }) {
       {rows.length > 0 ? (
         <div className="table-wrap">
           <table className="w-full min-w-[28rem] border-separate border-spacing-y-1.5 text-sm">
-            <caption className="sr-only">Posisi tiap laptop terhadap batas kebutuhan, per kriteria</caption>
+            <caption className="sr-only">Seberapa pas tiap laptop, per spek</caption>
             <thead>
               <tr>
                 <th scope="col" className="w-36 text-left font-semibold text-ink">
-                  Kriteria
+                  Spek
                 </th>
                 {results.map((item) => (
                   <th key={`${item.variant_id}-${item.condition}`} scope="col" className="px-1 text-center">
@@ -74,13 +74,13 @@ export function QuickCompare({ results }: { results: Recommendation[] }) {
                     const status = criterion?.status ?? "belum_ada_data";
                     return (
                       <td key={`${item.variant_id}-${item.condition}`} className="px-1">
-                        <span className="mx-auto flex w-16 gap-0.5" title={`${criterion?.value_text ?? "belum diketahui"}: ${criterion?.status_label ?? "Belum ada data"}`}>
+                        <span className="mx-auto flex w-16 gap-0.5" title={`${criterion?.value_text ?? "belum ada info"}: ${criterion?.status_label ?? "Belum ada data"}`}>
                           {[1, 2, 3].map((segment) => (
                             <span key={segment} aria-hidden="true" className={cn("h-2.5 flex-1 rounded-sm", segment <= LEVEL[status] ? TONE[status] : "bg-surface-2 ring-1 ring-inset ring-line")} />
                           ))}
                         </span>
                         <span className="sr-only">
-                          {criterion?.value_text ?? "belum diketahui"}, {criterion?.status_label ?? "belum ada data"}
+                          {criterion?.value_text ?? "belum ada info"}, {criterion?.status_label ?? "belum ada data"}
                         </span>
                       </td>
                     );
@@ -92,7 +92,7 @@ export function QuickCompare({ results }: { results: Recommendation[] }) {
         </div>
       ) : null}
 
-      <p className="text-xs text-ink-3">Tiga segmen penuh berarti nyaman, dua berarti cukup, satu berarti kurang. Kosong berarti belum ada datanya.</p>
+      <p className="text-xs text-ink-3">Tiga garis artinya aman, dua pas-pasan, satu kurang. Kalau kosong, datanya belum ada.</p>
     </section>
   );
 }

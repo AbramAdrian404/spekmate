@@ -99,7 +99,7 @@ function HistoryTable({ shops, caption }: { shops: ShopHistory[]; caption: strin
   return (
     <details className="group">
       <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-accent [&::-webkit-details-marker]:hidden">
-        Lihat semua pengecekan
+        Lihat semua data
         <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
       </summary>
       <div className="table-wrap mt-2">
@@ -120,8 +120,8 @@ function HistoryTable({ shops, caption }: { shops: ShopHistory[]; caption: strin
                 <td>
                   <SourceLink source={row.source} isLink={row.isLink} />
                 </td>
-                <td className="whitespace-nowrap tabular">{typeof row.price === "number" ? formatRupiah(row.price) : "tidak tampil"}</td>
-                <td>{row.stock ? STOCK_TEXT[row.stock] : "tidak dicatat"}</td>
+                <td className="whitespace-nowrap tabular">{typeof row.price === "number" ? formatRupiah(row.price) : "nggak tampil"}</td>
+                <td>{row.stock ? STOCK_TEXT[row.stock] : "nggak dicatat"}</td>
               </tr>
             ))}
           </tbody>
@@ -147,17 +147,17 @@ export function PriceHistory({ groups, idPrefix }: { groups: PriceHistoryGroup[]
         return (
           <section key={group.condition} aria-labelledby={headingId} className="space-y-3">
             <h4 id={headingId} className="font-semibold">
-              Riwayat harga {name}
+              Price history ({name})
             </h4>
             <p className="text-ink-2">
-              Terendah <strong className="font-semibold text-ink tabular">{formatRupiah(group.lowest.price)}</strong> di{" "}
+              Termurah <strong className="font-semibold text-ink tabular">{formatRupiah(group.lowest.price)}</strong> di{" "}
               <SourceLink source={group.lowest.source} isLink={group.lowest.source_is_link} />, {formatDate(group.lowest.checked_on)}
               {group.lowest.stock === "habis" ? ", tapi stoknya habis" : null}. Terakhir dicek {formatDate(group.last_checked)}.
             </p>
             {chart ? <LineChart chart={chart} /> : null}
             {chart ? null : (
               <p className="text-sm text-ink-3">
-                {dates.size === 1 ? "Baru dicek sekali" : "Pengecekannya belum cukup"}, jadi naik turunnya belum kelihatan.
+                {dates.size === 1 ? "Baru dicek sekali" : "Datanya belum cukup"}, jadi belum kelihatan naik turunnya.
               </p>
             )}
             {dates.size > 1 ? <HistoryTable shops={group.shops} caption={`Semua pengecekan harga ${name}`} /> : null}

@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const model = await fetchModel(id);
   return {
     title: model.name,
-    description: model.summary ?? `Spesifikasi, harga bertanggal, dan penilaian ${model.name} untuk tiap kebutuhan.`,
+    description: model.summary ?? `Spek, harga, dan cocok buat apa: ${model.name} buat tiap kebutuhan.`,
   };
 }
 
@@ -57,7 +57,7 @@ export default async function ModelPage({ params }: Props) {
           <nav aria-label="Posisi halaman" className="text-sm text-ink-3">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/laptop">Daftar laptop</Link>
+                <Link href="/laptop">Semua laptop</Link>
               </li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-ink-2">
@@ -69,7 +69,7 @@ export default async function ModelPage({ params }: Props) {
           <p className="flex flex-wrap items-center gap-2 text-ink-2">
             {model.year ? <span>Rilis {model.year}</span> : null}
             {status ? <span className="tag">{status}</span> : null}
-            <span>{model.variant_count === 1 ? "1 konfigurasi" : `${model.variant_count} konfigurasi`}</span>
+            <span>{model.variant_count === 1 ? "1 varian" : `${model.variant_count} varian`}</span>
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <SaveButton id={model.id} name={model.name} variant="text" />
@@ -98,9 +98,9 @@ export default async function ModelPage({ params }: Props) {
           ) : null}
           <ShopLinks model={model} className="lg:hidden" />
           {model.watch_out ? (
-            <aside className="callout" data-tone="warn" aria-label="Yang perlu diperhatikan">
+            <aside className="callout" data-tone="warn" aria-label="Good to know">
               <div className="space-y-1">
-                <p className="font-semibold">Perlu diperhatikan</p>
+                <p className="font-semibold">Good to know</p>
                 <p>{model.watch_out}</p>
                 {model.common_issues ? <p>{model.common_issues}</p> : null}
               </div>
@@ -118,9 +118,9 @@ export default async function ModelPage({ params }: Props) {
           ))}
         </div>
 
-        <aside aria-label="Ringkasan" className="space-y-5">
+        <aside aria-label="Sekilas" className="space-y-5">
           <section className="card space-y-3 p-5">
-            <h2 className="font-display text-lg font-semibold">Ringkasan</h2>
+            <h2 className="font-display text-lg font-semibold">Sekilas</h2>
             <dl className="space-y-2">
               {groups.map((group) => (
                 <div key={group.verdict} className="space-y-1">
@@ -131,12 +131,12 @@ export default async function ModelPage({ params }: Props) {
                 </div>
               ))}
             </dl>
-            <p className="text-xs text-ink-3">Menurut konfigurasi terbaiknya.</p>
+            <p className="text-xs text-ink-3">Dihitung dari varian terbaiknya.</p>
           </section>
 
           {model.price_ranges.length > 0 ? (
             <section className="card space-y-2 p-5">
-              <h2 className="font-display text-lg font-semibold">Kisaran harga</h2>
+              <h2 className="font-display text-lg font-semibold">Range harga</h2>
               {model.price_ranges.map((range) => (
                 <p key={range.condition} className="flex flex-wrap items-baseline gap-x-2">
                   <span className="tag">{CONDITION_LABEL[range.condition]}</span>
@@ -149,8 +149,8 @@ export default async function ModelPage({ params }: Props) {
           <ShopLinks model={model} className="hidden lg:block" />
 
           {model.variants.length > 1 ? (
-            <nav aria-label="Konfigurasi" className="card p-5">
-              <h2 className="mb-2 font-display text-lg font-semibold">Konfigurasi</h2>
+            <nav aria-label="Varian" className="card p-5">
+              <h2 className="mb-2 font-display text-lg font-semibold">Varian</h2>
               <ul className="space-y-1.5 text-sm">
                 {model.variants.map((variant) => (
                   <li key={variant.id}>
@@ -162,7 +162,7 @@ export default async function ModelPage({ params }: Props) {
           ) : null}
 
           <section className="space-y-2 text-sm text-ink-3">
-            {checked ? <p>Data model ini dicek {checked}.</p> : null}
+            {checked ? <p>Data per {checked}.</p> : null}
           </section>
         </aside>
       </div>

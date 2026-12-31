@@ -14,7 +14,7 @@ import { ModelPhoto } from "./model-photo";
 import { VerdictBadge } from "./verdict-badge";
 
 function betterWord(label: string, count: number): string {
-  const word = label.startsWith("Harga") ? "murah" : label === "Bobot" ? "ringan" : ["Baterai", "RAM", "Penyimpanan"].includes(label) ? "besar" : "tinggi";
+  const word = label.startsWith("Harga") ? "murah" : label === "Berat" ? "ringan" : ["Baterai", "RAM", "Storage"].includes(label) ? "besar" : "tinggi";
   return `${count > 2 ? "Paling" : "Lebih"} ${word}`;
 }
 
@@ -73,7 +73,7 @@ export function CompareTable({ models, entries }: { models: ModelDetail[]; entri
                     </Link>
                     {model.variants.length > 1 ? (
                       <select
-                        aria-label={`Konfigurasi ${model.name}`}
+                        aria-label={`Varian ${model.name}`}
                         value={variant.id}
                         onChange={(event) => setChosen((current) => ({ ...current, [model.id]: event.target.value }))}
                         className="field-input mt-2 min-h-10 px-3 py-1.5 text-sm"
@@ -89,7 +89,7 @@ export function CompareTable({ models, entries }: { models: ModelDetail[]; entri
                     )}
                     <button type="button" onClick={() => show(ids.filter((id) => id !== model.id))} className="mt-2 inline-flex min-h-9 cursor-pointer items-center gap-1 text-sm font-medium text-ink-2 hover:text-ink">
                       <X aria-hidden="true" className="size-4" />
-                      Hapus<span className="sr-only"> {model.name}</span>
+                      Remove<span className="sr-only"> {model.name}</span>
                     </button>
                   </th>
                 ))}
@@ -110,7 +110,7 @@ export function CompareTable({ models, entries }: { models: ModelDetail[]; entri
                         {cell.verdict && cell.text ? (
                           <VerdictBadge verdict={cell.verdict} label={cell.text} size="sm" />
                         ) : (
-                          <span className={cn("block", cell.text ? "text-ink" : "text-ink-3", row.better[index] && "font-semibold")}>{cell.text ?? (cell.detail ? "-" : "Belum diketahui")}</span>
+                          <span className={cn("block", cell.text ? "text-ink" : "text-ink-3", row.better[index] && "font-semibold")}>{cell.text ?? (cell.detail ? "-" : "Belum ada info")}</span>
                         )}
                         {cell.detail ? <span className="block text-sm text-ink-3">{cell.detail}</span> : null}
                         {row.better[index] ? <span className="block text-sm font-medium text-[var(--cocok-fg)]">{betterWord(row.label, columns.length)}</span> : null}

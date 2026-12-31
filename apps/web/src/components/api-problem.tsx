@@ -6,7 +6,7 @@ export function ApiProblem({ error, retryHref }: { error: Pick<ApiError, "visito
   return (
     <div className="callout" data-tone="bad" role="alert">
       <div className="space-y-2">
-        <p className="font-semibold">Data belum bisa dimuat</p>
+        <p className="font-semibold">Datanya gagal dimuat</p>
         <p>{error.visitorMessage}</p>
         {retryHref ? (
           <p>

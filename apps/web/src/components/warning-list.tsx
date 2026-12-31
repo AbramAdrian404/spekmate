@@ -3,9 +3,9 @@ import type { Warning } from "@/lib/types";
 export function WarningList({ warnings, note = true }: { warnings: Warning[]; note?: boolean }) {
   if (warnings.length === 0) return null;
   return (
-    <section aria-label="Peringatan umum" className="callout flex-col gap-2" data-tone="warn">
+    <section aria-label="Good to know" className="callout flex-col gap-2" data-tone="warn">
       <p className="font-semibold">
-        {warnings.length === 1 ? "1 peringatan umum" : `${warnings.length} peringatan umum`}
+        {warnings.length === 1 ? "1 hal yang perlu kamu tahu" : `${warnings.length} hal yang perlu kamu tahu`}
       </p>
       <ul className="space-y-1.5 pl-1">
         {warnings.map((warning) => (
@@ -15,7 +15,7 @@ export function WarningList({ warnings, note = true }: { warnings: Warning[]; no
           </li>
         ))}
       </ul>
-      {note ? <p className="text-sm opacity-90">Peringatan ini tidak mengubah penilaian di atas, hanya hal yang sebaiknya kamu tahu.</p> : null}
+      {note ? <p className="text-sm opacity-90">Ini nggak ngubah hasil di atas, cuma biar kamu tahu.</p> : null}
     </section>
   );
 }

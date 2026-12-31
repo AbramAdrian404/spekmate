@@ -45,11 +45,11 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
           {price && featured ? (
             <>
               <p className="flex items-center gap-1.5 text-[0.7rem] font-semibold text-ink-3 sm:text-xs">
-                Harga acuan · {CONDITION_LABEL[featured.condition].toLowerCase()}
+                Harga · {CONDITION_LABEL[featured.condition].toLowerCase()}
               </p>
               <p className="mt-0.5 font-display text-xl font-semibold tabular text-ink sm:text-2xl">{formatRupiahCompact(price.reference)}</p>
               <p className="mt-0.5 text-[0.7rem] leading-snug text-ink-2 sm:text-xs">
-                Kisaran <span className="tabular">{formatRupiahRange(price.low, price.high)}</span>
+                Range <span className="tabular">{formatRupiahRange(price.low, price.high)}</span>
               </p>
               {checked ? (
                 <p className="mt-1.5 flex items-center gap-1 text-[0.7rem] text-ink-3 sm:text-xs">
@@ -59,7 +59,7 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
             </>
           ) : (
             <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-              Harga acuan
+              Harga
             </p>
           )}
         </div>
@@ -73,7 +73,7 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
               <VerdictBadge verdict={featured.verdict} label={featured.verdict_label} size="sm" />
               <p className="mt-1.5 line-clamp-2 text-sm font-semibold leading-snug text-ink">{featured.model_name}</p>
               <p className="mt-0.5 text-[0.7rem] leading-snug text-ink-2 sm:text-xs">
-                {needName ? `Untuk ${needName.toLowerCase()}` : "Hasil rekomendasi"}
+                {needName ? `Buat ${needName.toLowerCase()}` : "Hasil rekomendasi"}
               </p>
             </>
           ) : (
@@ -96,7 +96,7 @@ export function HeroStage({ featured, needName, quick = false }: HeroStageProps)
               </p>
               <p className="flex items-start gap-2 text-xs leading-snug text-ink-2">
                 <span>
-                  <span className="font-semibold text-ink">Penyimpanan:</span> {featured.upgrade.storage.label}
+                  <span className="font-semibold text-ink">Storage:</span> {featured.upgrade.storage.label}
                 </span>
               </p>
             </>

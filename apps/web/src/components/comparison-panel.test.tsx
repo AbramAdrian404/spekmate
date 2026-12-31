@@ -11,8 +11,8 @@ const ITEM_B = recommendation({
   model_name: "Lenovo ThinkPad T480",
   price: { condition: "bekas", low: 3_150_000, high: 5_850_000, reference: 4_500_000, observations: 2, last_checked: "2026-10-08" },
   criteria: [
-    { key: "cpu", label: "Prosesor", status: "cukup", status_label: "Cukup", value_text: "Tingkat 2 dari 5", minimum_text: "Tingkat 2", comfortable_text: "Tingkat 3" },
-    { key: "ram", label: "RAM", status: "nyaman", status_label: "Nyaman", value_text: "16 GB", minimum_text: "8 GB", comfortable_text: "16 GB" },
+    { key: "cpu", label: "Prosesor", status: "cukup", status_label: "Pas-pasan", value_text: "Level 2 dari 5", minimum_text: "Level 2", comfortable_text: "Level 3" },
+    { key: "ram", label: "RAM", status: "nyaman", status_label: "Aman", value_text: "16 GB", minimum_text: "8 GB", comfortable_text: "16 GB" },
   ],
 });
 
@@ -29,8 +29,8 @@ function CompareBox({ variantId, label }: { variantId: string; label: string }) 
 function renderScene(results = [ITEM_A, ITEM_B]) {
   return render(
     <>
-      <CompareBox variantId="a" label="Bandingkan ASUS" />
-      <CompareBox variantId="b" label="Bandingkan Lenovo" />
+      <CompareBox variantId="a" label="Compare ASUS" />
+      <CompareBox variantId="b" label="Compare Lenovo" />
       <ComparisonPanel results={results} />
     </>,
   );
@@ -39,27 +39,27 @@ function renderScene(results = [ITEM_A, ITEM_B]) {
 describe("ComparisonPanel", () => {
   it("shows nothing when nothing is checked", () => {
     renderScene();
-    expect(screen.queryByRole("heading", { name: /Membandingkan/ })).toBeNull();
+    expect(screen.queryByRole("heading", { name: /Compare/ })).toBeNull();
   });
 
   it("stays hidden for a single checked box -- comparing needs at least two", async () => {
     const user = userEvent.setup();
     renderScene();
-    await user.click(screen.getByLabelText("Bandingkan ASUS"));
-    expect(screen.queryByRole("heading", { name: /Membandingkan/ })).toBeNull();
+    await user.click(screen.getByLabelText("Compare ASUS"));
+    expect(screen.queryByRole("heading", { name: /Compare/ })).toBeNull();
   });
 
   it("builds a side-by-side table once two boxes are checked", async () => {
     const user = userEvent.setup();
     renderScene();
-    await user.click(screen.getByLabelText("Bandingkan ASUS"));
-    await user.click(screen.getByLabelText("Bandingkan Lenovo"));
+    await user.click(screen.getByLabelText("Compare ASUS"));
+    await user.click(screen.getByLabelText("Compare Lenovo"));
 
-    expect(screen.getByRole("heading", { name: "Membandingkan 2 laptop" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Compare 2 laptop" })).toBeInTheDocument();
     const table = screen.getByRole("table");
     expect(table).toHaveTextContent("ASUS Vivobook 14");
     expect(table).toHaveTextContent("Lenovo ThinkPad T480");
-    expect(table).toHaveTextContent("Harga acuan");
+    expect(table).toHaveTextContent("Harga");
     expect(table).toHaveTextContent("Rp8,6 jt");
     expect(table).toHaveTextContent("Rp4,5 jt");
     expect(table).toHaveTextContent("Prosesor");
@@ -68,23 +68,23 @@ describe("ComparisonPanel", () => {
   it("drops back out of comparison when a box is unchecked again", async () => {
     const user = userEvent.setup();
     renderScene();
-    await user.click(screen.getByLabelText("Bandingkan ASUS"));
-    await user.click(screen.getByLabelText("Bandingkan Lenovo"));
-    expect(screen.getByRole("heading", { name: "Membandingkan 2 laptop" })).toBeInTheDocument();
+    await user.click(screen.getByLabelText("Compare ASUS"));
+    await user.click(screen.getByLabelText("Compare Lenovo"));
+    expect(screen.getByRole("heading", { name: "Compare 2 laptop" })).toBeInTheDocument();
 
-    await user.click(screen.getByLabelText("Bandingkan Lenovo"));
-    expect(screen.queryByRole("heading", { name: /Membandingkan/ })).toBeNull();
+    await user.click(screen.getByLabelText("Compare Lenovo"));
+    expect(screen.queryByRole("heading", { name: /Compare/ })).toBeNull();
   });
 
-  it("the Kosongkan button unchecks every box and closes the panel", async () => {
+  it("the Clear button unchecks every box and closes the panel", async () => {
     const user = userEvent.setup();
     renderScene();
-    await user.click(screen.getByLabelText("Bandingkan ASUS"));
-    await user.click(screen.getByLabelText("Bandingkan Lenovo"));
+    await user.click(screen.getByLabelText("Compare ASUS"));
+    await user.click(screen.getByLabelText("Compare Lenovo"));
 
-    await user.click(screen.getByRole("button", { name: "Kosongkan" }));
-    expect(screen.queryByRole("heading", { name: /Membandingkan/ })).toBeNull();
-    expect(screen.getByLabelText("Bandingkan ASUS")).not.toBeChecked();
-    expect(screen.getByLabelText("Bandingkan Lenovo")).not.toBeChecked();
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    expect(screen.queryByRole("heading", { name: /Compare/ })).toBeNull();
+    expect(screen.getByLabelText("Compare ASUS")).not.toBeChecked();
+    expect(screen.getByLabelText("Compare Lenovo")).not.toBeChecked();
   });
 });

@@ -1,18 +1,18 @@
 /** Names and links used across the site. Change the brand here, nowhere else. */
 export const SITE = {
   name: "SpekMate",
-  tagline: "Bantu pilih laptop sesuai kebutuhan dan anggaran",
+  tagline: "Cari laptop yang pas sama kebutuhan dan budget",
   description:
-    "Pilih kebutuhan dan isi anggaran untuk melihat laptop yang cocok, harganya, dan apakah RAM atau SSD-nya bisa ditambah.",
+    "Isi kebutuhan dan budget, nanti kelihatan laptop yang cocok, harganya, dan RAM atau SSD-nya bisa di-upgrade atau nggak.",
   repoUrl: process.env.NEXT_PUBLIC_REPO_URL || null,
 } as const;
 
 export const NAV = [
-  { href: "/", label: "Beranda" },
-  { href: "/konsultasi", label: "Temukan laptop" },
-  { href: "/laptop", label: "Daftar laptop" },
+  { href: "/", label: "Home" },
+  { href: "/konsultasi", label: "Cari rekomendasi" },
+  { href: "/laptop", label: "Semua laptop" },
   { href: "/harga", label: "Harga" },
-  { href: "/cara-menilai", label: "Cara menilai" },
+  { href: "/cara-menilai", label: "Cara kerja" },
 ] as const;
 
 const LOCAL_ORIGIN = "http://localhost:3000";

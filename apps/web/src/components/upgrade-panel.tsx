@@ -7,7 +7,7 @@ const TRUST_STYLE = {
   checked: { tone: "cocok", extra: null },
   unchecked: {
     tone: "bisa",
-    extra: "Info ini belum kami cocokkan dengan sumber resmi. Cek lagi sebelum membeli.",
+    extra: "Ini belum kami cek ke sumber resmi. Pastiin dulu sebelum beli.",
   },
   unknown: { tone: "data", extra: null },
 } as const;
@@ -20,7 +20,7 @@ export function UpgradePanel({ variant }: { variant: Variant }) {
 
   const blocks = [
     { key: "ram", title: "RAM", label: ram.layout_label, note: ram.upgrade_note, facts: ramFacts(ram) },
-    { key: "storage", title: "Penyimpanan", label: storage.replaceable_label, note: storage.upgrade_note, facts: storageFacts(storage) },
+    { key: "storage", title: "Storage", label: storage.replaceable_label, note: storage.upgrade_note, facts: storageFacts(storage) },
   ];
 
   return (
@@ -51,7 +51,7 @@ export function UpgradePanel({ variant }: { variant: Variant }) {
         {style.extra ? <p className="text-sm text-ink-2">{style.extra}</p> : null}
         {variant.upgrade_source ? (
           <details className="text-sm text-ink-2">
-            <summary className="inline-flex min-h-9 items-center font-semibold text-accent">Lihat sumber info upgrade</summary>
+            <summary className="inline-flex min-h-9 items-center font-semibold text-accent">Lihat sumbernya</summary>
             <p className="measure mt-1.5">
               <LinkifiedText text={variant.upgrade_source} />
             </p>

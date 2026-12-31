@@ -27,7 +27,7 @@ export function SpecGroups({ groups, idPrefix }: { groups: SpecGroup[]; idPrefix
                     <div key={row.label} className={cn("grid gap-0.5 px-4 py-3", !repeatsHeading && "@sm:grid-cols-[8.5rem_1fr] @sm:items-baseline @sm:gap-4")}>
                       <dt className={cn("text-sm font-semibold text-ink-2", repeatsHeading && "sr-only")}>{row.label}</dt>
                       <dd className="min-w-0">
-                        {row.value !== null ? <span className="font-medium text-ink">{row.value}</span> : <span className="italic text-ink-3">Belum diketahui</span>}
+                        {row.value !== null ? <span className="font-medium text-ink">{row.value}</span> : <span className="italic text-ink-3">Belum ada info</span>}
                         {row.tier ? (
                           <span className="mt-1.5 block space-y-1">
                             <TierMeter tier={row.tier.value} />

@@ -5,7 +5,7 @@ import { LinkifiedText } from "./linkified-text";
 
 export function PriceSummaries({ summaries }: { summaries: PriceSummary[] }) {
   if (summaries.length === 0) {
-    return <p className="callout" data-tone="info">Belum ada catatan harga untuk konfigurasi ini, jadi tidak muncul di rekomendasi.</p>;
+    return <p className="callout" data-tone="info">Varian ini belum ada harganya, jadi nggak muncul di rekomendasi.</p>;
   }
   return (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -13,15 +13,15 @@ export function PriceSummaries({ summaries }: { summaries: PriceSummary[] }) {
         <div key={summary.condition} className="rounded-xl bg-surface-2 p-4">
           <p className="flex items-center gap-2 text-sm font-semibold text-ink-2">
             <span className="tag">{CONDITION_LABEL[summary.condition]}</span>
-            Harga acuan
+            Harga
           </p>
           <p className="mt-1 font-display text-3xl font-semibold tabular text-ink">{formatRupiahCompact(summary.reference)}</p>
           <p className="text-sm text-ink-2">
-            Kisaran <span className="tabular">{formatRupiahRange(summary.low, summary.high)}</span>
+            Range <span className="tabular">{formatRupiahRange(summary.low, summary.high)}</span>
           </p>
           <p className="mt-2 text-xs leading-snug text-ink-3">
-            Nilai tengah dari {summary.observations} catatan harga
-            {summary.last_checked ? <>, terakhir dicek {formatDate(summary.last_checked)}</> : null}.
+            Harga tengah dari {summary.observations} data harga
+            {summary.last_checked ? <>, per {formatDate(summary.last_checked)}</> : null}.
           </p>
         </div>
       ))}
@@ -34,7 +34,7 @@ function rangeText(observation: PriceObservation): string {
   const high = observation.high ?? null;
   if (low !== null && high !== null) return low === high ? formatRupiah(low) : `${formatRupiah(low)} sampai ${formatRupiah(high)}`;
   const only = low ?? high;
-  return only !== null ? formatRupiah(only) : "Harga belum diisi";
+  return only !== null ? formatRupiah(only) : "Belum ada harga";
 }
 
 /** Every price we recorded, with where it came from and when. Nothing is averaged away here. */
@@ -56,9 +56,9 @@ export function PriceList({ prices }: { prices: PriceObservation[] }) {
               {price.source ? (
                 <span className="min-w-0">{price.source_is_link ? <LinkifiedText text={price.source} /> : price.source}</span>
               ) : (
-                <span className="italic text-ink-3">sumber belum dicatat</span>
+                <span className="italic text-ink-3">sumbernya belum ada</span>
               )}
-              {checked ? <span className="text-ink-3">· dicek {checked}</span> : <span className="text-ink-3">· tanggal belum dicatat</span>}
+              {checked ? <span className="text-ink-3">· per {checked}</span> : <span className="text-ink-3">· tanpa tanggal</span>}
             </p>
             {price.note ? <p className="text-sm text-ink-3">{price.note}</p> : null}
           </li>

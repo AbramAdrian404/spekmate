@@ -15,7 +15,7 @@ function item(rank: number, reference: number, ramStatus: "nyaman" | "cukup" | "
     price: { reference, low: reference, high: reference, observations: 1 },
     criteria: [
       { key: "ram", label: "RAM", status: ramStatus, status_label: ramStatus, value_text: "8 GB" },
-      { key: "layar", label: "Layar", status: "tidak_dinilai", status_label: "Tidak dinilai", value_text: "IPS" },
+      { key: "layar", label: "Layar", status: "tidak_dinilai", status_label: "Nggak dinilai", value_text: "IPS" },
     ],
   } as unknown as Recommendation;
 }

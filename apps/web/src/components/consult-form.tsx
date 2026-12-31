@@ -23,7 +23,7 @@ interface ConsultFormProps {
 
 const STEPS = [
   { id: "kebutuhan", label: "Kebutuhan" },
-  { id: "anggaran", label: "Anggaran" },
+  { id: "anggaran", label: "Budget" },
   { id: "preferensi", label: "Preferensi" },
   { id: "cari", label: "Cari" },
 ] as const;
@@ -77,15 +77,15 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
   };
 
   const advance = () => {
-    if (step === 0 && !needsOk) return setBlocked("Pilih minimal satu kebutuhan dulu.");
-    if (step === 1 && !budgetOk) return setBlocked("Isi anggaran dulu, atau geser penggeser di atas.");
+    if (step === 0 && !needsOk) return setBlocked("Pilih minimal satu dulu.");
+    if (step === 1 && !budgetOk) return setBlocked("Isi budget dulu, atau geser slider di atas.");
     goTo(step + 1);
   };
 
   const sliderValue = parsedBudget.ok ? Math.min(Math.max(parsedBudget.value, SLIDER.min), SLIDER.max) : SLIDER.min;
   const sliderFill = ((sliderValue - SLIDER.min) / (SLIDER.max - SLIDER.min)) * 100;
   const show = (index: number) => !ready || index === step;
-  const storageLabel = STORAGE_CHOICES.find((choice) => choice.value === storage)?.label ?? "Tidak masalah";
+  const storageLabel = STORAGE_CHOICES.find((choice) => choice.value === storage)?.label ?? "Bebas";
   const conditionLabel = CONDITION_CHOICES.find((choice) => choice.value === condition)?.label ?? "Baru atau bekas";
 
   return (
@@ -93,7 +93,7 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
       id="konsultasi-form"
       action="/konsultasi#hasil"
       className="rise-in card overflow-hidden"
-      aria-label="Pertanyaan untuk menemukan laptop"
+      aria-label="Pertanyaan buat cari laptop"
       onSubmit={(event) => {
         // Enter inside a field on an early step means "next", not "search now".
         if (ready && step < LAST) {
@@ -144,9 +144,9 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
       <div className="px-4 py-6 sm:px-7 sm:py-8">
         <section hidden={!show(0)} key={ready ? `s0-${step}` : "s0"} className={cn(ready && "step-in")}>
           <fieldset id="kebutuhan" aria-required="true" aria-describedby={errors.kebutuhan ? "kebutuhan-error" : "kebutuhan-hint"}>
-            <legend className="text-2xl font-semibold text-ink sm:text-3xl">Untuk apa laptopnya?</legend>
+            <legend className="text-2xl font-semibold text-ink sm:text-3xl">Laptopnya buat apa?</legend>
             <p id="kebutuhan-hint" className="mt-1.5 text-ink-2">
-              Boleh lebih dari satu. Yang ditampilkan nanti harus cocok untuk semuanya.
+              Bisa pilih lebih dari satu. Nanti dicari yang cocok buat semuanya.
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {needs.map((need) => {
@@ -186,14 +186,14 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
         </section>
 
         <section hidden={!show(1)} key={ready ? `s1-${step}` : "s1"} className={cn(ready && "step-in")}>
-          <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Berapa anggaranmu?</h2>
-          <p className="mt-1.5 text-ink-2">Ini batas atas. Laptop yang harganya jauh di atasnya tidak akan ditampilkan.</p>
+          <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Budget-nya berapa?</h2>
+          <p className="mt-1.5 text-ink-2">Isi maksimalnya. Yang lewat budget nggak kami tampilin.</p>
           <p className="mt-8 text-center font-display text-5xl font-semibold tabular text-ink sm:text-6xl" aria-hidden="true">
             {parsedBudget.ok ? formatRupiah(parsedBudget.value) : "Rp0"}
           </p>
           <div className="mx-auto mt-6 max-w-xl">
             <label htmlFor={sliderId} className="sr-only">
-              Geser untuk mengatur anggaran
+              Geser buat atur budget
             </label>
             <input
               id={sliderId}
@@ -224,10 +224,10 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
         <section hidden={!show(2)} key={ready ? `s2-${step}` : "s2"} className={cn(ready && "step-in", "space-y-8")}>
           <div>
             <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Ada preferensi lain?</h2>
-            <p className="mt-1.5 text-ink-2">Semuanya boleh dilewati.</p>
+            <p className="mt-1.5 text-ink-2">Boleh di-skip.</p>
           </div>
           <fieldset aria-describedby={errors.penyimpanan ? "penyimpanan-error" : undefined}>
-            <legend className="field-label">Penyimpanan minimal</legend>
+            <legend className="field-label">Min storage</legend>
             <div className="flex flex-wrap gap-3">
               {STORAGE_CHOICES.map((choice) => (
                 <div key={choice.value || "bebas"} className="relative">
@@ -252,11 +252,11 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
                 {errors.penyimpanan}
               </p>
             ) : (
-              <p className="field-hint">Kalau bawaannya lebih kecil tapi bisa diganti, tetap kami tampilkan dengan catatan.</p>
+              <p className="field-hint">Kalau bawaannya lebih kecil tapi replaceable, tetap kami tampilin plus catatannya.</p>
             )}
           </fieldset>
           <fieldset>
-            <legend className="field-label">Kondisi laptop</legend>
+            <legend className="field-label">Baru atau bekas?</legend>
             <div className="flex flex-wrap gap-3">
               {CONDITION_CHOICES.map((choice) => (
                 <div key={choice.value} className="relative">
@@ -281,21 +281,21 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
               <input id="dibawa" type="checkbox" name="dibawa" value="ya" checked={carried} onChange={(event) => setCarried(event.target.checked)} className="size-5 shrink-0 accent-accent" />
               Sering dibawa ke kampus atau kantor
             </label>
-            <p className="field-hint">Yang ringan, baterainya besar, dan layarnya ringkas ditaruh lebih atas.</p>
+            <p className="field-hint">Yang ringan, baterainya gede, dan layarnya nggak kebesaran jadi prioritas.</p>
           </div>
         </section>
 
         {ready ? (
           <section hidden={step !== 3} key={`s3-${step}`} className="step-in">
-            <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Siap dicari?</h2>
-            <p className="mt-1.5 text-ink-2">Ini yang akan dicarikan. Ketuk satu untuk mengubahnya.</p>
+            <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Sudah pas?</h2>
+            <p className="mt-1.5 text-ink-2">Tap kalau ada yang mau diganti.</p>
             <dl className="mt-6 grid gap-3 sm:grid-cols-2">
               {[
-                { label: "Untuk", value: needs.filter((need) => picked.includes(need.id)).map((need) => need.short_name).join(", ") || "Belum dipilih", at: 0 },
-                { label: "Anggaran sampai", value: parsedBudget.ok ? formatRupiah(parsedBudget.value) : "Belum diisi", at: 1 },
-                { label: "Penyimpanan", value: storageLabel, at: 2 },
+                { label: "Buat", value: needs.filter((need) => picked.includes(need.id)).map((need) => need.short_name).join(", ") || "Belum dipilih", at: 0 },
+                { label: "Budget sampai", value: parsedBudget.ok ? formatRupiah(parsedBudget.value) : "Belum diisi", at: 1 },
+                { label: "Storage", value: storageLabel, at: 2 },
                 { label: "Kondisi", value: conditionLabel, at: 2 },
-                { label: "Sering dibawa", value: carried ? "Ya" : "Tidak", at: 2 },
+                { label: "Portable", value: carried ? "Ya" : "Nggak", at: 2 },
               ].map((row) => (
                 <div key={row.label}>
                   <button type="button" onClick={() => goTo(row.at)} className="flex w-full items-baseline justify-between gap-3 rounded-2xl border border-line bg-surface-2/50 px-4 py-3 text-left transition-colors hover:border-ink-3">
@@ -320,21 +320,21 @@ export function ConsultForm({ needs, values, errors = {} }: ConsultFormProps) {
         {ready && step > 0 ? (
           <button type="button" className="btn btn-secondary" onClick={() => goTo(step - 1)}>
             <ArrowLeft aria-hidden="true" className="size-4" />
-            Kembali
+            Back
           </button>
         ) : null}
         {ready && step < LAST ? (
           <button type="button" className="btn btn-primary ml-auto" onClick={advance}>
-            {step === 2 ? "Lihat ringkasan" : "Lanjut"}
+            {step === 2 ? "Review" : "Next"}
             <ArrowRight aria-hidden="true" className="size-4" />
           </button>
         ) : (
           <button type="submit" className="btn btn-primary btn-lg ml-auto" disabled={ready && !(needsOk && budgetOk)}>
             <Search aria-hidden="true" className="size-5" />
-            Cari laptop
+            Cari sekarang
           </button>
         )}
-        {!ready || step === LAST ? <p className="basis-full text-sm text-ink-3 sm:basis-auto">Gratis, tanpa daftar akun.</p> : null}
+        {!ready || step === LAST ? <p className="basis-full text-sm text-ink-3 sm:basis-auto">Gratis, nggak perlu bikin akun.</p> : null}
       </div>
     </Form>
   );

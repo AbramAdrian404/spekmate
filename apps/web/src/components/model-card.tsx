@@ -90,7 +90,7 @@ export function ModelCard({ model }: { model: ModelSummary }) {
                 <span className="font-display text-2xl font-semibold tabular">{formatRupiahCompact(lowest)}</span>
               </>
             ) : (
-              <span className="text-sm text-ink-3">Belum ada catatan harga.</span>
+              <span className="text-sm text-ink-3">Belum ada harga.</span>
             )}
           </p>
 
@@ -109,9 +109,9 @@ export function ModelCard({ model }: { model: ModelSummary }) {
               </p>
             ) : null}
             {ram_gb.length ? <p>RAM {sizeSpread(ram_gb)}</p> : null}
-            {storage ? <p>Penyimpanan {storage}</p> : null}
+            {storage ? <p>Storage {storage}</p> : null}
             {screen_inches || weight_kg ? (
-              <p>{[screen_inches ? `${formatNumber(screen_inches)} inci` : null, weight_kg ? `${formatNumber(weight_kg)} kg` : null].filter(Boolean).join(", ")}</p>
+              <p>{[screen_inches ? `${formatNumber(screen_inches)} inch` : null, weight_kg ? `${formatNumber(weight_kg)} kg` : null].filter(Boolean).join(", ")}</p>
             ) : null}
           </div>
 
@@ -133,7 +133,7 @@ export function ModelCard({ model }: { model: ModelSummary }) {
             <ArrowRight aria-hidden="true" className="ml-auto size-5 text-ink-3 transition-transform group-hover:translate-x-1 group-hover:text-accent" />
           </div>
           <span className="sr-only">
-            {model.variant_count === 1 ? "1 konfigurasi" : `${model.variant_count} konfigurasi`}. Lihat detail.
+            {model.variant_count === 1 ? "1 varian" : `${model.variant_count} varian`}. Lihat detail.
           </span>
         </div>
       </article>

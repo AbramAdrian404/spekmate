@@ -14,7 +14,7 @@ describe("NeedTiles", () => {
   it("links each use to the catalog already filtered to it", () => {
     render(<NeedTiles needs={NEEDS} coverage={coverage} />);
     expect(screen.getByRole("link", { name: /Kuliah & kantor/ })).toHaveAttribute("href", "/laptop?kebutuhan=kuliah-dan-kantor");
-    expect(screen.getByRole("link", { name: /Pemrograman/ })).toHaveAttribute("href", "/laptop?kebutuhan=pemrograman");
+    expect(screen.getByRole("link", { name: /Coding/ })).toHaveAttribute("href", "/laptop?kebutuhan=pemrograman");
   });
 
   it("says how many models suit each use, including none", () => {

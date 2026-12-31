@@ -31,8 +31,8 @@ export function VariantSection({ variant, model, history = [], estimate }: { var
   const status = salesStatusLabel(variant.sales_status);
   const groups = buildSpecGroups(variant, model);
   const availability = [
-    yesNo(variant.available_new) === "Ya" ? "Tersedia baru" : null,
-    yesNo(variant.available_used) === "Ya" ? "Tersedia bekas" : null,
+    yesNo(variant.available_new) === "Ya" ? "Ada yang baru" : null,
+    yesNo(variant.available_used) === "Ya" ? "Ada yang bekas" : null,
   ].filter(Boolean);
 
   return (
@@ -64,14 +64,14 @@ export function VariantSection({ variant, model, history = [], estimate }: { var
 
       <Subsection
         id={`${variant.id}-cocok`}
-        title="Cocok untuk apa?"
-        hint="Klik untuk melihat alasannya."
+        title="Cocok buat apa?"
+        hint="Klik buat lihat alasannya."
       >
         <NeedMatrix assessments={variant.assessments} idPrefix={variant.id} />
         <WarningList warnings={variant.warnings} />
       </Subsection>
 
-      <Subsection id={`${variant.id}-dibawa`} title="Enak dibawa?" hint="Baterai ditulis dalam kapasitas, bukan lama pakai.">
+      <Subsection id={`${variant.id}-dibawa`} title="Portable?" hint="Angka baterai itu kapasitasnya, bukan berapa jam tahannya.">
         <PortabilityFacts portability={variant.portability} />
       </Subsection>
 
@@ -79,7 +79,7 @@ export function VariantSection({ variant, model, history = [], estimate }: { var
         <UpgradePanel variant={variant} />
       </Subsection>
 
-      <Subsection id={`${variant.id}-spek`} title="Spesifikasi">
+      <Subsection id={`${variant.id}-spek`} title="Spek">
         <SpecGroups groups={groups} idPrefix={variant.id} />
       </Subsection>
 
@@ -95,12 +95,12 @@ export function VariantSection({ variant, model, history = [], estimate }: { var
       {variant.prices.length > 0 ? (
         <Subsection
           id={`${variant.id}-catatan-harga`}
-          title="Semua catatan harga"
-          hint="Harga terbaru ada di tautan sumbernya."
+          title="Semua data harga"
+          hint="Harga terbaru cek di link tokonya."
         >
           <PriceList prices={variant.prices} />
           <p className="text-sm text-ink-3">
-            Catatan paling baru bertanggal{" "}
+            Data paling baru per{" "}
             {formatDate(
               variant.prices
                 .map((price) => price.checked_on)

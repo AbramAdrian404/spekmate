@@ -69,7 +69,7 @@ export function compareGroups(columns: readonly CompareColumn[]): CompareGroup[]
         `Harga ${condition}`,
         (column) => {
           const summary = find(column);
-          return summary ? { text: formatRupiahCompact(summary.reference) } : { text: null, detail: "Belum ada catatan harga" };
+          return summary ? { text: formatRupiahCompact(summary.reference) } : { text: null, detail: "Belum ada harga" };
         },
         [(column) => find(column)?.reference, "low"],
       ),
@@ -80,7 +80,7 @@ export function compareGroups(columns: readonly CompareColumn[]): CompareGroup[]
   return [
     { title: "Harga", rows: [...price("baru"), ...price("bekas")] },
     {
-      title: "Cocok untuk",
+      title: "Cocok buat",
       rows: needs.map((need) =>
         row(need.need_name, ({ variant }) => {
           const found = variant.assessments.find((assessment) => assessment.need_id === need.need_id);
@@ -89,10 +89,10 @@ export function compareGroups(columns: readonly CompareColumn[]): CompareGroup[]
       ),
     },
     {
-      title: "Dibawa tiap hari",
+      title: "Portable",
       rows: [
-        row("Kesimpulan", ({ variant }) => ({ text: variant.portability.label, verdict: variant.portability.verdict })),
-        row("Bobot", ({ variant }) => ({ text: carry(variant.portability, "weight") }), [({ variant }) => variant.specs.weight_kg, "low"]),
+        row("Overall", ({ variant }) => ({ text: variant.portability.label, verdict: variant.portability.verdict })),
+        row("Berat", ({ variant }) => ({ text: carry(variant.portability, "weight") }), [({ variant }) => variant.specs.weight_kg, "low"]),
         row("Baterai", ({ variant }) => ({ text: carry(variant.portability, "battery") }), [({ variant }) => variant.specs.battery_wh, "high"]),
         row("Ukuran layar", ({ variant }) => ({ text: carry(variant.portability, "screen") })),
       ],
@@ -100,16 +100,16 @@ export function compareGroups(columns: readonly CompareColumn[]): CompareGroup[]
     {
       title: "Performa",
       rows: [
-        row("Prosesor", ({ variant: { specs } }) => ({ text: specs.cpu?.name ?? null, detail: specs.cpu?.tier ? `Tingkat ${specs.cpu.tier} dari 5` : null }), [({ variant }) => variant.specs.cpu?.tier, "high"]),
-        row("Kartu grafis", ({ variant: { specs } }) => ({ text: specs.gpu?.name ?? null, detail: specs.gpu?.tier ? `Tingkat ${specs.gpu.tier} dari 5` : null }), [({ variant }) => variant.specs.gpu?.tier, "high"]),
+        row("Prosesor", ({ variant: { specs } }) => ({ text: specs.cpu?.name ?? null, detail: specs.cpu?.tier ? `Level ${specs.cpu.tier} dari 5` : null }), [({ variant }) => variant.specs.cpu?.tier, "high"]),
+        row("GPU", ({ variant: { specs } }) => ({ text: specs.gpu?.name ?? null, detail: specs.gpu?.tier ? `Level ${specs.gpu.tier} dari 5` : null }), [({ variant }) => variant.specs.gpu?.tier, "high"]),
         row("RAM", ({ variant: { specs } }) => ({ text: specs.ram.gb ? `${formatNumber(specs.ram.gb)} GB` : null, detail: specs.ram.layout_label }), [({ variant }) => variant.specs.ram.gb, "high"]),
-        row("Penyimpanan", ({ variant: { specs } }) => ({ text: specs.storage.gb ? formatStorage(specs.storage.gb) : null, detail: specs.storage.replaceable_label }), [({ variant }) => variant.specs.storage.gb, "high"]),
+        row("Storage", ({ variant: { specs } }) => ({ text: specs.storage.gb ? formatStorage(specs.storage.gb) : null, detail: specs.storage.replaceable_label }), [({ variant }) => variant.specs.storage.gb, "high"]),
       ],
     },
     {
       title: "Layar",
       rows: [
-        row("Jenis layar", ({ variant }) => ({ text: variant.specs.display.panel ?? null })),
+        row("Panel layar", ({ variant }) => ({ text: variant.specs.display.panel ?? null })),
         row("Resolusi", ({ variant }) => ({ text: variant.specs.display.resolution ?? null })),
         row("Refresh rate", ({ variant }) => ({ text: variant.specs.display.refresh_hz ? `${formatNumber(variant.specs.display.refresh_hz)} Hz` : null }), [({ variant }) => variant.specs.display.refresh_hz, "high"]),
       ],
@@ -117,7 +117,7 @@ export function compareGroups(columns: readonly CompareColumn[]): CompareGroup[]
     {
       title: "Lainnya",
       rows: [
-        row("Sistem operasi", ({ variant }) => ({ text: variant.specs.os ?? null })),
+        row("OS", ({ variant }) => ({ text: variant.specs.os ?? null })),
         row("Tahun rilis", ({ model }) => ({ text: model.year ? String(model.year) : null })),
       ],
     },

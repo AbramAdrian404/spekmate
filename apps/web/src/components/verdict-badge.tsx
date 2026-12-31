@@ -5,18 +5,18 @@ type Tone = "cocok" | "bisa" | "data" | "kurang" | "netral";
 
 const VERDICTS: Record<Verdict, { tone: Tone; label: string }> = {
   cocok: { tone: "cocok", label: "Cocok" },
-  bisa_dengan_catatan: { tone: "bisa", label: "Bisa, dengan catatan" },
+  bisa_dengan_catatan: { tone: "bisa", label: "Bisa, tapi ada minusnya" },
   data_belum_lengkap: { tone: "data", label: "Data belum lengkap" },
   kurang_cocok: { tone: "kurang", label: "Kurang cocok" },
-  tidak_dinilai: { tone: "netral", label: "Tidak dinilai" },
+  tidak_dinilai: { tone: "netral", label: "Nggak dinilai" },
 };
 
 const STATUSES: Record<Status, { tone: Tone; label: string }> = {
-  nyaman: { tone: "cocok", label: "Nyaman" },
-  cukup: { tone: "bisa", label: "Cukup" },
+  nyaman: { tone: "cocok", label: "Aman" },
+  cukup: { tone: "bisa", label: "Pas-pasan" },
   kurang: { tone: "kurang", label: "Kurang" },
   belum_ada_data: { tone: "data", label: "Belum ada data" },
-  tidak_dinilai: { tone: "netral", label: "Tidak dinilai" },
+  tidak_dinilai: { tone: "netral", label: "Nggak dinilai" },
 };
 
 interface BadgeProps {

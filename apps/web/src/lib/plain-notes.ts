@@ -16,9 +16,9 @@ const capacity = (text: string) => text.replace(/^(\d+) GB$/, (all, gb) => (Numb
 
 const PART: Record<string, (value: string) => string> = {
   cpu: () => "prosesor",
-  gpu: () => "kartu grafis",
+  gpu: () => "GPU",
   ram: (value) => `RAM ${value}`,
-  storage: (value) => `penyimpanan ${capacity(value)}`,
+  storage: (value) => `storage ${capacity(value)}`,
   display: (value) => `layar ${value}`,
   refresh: (value) => `layar ${value}`,
 };
@@ -35,6 +35,6 @@ export function plainNotes(criteria: readonly Pick<Criterion, "key" | "status" |
     good: parts("nyaman"),
     tight: parts("cukup"),
     short: parts("kurang"),
-    ram: /^lewat slot/i.test(ram) && /bisa dinaikkan/i.test(upgrade?.ram.note ?? "") ? "bisa" : /^menempel/i.test(ram) ? "tidak" : null,
+    ram: /^replaceable/i.test(ram) && /bisa di-upgrade/i.test(upgrade?.ram.note ?? "") ? "bisa" : /^soldered/i.test(ram) ? "tidak" : null,
   };
 }

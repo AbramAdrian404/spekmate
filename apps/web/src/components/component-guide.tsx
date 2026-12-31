@@ -26,8 +26,8 @@ const TOPICS: Topic[] = [
     key: "cpu",
     title: "Prosesor",
     tone: "blue",
-    like: "Otaknya laptop. Seperti koki di dapur: makin cekatan, makin cepat semua masakan jadi.",
-    why: "Menentukan seberapa cepat aplikasi terbuka dan seberapa lancar pekerjaan berat seperti ekspor video atau kompilasi kode.",
+    like: "Otaknya laptop. Kayak koki di dapur: makin gesit, makin cepat semua masakan jadi.",
+    why: "Ngaruh ke cepatnya buka aplikasi dan lancarnya kerjaan berat kayak export video atau compile kode.",
     Picture: CpuPicture,
     criteria: ["cpu"],
   },
@@ -35,26 +35,26 @@ const TOPICS: Topic[] = [
     key: "ram",
     title: "RAM",
     tone: "violet",
-    like: "Meja kerja. Makin luas mejanya, makin banyak buku yang bisa dibuka bersamaan tanpa harus disimpan dulu.",
-    why: "Kalau RAM penuh, laptop mulai lambat saat banyak tab dan aplikasi terbuka.",
+    like: "Meja kerja. Makin luas mejanya, makin banyak yang bisa dibuka bareng.",
+    why: "Kalau RAM penuh, laptop mulai lemot pas banyak tab dan aplikasi kebuka.",
     Picture: RamPicture,
     criteria: ["ram"],
   },
   {
     key: "storage",
-    title: "Penyimpanan",
+    title: "Storage",
     tone: "amber",
-    like: "Lemari. Kapasitasnya menentukan berapa banyak yang muat, jenisnya menentukan seberapa cepat barang diambil.",
-    why: "SSD jauh lebih cepat daripada HDD: laptop menyala dan aplikasi terbuka lebih cepat.",
+    like: "Lemari. Kapasitasnya soal seberapa banyak yang muat, jenisnya soal seberapa cepat barangnya diambil.",
+    why: "SSD jauh lebih cepat dibanding HDD: laptop nyala dan buka aplikasi jadi lebih cepat.",
     Picture: StoragePicture,
     criteria: ["storage"],
   },
   {
     key: "gpu",
-    title: "Kartu grafis",
+    title: "GPU",
     tone: "coral",
-    like: "Pelukis khusus gambar. Yang bawaan berbagi tenaga dengan prosesor, yang terpisah punya tenaga sendiri.",
-    why: "Penting untuk game 3D dan render. Untuk mengetik dan browsing, grafis bawaan sudah cukup.",
+    like: "Tukang gambarnya laptop. Yang integrated numpang tenaga prosesor, yang dedicated (kayak GeForce RTX) punya tenaga sendiri.",
+    why: "Penting buat game 3D dan render. Buat ngetik dan browsing, yang integrated sudah cukup.",
     Picture: GpuPicture,
     criteria: ["gpu"],
   },
@@ -62,17 +62,17 @@ const TOPICS: Topic[] = [
     key: "display",
     title: "Layar",
     tone: "mint",
-    like: "Jendela untuk melihat pekerjaan. Jenis panel menentukan warna dan sudut pandang, refresh rate menentukan kehalusan gerak.",
-    why: "Panel yang lebih baik membuat warna lebih akurat. Refresh rate tinggi membuat gerakan di game terasa lebih mulus.",
+    like: "Panel ngaruh ke warna dan sudut pandang, refresh rate ngaruh ke mulusnya gerakan.",
+    why: "Panel bagus bikin warna lebih akurat. Refresh rate tinggi bikin gerakan di game lebih mulus.",
     Picture: DisplayPicture,
     criteria: ["display", "refresh"],
   },
   {
     key: "lainnya",
-    title: "Baterai & bobot",
+    title: "Baterai & berat",
     tone: "blue",
-    like: "Bekal dan beban di tas. Penting kalau laptopnya sering dibawa.",
-    why: "Bobot, kapasitas baterai, dan ukuran layar dinilai terpisah dari kebutuhan. Centang \"Sering dibawa\" di Temukan laptop supaya ikut menentukan urutan.",
+    like: "Penting kalau laptopnya sering dibawa.",
+    why: "Berat, kapasitas baterai, dan ukuran layar dinilai terpisah. Centang \"Sering dibawa\" di Cari rekomendasi biar ikut dihitung.",
     Picture: CarryPicture,
     criteria: [],
   },
@@ -158,17 +158,17 @@ function Limits({ needs, keys }: { needs: Methodology["needs"]; keys: string[] }
                         <span className="sr-only">minimal </span>
                         {criterion.minimum_text ?? "-"}
                         <span aria-hidden="true" className="mx-1.5 text-ink-3">→</span>
-                        <span className="sr-only">, nyaman </span>
+                        <span className="sr-only">, aman </span>
                         <span className="font-semibold text-ink">{criterion.comfortable_text ?? "-"}</span>
                       </span>
                     ) : (
-                      <span className="text-right text-ink-3">tidak dinilai</span>
+                      <span className="text-right text-ink-3">nggak dinilai</span>
                     )}
                   </li>
                 );
               })}
             </ul>
-            <p className="mt-1.5 text-xs text-ink-3">Kiri batas minimal, kanan (tebal) batas nyaman.</p>
+            <p className="mt-1.5 text-xs text-ink-3">Kiri batas minimal, kanan (tebal) sudah aman.</p>
           </div>
         );
       })}
@@ -193,7 +193,7 @@ function CpuPicture() {
           </div>
         ))}
       </div>
-      <Caption>Prosesor dikelompokkan ke tingkat 1 sampai 5. Makin tinggi, makin bertenaga.</Caption>
+      <Caption>Prosesor kami bagi jadi level 1 sampai 5. Makin tinggi, makin kencang.</Caption>
     </figure>
   );
 }
@@ -215,7 +215,7 @@ function RamPicture() {
         {desk(8, 8, "8 GB")}
         {desk(16, 8, "16 GB")}
       </div>
-      <Caption>Pekerjaan yang sama: di 8 GB mejanya penuh, di 16 GB masih ada ruang. Ilustrasi, bukan jumlah aplikasi.</Caption>
+      <Caption>Kerjaan yang sama: di 8 GB sudah penuh, di 16 GB masih lega. Cuma ilustrasi.</Caption>
     </figure>
   );
 }
@@ -248,7 +248,7 @@ function StoragePicture() {
           </div>
         ))}
       </div>
-      <Caption>Atas: kecepatan membuka file (ilustrasi). Bawah: kapasitas, makin besar makin banyak yang muat.</Caption>
+      <Caption>Atas: kecepatan buka file (ilustrasi). Bawah: kapasitas.</Caption>
     </figure>
   );
 }
@@ -260,10 +260,10 @@ function GpuPicture() {
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-surface p-4">
           <div className="relative grid size-20 place-items-center rounded-2xl bg-surface-2">
             <span className="text-sm font-semibold text-ink">CPU</span>
-            <span className="absolute -bottom-1 -right-1 rounded-full bg-surface px-2 py-0.5 text-[0.65rem] font-semibold text-ink-2 ring-1 ring-line">+ grafis</span>
+            <span className="absolute -bottom-1 -right-1 rounded-full bg-surface px-2 py-0.5 text-[0.65rem] font-semibold text-ink-2 ring-1 ring-line">+ GPU</span>
           </div>
-          <span className="text-sm font-semibold text-ink">Bawaan</span>
-          <span className="text-center text-xs text-ink-2">Satu chip untuk semua</span>
+          <span className="text-sm font-semibold text-ink">Integrated</span>
+          <span className="text-center text-xs text-ink-2">Satu chip buat semua</span>
         </div>
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-surface p-4">
           <div className="flex items-center gap-1.5">
@@ -274,11 +274,11 @@ function GpuPicture() {
               <span className="text-sm font-semibold">GPU</span>
             </span>
           </div>
-          <span className="text-sm font-semibold text-ink">Terpisah</span>
-          <span className="text-center text-xs text-ink-2">Chip grafis punya tenaga sendiri</span>
+          <span className="text-sm font-semibold text-ink">Dedicated</span>
+          <span className="text-center text-xs text-ink-2">Punya chip sendiri</span>
         </div>
       </div>
-      <Caption>Game 3D dan render butuh yang terpisah. Kuliah, kantor, dan pemrograman umumnya cukup dengan bawaan.</Caption>
+      <Caption>Game 3D dan render butuh yang dedicated. Kuliah, kantor, dan coding umumnya cukup yang integrated.</Caption>
     </figure>
   );
 }
@@ -313,7 +313,7 @@ function CarryPicture() {
           <span className="text-3xl font-semibold">kg</span>
         </span>
       </div>
-      <Caption>Baterai dalam Wh, bobot dalam kg. Belum ikut dinilai. Lihat bagian Yang belum kami nilai di bawah.</Caption>
+      <Caption>Baterai dalam Wh, berat dalam kg. Belum ikut dinilai. Lihat bagian Yang belum kami hitung di bawah.</Caption>
     </figure>
   );
 }

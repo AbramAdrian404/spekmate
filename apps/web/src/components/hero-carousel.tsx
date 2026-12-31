@@ -108,7 +108,7 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
         <p aria-live="polite" className="text-sm text-ink-2">
           <span className="font-semibold text-ink">{current.item.model_name}</span>
           <span className="sr-only">
-            , untuk {current.need.name.toLowerCase()}. Laptop {index + 1} dari {count}.
+            , buat {current.need.name.toLowerCase()}. Laptop {index + 1} dari {count}.
           </span>
         </p>
         <div className="flex items-center gap-4">

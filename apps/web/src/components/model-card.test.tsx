@@ -8,11 +8,11 @@ describe("groupVerdicts", () => {
   it("groups needs by how well the model does, best first", () => {
     const groups = groupVerdicts(modelSummary());
     expect(groups.map((group) => group.verdict)).toEqual(["cocok", "bisa_dengan_catatan", "kurang_cocok"]);
-    expect(groups.map((group) => group.needs)).toEqual([["Kuliah & kantor"], ["Pemrograman", "Game ringan"], ["Game berat"]]);
+    expect(groups.map((group) => group.needs)).toEqual([["Kuliah & kantor"], ["Coding", "Game ringan"], ["Game berat"]]);
   });
 
   it("keeps the API's own wording for each group", () => {
-    expect(groupVerdicts(modelSummary()).map((group) => group.label)).toEqual(["Cocok", "Bisa, dengan catatan", "Kurang cocok"]);
+    expect(groupVerdicts(modelSummary()).map((group) => group.label)).toEqual(["Cocok", "Bisa, tapi ada minusnya", "Kurang cocok"]);
   });
 
   it("puts unfinished data between 'with notes' and 'not suitable', and skips empty groups", () => {
@@ -20,7 +20,7 @@ describe("groupVerdicts", () => {
       best_verdicts: [
         { need_id: "a", short_name: "A", verdict: "kurang_cocok", verdict_label: "Kurang cocok" },
         { need_id: "b", short_name: "B", verdict: "data_belum_lengkap", verdict_label: "Data belum lengkap" },
-        { need_id: "c", short_name: "C", verdict: "bisa_dengan_catatan", verdict_label: "Bisa, dengan catatan" },
+        { need_id: "c", short_name: "C", verdict: "bisa_dengan_catatan", verdict_label: "Bisa, tapi ada minusnya" },
       ],
     });
     expect(groups.map((group) => group.verdict)).toEqual(["bisa_dengan_catatan", "data_belum_lengkap", "kurang_cocok"]);
@@ -29,7 +29,7 @@ describe("groupVerdicts", () => {
   it("returns nothing when no need was judged", () => {
     expect(groupVerdicts({ best_verdicts: [] })).toEqual([]);
     expect(
-      groupVerdicts({ best_verdicts: [{ need_id: "a", short_name: "A", verdict: "tidak_dinilai", verdict_label: "Tidak dinilai" }] }),
+      groupVerdicts({ best_verdicts: [{ need_id: "a", short_name: "A", verdict: "tidak_dinilai", verdict_label: "Nggak dinilai" }] }),
     ).toEqual([]);
   });
 });
@@ -53,7 +53,7 @@ describe("ModelCard", () => {
     renderCard();
     expect(screen.getByText("Lenovo")).toBeInTheDocument();
     expect(screen.getByText("Rilis 2018")).toBeInTheDocument();
-    expect(screen.getByText("Hanya beredar bekas")).toBeInTheDocument();
+    expect(screen.getByText("Tinggal bekasnya")).toBeInTheDocument();
   });
 
   it("quotes the lowest price as a starting price", () => {
@@ -71,14 +71,14 @@ describe("ModelCard", () => {
 
   it("says so when there are no price notes, instead of showing a blank", () => {
     renderCard({ price_ranges: [], conditions: [] });
-    expect(screen.getByText("Belum ada catatan harga.")).toBeInTheDocument();
+    expect(screen.getByText("Belum ada harga.")).toBeInTheDocument();
   });
 
   it("shows processor, RAM, storage and graphics from the configurations", () => {
     renderCard();
     expect(screen.getByText("Core i5-8350U +1")).toBeInTheDocument();
     expect(screen.getByText("RAM 8–16 GB")).toBeInTheDocument();
-    expect(screen.getByText("Penyimpanan 256 GB–512 GB")).toBeInTheDocument();
+    expect(screen.getByText("Storage 256 GB–512 GB")).toBeInTheDocument();
     expect(screen.getByText("Intel UHD Graphics 620")).toBeInTheDocument();
   });
 

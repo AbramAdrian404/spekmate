@@ -42,16 +42,16 @@ describe("parseConsultParams", () => {
     const result = parseConsultParams({ kebutuhan: "main-game", anggaran: "banyak", penyimpanan: "abc" }, NEEDS);
     expect(result.status).toBe("invalid");
     if (result.status !== "invalid") return;
-    expect(result.errors.kebutuhan).toMatch(/Pilih dari kebutuhan/);
-    expect(result.errors.anggaran).toMatch(/belum terbaca/);
-    expect(result.errors.penyimpanan).toMatch(/tidak dikenal/);
+    expect(result.errors.kebutuhan).toMatch(/Pilih dari yang ada/);
+    expect(result.errors.anggaran).toMatch(/nggak kebaca/);
+    expect(result.errors.penyimpanan).toMatch(/nggak ada/);
   });
 
   it("rejects the whole selection when one picked need is not in the list", () => {
     const result = parseConsultParams({ kebutuhan: ["pemrograman", "main-game"], anggaran: "8jt" }, NEEDS);
     expect(result.status).toBe("invalid");
     if (result.status !== "invalid") return;
-    expect(result.errors.kebutuhan).toMatch(/Pilih dari kebutuhan/);
+    expect(result.errors.kebutuhan).toMatch(/Pilih dari yang ada/);
   });
 
   it("asks to pick at least one need when none was checked", () => {
@@ -65,14 +65,14 @@ describe("parseConsultParams", () => {
     const result = parseConsultParams({ kebutuhan: "pemrograman", anggaran: "8", kondisi: "bekas" }, NEEDS);
     expect(result.status).toBe("invalid");
     if (result.status !== "invalid") return;
-    expect(result.errors).toEqual({ anggaran: expect.stringMatching(/terlalu kecil/) });
+    expect(result.errors).toEqual({ anggaran: expect.stringMatching(/kekecilan/) });
     expect(result.form).toMatchObject({ kebutuhan: ["pemrograman"], anggaran: "8", kondisi: "bekas" });
   });
 
   it("asks for the budget when only the need is given", () => {
     const result = parseConsultParams({ kebutuhan: "pemrograman" }, NEEDS);
     expect(result.status).toBe("invalid");
-    if (result.status === "invalid") expect(result.errors.anggaran).toBe("Isi anggaran maksimalmu dulu.");
+    if (result.status === "invalid") expect(result.errors.anggaran).toBe("Isi max budget dulu.");
   });
 
   it("ignores an unknown condition instead of failing", () => {
@@ -113,8 +113,8 @@ describe("joinNeeds", () => {
   it("joins with a comma before the final \"dan\", even for two names", () => {
     expect(joinNeeds(["Kuliah dan kantor"])).toBe("Kuliah dan kantor");
     expect(joinNeeds(["Kuliah dan kantor", "Desain grafis"])).toBe("Kuliah dan kantor, dan Desain grafis");
-    expect(joinNeeds(["Kuliah dan kantor", "Desain grafis", "Pemrograman"])).toBe(
-      "Kuliah dan kantor, Desain grafis, dan Pemrograman",
+    expect(joinNeeds(["Kuliah dan kantor", "Desain grafis", "Coding"])).toBe(
+      "Kuliah dan kantor, Desain grafis, dan Coding",
     );
   });
 });
@@ -129,7 +129,7 @@ describe("summarizeExclusions", () => {
   it("lists only the reasons that happened, worst-for-the-visitor first", () => {
     const { lines } = summarizeExclusions(base);
     expect(lines.map((l) => l.key)).toEqual(["not_suitable", "over_budget", "no_price"]);
-    expect(lines[0]?.text).toBe("2 pilihan kurang cocok untuk kebutuhanmu menurut aturan penilaian kami.");
+    expect(lines[0]?.text).toBe("2 pilihan speknya kurang buat kebutuhanmu.");
   });
 
   it("counts options that passed every filter but did not fit in the list", () => {

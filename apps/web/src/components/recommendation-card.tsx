@@ -52,7 +52,7 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
             <VerdictBadge verdict={item.verdict} label={item.verdict_label} />
             <p className="measure text-ink-2">{item.reason}</p>
             {item.need_fit.length > 1 ? (
-              <ul aria-label="Kecocokan per kebutuhan yang dipilih" className="flex flex-wrap gap-x-4 gap-y-1">
+              <ul aria-label="Cocok nggaknya per kebutuhan" className="flex flex-wrap gap-x-4 gap-y-1">
                 {item.need_fit.map((fit) => (
                   <li key={fit.need_id}>
                     <VerdictBadge verdict={fit.verdict} label={`${fit.short_name}: ${fit.verdict_label}`} size="sm" />
@@ -64,11 +64,11 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
 
           <CriteriaGlance criteria={item.criteria} />
 
-          <PortabilityFacts portability={item.portability} title="Dibawa tiap hari" />
+          <PortabilityFacts portability={item.portability} title="Portable" />
           <UpgradeFacts upgrade={item.upgrade} />
 
           <section aria-label="Alasan urutan" className="space-y-1.5">
-            <p className="text-sm font-semibold text-ink">Kenapa di urutan ini</p>
+            <p className="text-sm font-semibold text-ink">Kenapa nomor {item.rank}?</p>
             <ul className="list-disc space-y-1 pl-5 marker:text-ink-3">
               {item.why.map((line) => (
                 <li key={line} className="text-[0.95rem] text-ink-2">
@@ -81,17 +81,17 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
           <WarningList warnings={item.warnings} />
         </div>
 
-        <aside aria-label="Harga dan perbandingan" className="flex flex-col gap-4">
+        <aside aria-label="Harga" className="flex flex-col gap-4">
           <label className="inline-flex items-center gap-2 text-sm font-medium text-ink-2">
             <input type="checkbox" data-compare="true" value={item.variant_id} className="size-4 rounded border-line-strong accent-accent" />
-            Bandingkan laptop ini
+            Compare
           </label>
           <SaveButton id={item.model_id} name={item.model_name} variant="text" className="w-fit" />
           <div>
-            <p className="text-sm text-ink-3">Harga acuan</p>
+            <p className="text-sm text-ink-3">Harga</p>
             <p className="font-display text-3xl font-semibold tabular text-ink">{formatRupiahCompact(price.reference)}</p>
             <p className="mt-0.5 text-sm text-ink-2">
-              Kisaran <span className="tabular">{formatRupiahRange(price.low, price.high)}</span>
+              Range <span className="tabular">{formatRupiahRange(price.low, price.high)}</span>
             </p>
             <p className="mt-1">
               {item.price_fit === "dalam_anggaran" ? (
@@ -105,7 +105,7 @@ export function RecommendationCard({ item }: { item: Recommendation }) {
               )}
             </p>
             <p className="mt-3 text-xs leading-snug text-ink-3">
-              {price.observations} catatan harga{checked ? <>, dicek {checked}</> : null}. Harga berubah; cek lagi di toko.
+              {price.observations} data harga{checked ? <>, per {checked}</> : null}. Harga bisa berubah, cek lagi di toko.
             </p>
           </div>
           <Link href={href} className="btn btn-secondary w-full">

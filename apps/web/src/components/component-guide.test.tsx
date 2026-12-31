@@ -16,8 +16,8 @@ const row = (key: string, label: string, assessed: boolean, min?: string, comfy?
 });
 
 const needs = [
-  { need: { id: "kuliah-dan-kantor", name: "Kuliah dan kantor", short_name: "Kuliah & kantor", description: "" }, criteria: [row("ram", "RAM", true, "4 GB", "8 GB"), row("gpu", "Kartu grafis", false)] },
-  { need: { id: "game-berat", name: "Game berat", short_name: "Game berat", description: "" }, criteria: [row("ram", "RAM", true, "16 GB", "32 GB"), row("gpu", "Kartu grafis", true, "tingkat 3", "tingkat 4")] },
+  { need: { id: "kuliah-dan-kantor", name: "Kuliah dan kantor", short_name: "Kuliah & kantor", description: "" }, criteria: [row("ram", "RAM", true, "4 GB", "8 GB"), row("gpu", "GPU", false)] },
+  { need: { id: "game-berat", name: "Game berat", short_name: "Game berat", description: "" }, criteria: [row("ram", "RAM", true, "16 GB", "32 GB"), row("gpu", "GPU", true, "level 3", "level 4")] },
 ] as unknown as Methodology["needs"];
 
 describe("ComponentGuide", () => {
@@ -32,8 +32,8 @@ describe("ComponentGuide", () => {
 
   it("says plainly where a need does not use a part", () => {
     render(<ComponentGuide needs={needs} />);
-    fireEvent.click(screen.getByRole("tab", { name: "Kartu grafis" }));
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("tidak dinilai");
+    fireEvent.click(screen.getByRole("tab", { name: "GPU" }));
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("nggak dinilai");
   });
 
   it("moves between parts with the arrow keys", () => {
@@ -44,7 +44,7 @@ describe("ComponentGuide", () => {
 
   it("says battery and weight are judged apart from the needs", () => {
     render(<ComponentGuide needs={needs} />);
-    fireEvent.click(screen.getByRole("tab", { name: "Baterai & bobot" }));
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("dinilai terpisah dari kebutuhan");
+    fireEvent.click(screen.getByRole("tab", { name: "Baterai & berat" }));
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("dinilai terpisah");
   });
 });

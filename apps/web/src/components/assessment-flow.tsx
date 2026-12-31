@@ -6,11 +6,11 @@ interface Step {
 /** The scoring pipeline as five connected steps. The counts come from the rules themselves, not from copy. */
 export function AssessmentFlow({ criteria, statuses, verdicts }: { criteria: number; statuses: number; verdicts: number }) {
   const steps: Step[] = [
-    { title: "Data laptop", detail: "Spesifikasi tiap konfigurasi dan harga bertanggal" },
-    { title: "Batas kebutuhan", detail: `${criteria} hal dibandingkan dengan batas minimal dan nyaman` },
-    { title: "Status kriteria", detail: `${statuses} kemungkinan, dari Nyaman sampai Belum ada data` },
-    { title: "Penilaian akhir", detail: `${verdicts} hasil, dicek berurutan` },
-    { title: "Urutan", detail: "Yang paling pas tampil di atas" },
+    { title: "Data laptop", detail: "Spek tiap varian dan harga bertanggal" },
+    { title: "Batas kebutuhan", detail: `${criteria} hal dicocokin sama batas minimal dan aman` },
+    { title: "Status spek", detail: `${statuses} kemungkinan, dari Aman sampai Belum ada data` },
+    { title: "Hasil akhir", detail: `${verdicts} hasil, dicek berurutan` },
+    { title: "Urutan", detail: "Yang paling pas di atas" },
   ];
   return (
     <ol className="grid gap-3 md:grid-cols-5">

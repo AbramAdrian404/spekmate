@@ -5,11 +5,11 @@ import type { Recommendation } from "@/lib/types";
 export function UpgradeFacts({ upgrade }: { upgrade: Recommendation["upgrade"] }) {
   const rows = [
     { key: "ram", title: "RAM", fact: upgrade.ram },
-    { key: "storage", title: "Penyimpanan", fact: upgrade.storage },
+    { key: "storage", title: "Storage", fact: upgrade.storage },
   ];
   return (
-    <section aria-label="Bisa ditingkatkan nanti?">
-      <p className="mb-2 text-sm font-semibold text-ink">Bisa ditingkatkan nanti?</p>
+    <section aria-label="Bisa di-upgrade?">
+      <p className="mb-2 text-sm font-semibold text-ink">Bisa di-upgrade?</p>
       <dl className="grid gap-3 sm:grid-cols-2">
         {rows.map(({ key, title, fact }) => (
           <div key={key}>

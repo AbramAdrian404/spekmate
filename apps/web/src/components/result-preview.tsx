@@ -28,11 +28,11 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
     <section id="contoh-hasil" aria-labelledby="contoh-judul" className="py-20 sm:py-28">
       <div className="container-page">
         <h2 id="contoh-judul" className="section-title">
-          Contoh hasil
+          Top picks
         </h2>
         <p className="section-lead">
-          Tiga teratas untuk {needName.toLowerCase()}
-          {condition && condition !== "semua" ? `, laptop ${condition}` : null}, anggaran {formatRupiah(budget)}
+          Tiga teratas buat {needName.toLowerCase()}
+          {condition && condition !== "semua" ? `, laptop ${condition}` : null}, budget {formatRupiah(budget)}
           {checkedText ? `. Harga dicek ${checkedText}` : null}.
         </p>
 
@@ -73,10 +73,10 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
 
         <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="measure text-sm text-ink-2">
-            Harga dan stok bisa berubah. Cek lagi di toko sebelum beli.
+            Harga dan stok bisa berubah, cek lagi di tokonya sebelum beli.
           </p>
           <a href="#mulai" className="btn btn-primary shrink-0">
-            Cari dengan kebutuhan lain
+            Cari buat kebutuhanmu
             <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>

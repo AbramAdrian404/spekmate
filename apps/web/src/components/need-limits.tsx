@@ -75,9 +75,9 @@ export function NeedLimits({ needs }: { needs: Methodology["needs"] }) {
           ))}
         </ul>
         {unused.length > 0 ? (
-          <p className="text-sm text-ink-3">Tidak ikut menentukan untuk kebutuhan ini: {unused.map((criterion) => criterion.label.toLowerCase()).join(", ")}.</p>
+          <p className="text-sm text-ink-3">Nggak ngaruh buat kebutuhan ini: {unused.map((criterion) => criterion.label.toLowerCase()).join(", ")}.</p>
         ) : null}
-        <p className="text-xs text-ink-3">Tiga zona sama lebar supaya urutannya jelas. Angkanya adalah batas yang sebenarnya, bukan skala jarak.</p>
+        <p className="text-xs text-ink-3">Lebar tiga bagiannya sengaja sama. Yang penting angkanya.</p>
       </div>
     </div>
   );

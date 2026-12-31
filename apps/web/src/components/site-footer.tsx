@@ -26,20 +26,20 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
         <div className="grid gap-8 py-10 sm:grid-cols-2 md:grid-cols-[1.2fr_0.8fr_0.8fr_0.9fr]">
           <div className="space-y-3">
             <p className="measure text-sm text-ink-2">
-              Harga dan stok bisa berubah. Cek lagi di toko sebelum beli.
+              Harga dan stok bisa berubah, cek lagi di tokonya sebelum beli.
             </p>
             {meta ? (
               <p className="text-sm text-ink-3">
-                {meta.counts.models} model, {meta.counts.variants} konfigurasi, {meta.counts.prices} harga.
+                {meta.counts.models} model, {meta.counts.variants} varian, {meta.counts.prices} harga.
                 {checked ? <> Terakhir dicek {checked}.</> : null}
               </p>
             ) : (
-              <p className="text-sm text-ink-3">Info tanggal data belum bisa dimuat.</p>
+              <p className="text-sm text-ink-3">Tanggal datanya gagal dimuat.</p>
             )}
           </div>
 
-          <nav aria-label="Jelajahi" className="text-sm">
-            <p className="mb-2 font-semibold text-ink">Jelajahi</p>
+          <nav aria-label="Menu" className="text-sm">
+            <p className="mb-2 font-semibold text-ink">Menu</p>
             <ul className="space-y-1">
               {NAV.map((item) => (
                 <li key={item.href}>
@@ -51,19 +51,19 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
             </ul>
           </nav>
 
-          <nav aria-label="Untuk pengembang" className="text-sm">
-            <p className="mb-2 font-semibold text-ink">Untuk pengembang</p>
+          <nav aria-label="Developer" className="text-sm">
+            <p className="mb-2 font-semibold text-ink">Developer</p>
             <ul className="space-y-1">
               <li>
                 {/* A plain link on purpose: /api/* is proxied to the Python API by next.config.ts, not a Next page. */}
                 <a href="/api/docs" className="inline-flex min-h-8 items-center text-ink-2 hover:text-ink">
-                  Dokumentasi API
+                  API docs
                 </a>
               </li>
               {SITE.repoUrl ? (
                 <li>
                   <a href={SITE.repoUrl} className="inline-flex min-h-8 items-center text-ink-2 hover:text-ink" rel="noreferrer">
-                    Kode di GitHub
+                    GitHub
                   </a>
                 </li>
               ) : null}
@@ -71,7 +71,7 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
           </nav>
 
           <div className="text-sm">
-            <p className="mb-2 font-semibold text-ink">Dibangun dengan</p>
+            <p className="mb-2 font-semibold text-ink">Built with</p>
             <ul className="flex flex-wrap gap-1.5">
               {STACK.map((name) => (
                 <li key={name} className="tag bg-surface">
@@ -83,9 +83,9 @@ export function SiteFooter({ meta }: { meta: Meta | null }) {
         </div>
 
         <div className="flex flex-col items-center gap-4 border-t border-line-strong pt-6 text-sm text-ink-3 sm:flex-row sm:justify-between">
-          <p>© {year} {SITE.name}. Proyek pribadi, dibuat untuk belajar dan portofolio.</p>
+          <p>© {year} {SITE.name}. Personal project, buat belajar dan portofolio.</p>
           <a href="#" className="inline-flex min-h-8 items-center gap-1.5 font-semibold text-ink-2 hover:text-ink">
-            Kembali ke atas
+            Back to top
             <ArrowUp aria-hidden="true" className="size-4" />
           </a>
         </div>

@@ -21,7 +21,7 @@ export function SiteHeader({ entries }: { entries: SearchEntry[] }) {
         <div className="flex shrink-0 items-center gap-2">
           <SavedLink known={entries} />
           <Link href="/konsultasi" className="btn btn-primary hidden px-5 md:inline-flex">
-            Temukan laptop
+            Cari rekomendasi
           </Link>
           <MobileMenu entries={entries} />
         </div>

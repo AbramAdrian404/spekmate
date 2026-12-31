@@ -7,7 +7,7 @@ import { BudgetField } from "./budget-field";
 describe("BudgetField", () => {
   it("is a plain, labelled text input, so what people type is submitted as they typed it", () => {
     render(<BudgetField />);
-    const input = screen.getByLabelText("Anggaran maksimal");
+    const input = screen.getByLabelText("Max budget");
     expect(input).toHaveAttribute("name", "anggaran");
     expect(input).toHaveAttribute("type", "text");
     expect(input).toHaveAttribute("inputmode", "numeric");
@@ -17,7 +17,7 @@ describe("BudgetField", () => {
   it("groups digits as you type", async () => {
     const user = userEvent.setup();
     render(<BudgetField />);
-    const input = screen.getByLabelText("Anggaran maksimal");
+    const input = screen.getByLabelText("Max budget");
     await user.type(input, "8000000");
     expect(input).toHaveValue("8.000.000");
   });
@@ -25,45 +25,45 @@ describe("BudgetField", () => {
   it("drops anything that is not a digit, so the field only ever holds one format", async () => {
     const user = userEvent.setup();
     render(<BudgetField />);
-    const input = screen.getByLabelText("Anggaran maksimal");
+    const input = screen.getByLabelText("Max budget");
     await user.type(input, "8,5 jt");
     expect(input).toHaveValue("85");
   });
 
   it("starts from the value in the address bar", () => {
     render(<BudgetField defaultValue="10 juta" />);
-    expect(screen.getByLabelText("Anggaran maksimal")).toHaveValue("10 juta");
+    expect(screen.getByLabelText("Max budget")).toHaveValue("10 juta");
   });
 
   it("fills in a suggested amount with one tap", async () => {
     const user = userEvent.setup();
     render(<BudgetField />);
-    await user.click(screen.getByRole("button", { name: "Isi anggaran Rp10.000.000" }));
-    expect(screen.getByLabelText("Anggaran maksimal")).toHaveValue("10.000.000");
+    await user.click(screen.getByRole("button", { name: "Isi budget Rp10.000.000" }));
+    expect(screen.getByLabelText("Max budget")).toHaveValue("10.000.000");
   });
 
   it("can hide the suggestions", () => {
     render(<BudgetField suggestions={false} />);
-    expect(screen.queryByRole("group", { name: "Pilih anggaran cepat" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Pilih budget cepat" })).toBeNull();
   });
 
   it("explains the problem to everyone, not only by color", () => {
-    render(<BudgetField error="Anggaran belum terbaca. Tulis angkanya saja, misalnya 8.000.000." />);
-    const input = screen.getByLabelText("Anggaran maksimal");
+    render(<BudgetField error="Budget-nya nggak kebaca. Tulis angkanya saja, misalnya 8.000.000." />);
+    const input = screen.getByLabelText("Max budget");
     const alert = screen.getByRole("alert");
-    expect(alert).toHaveTextContent("Anggaran belum terbaca");
+    expect(alert).toHaveTextContent("Budget-nya nggak kebaca");
     expect(input).toHaveAttribute("aria-invalid", "true");
     expect(input.getAttribute("aria-describedby")).toContain(alert.id);
   });
 
   it("is valid when there is nothing to complain about", () => {
     render(<BudgetField />);
-    expect(screen.getByLabelText("Anggaran maksimal")).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByLabelText("Max budget")).not.toHaveAttribute("aria-invalid");
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("can have a fixed id, so an error summary can link to it", () => {
     render(<BudgetField id="anggaran" />);
-    expect(screen.getByLabelText("Anggaran maksimal")).toHaveAttribute("id", "anggaran");
+    expect(screen.getByLabelText("Max budget")).toHaveAttribute("id", "anggaran");
   });
 });

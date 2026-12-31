@@ -11,7 +11,7 @@ export const CONDITION_CHOICES: ReadonlyArray<{ value: ConditionFilter; label: s
 ];
 
 export const STORAGE_CHOICES: ReadonlyArray<{ value: string; label: string }> = [
-  { value: "", label: "Tidak masalah" },
+  { value: "", label: "Bebas" },
   { value: "256", label: "Minimal 256 GB" },
   { value: "512", label: "Minimal 512 GB" },
   { value: "1000", label: "Minimal 1 TB" },
@@ -81,10 +81,10 @@ const all = (value: string | string[] | undefined): string[] => {
 };
 
 const BUDGET_ERRORS = {
-  empty: "Isi anggaran maksimalmu dulu.",
-  unreadable: "Anggaran belum terbaca. Tulis angkanya saja, misalnya 8.000.000.",
-  too_small: "Angkanya terlalu kecil untuk laptop. Tulis lengkap, misalnya 8.000.000.",
-  too_large: `Angkanya terlalu besar. Coba isi di bawah ${formatRupiah(MAX_BUDGET)}.`,
+  empty: "Isi max budget dulu.",
+  unreadable: "Budget-nya nggak kebaca. Tulis angkanya saja, misalnya 8.000.000.",
+  too_small: "Angkanya kekecilan buat laptop. Tulis lengkap, misalnya 8.000.000.",
+  too_large: `Angkanya kegedean. Coba isi di bawah ${formatRupiah(MAX_BUDGET)}.`,
 } as const;
 
 export function parseConsultParams(params: SearchParams, validNeeds: readonly string[]): ConsultParse {
@@ -102,7 +102,7 @@ export function parseConsultParams(params: SearchParams, validNeeds: readonly st
   const errors: ConsultFieldErrors = {};
 
   if (form.kebutuhan.length === 0) errors.kebutuhan = "Pilih minimal satu kebutuhan.";
-  else if (form.kebutuhan.some((id) => !validNeeds.includes(id))) errors.kebutuhan = "Pilih dari kebutuhan yang tersedia.";
+  else if (form.kebutuhan.some((id) => !validNeeds.includes(id))) errors.kebutuhan = "Pilih dari yang ada di list.";
 
   const budget = parseBudget(form.anggaran);
   if (!budget.ok) errors.anggaran = BUDGET_ERRORS[budget.reason];
@@ -111,7 +111,7 @@ export function parseConsultParams(params: SearchParams, validNeeds: readonly st
   if (form.penyimpanan) {
     const gb = /^\d{1,5}$/.test(form.penyimpanan) ? Number(form.penyimpanan) : NaN;
     if (Number.isInteger(gb) && gb >= 1 && gb <= 16_000) storageMinGb = gb;
-    else errors.penyimpanan = "Pilihan penyimpanan tidak dikenal.";
+    else errors.penyimpanan = "Pilihan storage-nya nggak ada.";
   }
 
   if (Object.keys(errors).length > 0 || !budget.ok) return { status: "invalid", form, errors };
@@ -128,12 +128,12 @@ export interface ExclusionLine {
 }
 
 const EXCLUSION_TEXT: Record<keyof Exclusions, (n: number) => string> = {
-  no_price: (n) => `${n} konfigurasi belum punya catatan harga, jadi tidak bisa dibandingkan dengan anggaranmu.`,
-  wrong_condition: (n) => `${n} konfigurasi tidak punya harga untuk kondisi yang kamu pilih (baru atau bekas).`,
-  not_suitable: (n) => `${n} pilihan kurang cocok untuk kebutuhanmu menurut aturan penilaian kami.`,
-  storage_too_small: (n) => `${n} pilihan penyimpanannya lebih kecil dari permintaanmu dan tidak bisa diganti.`,
-  storage_unknown: (n) => `${n} pilihan belum diketahui besar penyimpanannya.`,
-  over_budget: (n) => `${n} pilihan harganya, bahkan di toko termurah, di atas anggaranmu.`,
+  no_price: (n) => `${n} varian belum ada harganya, jadi nggak bisa dicocokin sama budget kamu.`,
+  wrong_condition: (n) => `${n} varian nggak ada harga buat kondisi yang kamu pilih (baru atau bekas).`,
+  not_suitable: (n) => `${n} pilihan speknya kurang buat kebutuhanmu.`,
+  storage_too_small: (n) => `${n} pilihan storage-nya kurang dari yang kamu mau dan nggak bisa diganti.`,
+  storage_unknown: (n) => `${n} pilihan belum ada info storage-nya.`,
+  over_budget: (n) => `${n} pilihan lewat budget, bahkan di toko termurah.`,
 };
 
 const EXCLUSION_ORDER: ReadonlyArray<keyof Exclusions> = [

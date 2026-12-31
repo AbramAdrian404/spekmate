@@ -10,16 +10,16 @@ describe("FormProblems", () => {
   });
 
   it("is announced, and sits where the results would so the form's #hasil jump lands on it", () => {
-    render(<FormProblems errors={{ anggaran: "Anggaran belum terbaca. Tulis seperti 8.000.000 atau 8 juta." }} />);
+    render(<FormProblems errors={{ anggaran: "Budget belum terbaca. Tulis kayak 8.000.000 atau 8 juta." }} />);
     const alert = screen.getByRole("alert");
     expect(alert).toHaveAttribute("id", "hasil");
-    expect(alert).toHaveTextContent("Belum bisa mencari laptop");
+    expect(alert).toHaveTextContent("Ada yang belum pas");
   });
 
   it("links each message to its field", () => {
-    render(<FormProblems errors={{ anggaran: "Isi anggaran maksimalmu dulu.", penyimpanan: "Pilihan penyimpanan tidak dikenal." }} />);
-    expect(screen.getByRole("link", { name: "Isi anggaran maksimalmu dulu." })).toHaveAttribute("href", "#anggaran");
-    expect(screen.getByRole("link", { name: "Pilihan penyimpanan tidak dikenal." })).toHaveAttribute("href", "#penyimpanan");
+    render(<FormProblems errors={{ anggaran: "Isi max budget dulu.", penyimpanan: "Pilihan storage-nya nggak ada." }} />);
+    expect(screen.getByRole("link", { name: "Isi max budget dulu." })).toHaveAttribute("href", "#anggaran");
+    expect(screen.getByRole("link", { name: "Pilihan storage-nya nggak ada." })).toHaveAttribute("href", "#penyimpanan");
   });
 
   it("lists problems in the order the fields appear on the form, whatever order they were found in", () => {

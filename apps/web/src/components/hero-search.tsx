@@ -8,7 +8,7 @@ export function HeroSearch({ entries }: { entries: SearchEntry[] }) {
       <LaptopSearch
         entries={entries}
         inputId="cari-beranda"
-        placeholder="Cari nama laptop, merek, atau prosesor"
+        placeholder="Cari nama laptop, brand, atau prosesor"
         className="h-14 py-1.5 pl-5 pr-1.5"
         inputClassName="text-base sm:text-lg"
         withButton

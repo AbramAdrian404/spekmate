@@ -19,7 +19,7 @@ export function CriteriaGlance({ criteria }: { criteria: Criterion[] }) {
       {assessed.map((criterion) => (
         <div key={criterion.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-2 sm:grid-cols-[9rem_minmax(0,1fr)_auto]">
           <dt className="col-span-2 text-sm text-ink-3 sm:col-span-1">{criterion.label}</dt>
-          <dd className="font-medium text-ink">{criterion.value_text ? sentenceCase(criterion.value_text) : "Belum diketahui"}</dd>
+          <dd className="font-medium text-ink">{criterion.value_text ? sentenceCase(criterion.value_text) : "Belum ada info"}</dd>
           <dd>
             <StatusBadge status={criterion.status} label={criterion.status_label} />
           </dd>

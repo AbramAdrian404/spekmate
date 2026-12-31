@@ -6,11 +6,11 @@
 export function LimitBar({ label, minimum, comfortable }: { label: string; minimum?: string | null; comfortable?: string | null }) {
   const zones = [
     { key: "kurang", name: "Kurang", tone: "kurang" },
-    { key: "cukup", name: "Cukup", tone: "bisa" },
-    { key: "nyaman", name: "Nyaman", tone: "cocok" },
+    { key: "cukup", name: "Pas-pasan", tone: "bisa" },
+    { key: "nyaman", name: "Aman", tone: "cocok" },
   ] as const;
   return (
-    <div role="img" aria-label={`${label}: kurang di bawah ${minimum ?? "batas minimal"}, cukup mulai ${minimum ?? "-"}, nyaman mulai ${comfortable ?? "-"}`}>
+    <div role="img" aria-label={`${label}: kurang di bawah ${minimum ?? "batas minimal"}, pas-pasan mulai ${minimum ?? "-"}, aman mulai ${comfortable ?? "-"}`}>
       <div aria-hidden="true" className="grid grid-cols-3 gap-1">
         {zones.map(({ key, name, tone }, index) => (
           <div key={key} data-tone={tone} className={`limit-zone ${index === 0 ? "rounded-l-lg" : ""} ${index === 2 ? "rounded-r-lg" : ""}`}>

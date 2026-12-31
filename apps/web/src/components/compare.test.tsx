@@ -26,19 +26,19 @@ describe("picking laptops to compare", () => {
   it("shows nothing at first, asks for a second laptop, then links to the comparison", () => {
     render(page);
     expect(screen.queryByRole("region")).toBeNull();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Bandingkan Laptop A" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Compare Laptop A" }));
     expect(screen.getByText("Pilih satu lagi.")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Bandingkan Laptop B" }));
-    expect(screen.getByRole("link", { name: "Bandingkan 2 laptop" })).toHaveAttribute("href", "/bandingkan?laptop=a,b");
+    fireEvent.click(screen.getByRole("checkbox", { name: "Compare Laptop B" }));
+    expect(screen.getByRole("link", { name: "Compare 2 laptop" })).toHaveAttribute("href", "/bandingkan?laptop=a,b");
   });
 
   it("stops at three and frees a place when one is removed", () => {
     render(page);
-    for (const name of ["A", "B", "C"]) fireEvent.click(screen.getByRole("checkbox", { name: `Bandingkan Laptop ${name}` }));
-    expect(screen.getByRole("checkbox", { name: "Bandingkan Laptop D" })).toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: "Hapus Laptop B" }));
-    expect(screen.getByRole("checkbox", { name: "Bandingkan Laptop D" })).toBeEnabled();
-    expect(screen.getByRole("checkbox", { name: "Bandingkan Laptop B" })).not.toBeChecked();
+    for (const name of ["A", "B", "C"]) fireEvent.click(screen.getByRole("checkbox", { name: `Compare Laptop ${name}` }));
+    expect(screen.getByRole("checkbox", { name: "Compare Laptop D" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Remove Laptop B" }));
+    expect(screen.getByRole("checkbox", { name: "Compare Laptop D" })).toBeEnabled();
+    expect(screen.getByRole("checkbox", { name: "Compare Laptop B" })).not.toBeChecked();
   });
 
   it("stays out of the comparison page itself", () => {

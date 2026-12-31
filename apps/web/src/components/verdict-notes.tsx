@@ -14,9 +14,9 @@ export function VerdictNotes({ item }: { item: Pick<Recommendation, "verdict" | 
       </p>
       {short.length > 0 ? <p>Kurang di {list.format(short)}.</p> : null}
       {tight.length > 0 ? <p>Pas-pasan di {list.format(tight)}.</p> : null}
-      {good.length > 0 ? <p>Sudah nyaman: {list.format(good)}.</p> : null}
+      {good.length > 0 ? <p>Yang sudah aman: {list.format(good)}.</p> : null}
       <p>
-        {ram === "bisa" ? "RAM bisa ditambah" : ram === "tidak" ? "RAM tidak bisa ditambah" : `RAM: ${item.upgrade.ram.label.toLowerCase()}`}. Penyimpanan:{" "}
+        {ram === "bisa" ? "RAM bisa di-upgrade" : ram === "tidak" ? "RAM soldered, nggak bisa ditambah" : `RAM: ${item.upgrade.ram.label.toLowerCase()}`}. Storage:{" "}
         {item.upgrade.storage.label.toLowerCase()}.
       </p>
     </div>
