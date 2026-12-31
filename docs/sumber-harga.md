@@ -47,7 +47,7 @@ bukan izin untuk mengambil harga secara rutin.
 | datascripmall.id | Tidak | [Syarat](https://datascripmall.id/syarat-dan-ketentuan) melarang robot dan penyalinan konten |
 | els.id, enterkomputer.com | Tidak | Meminta verifikasi bahwa pengunjungnya manusia |
 
-Kalau SpekMate nanti menghasilkan uang, ganti dulu 23 foto dari sinarmulia.com. Daftarnya bisa dicari di
+Kalau SpekMate nanti menghasilkan uang, ganti dulu 26 foto dari sinarmulia.com. Daftarnya bisa dicari di
 `photos.json` lewat `sinarmulia.com`.
 
 ## Kalau nanti ada yang boleh
