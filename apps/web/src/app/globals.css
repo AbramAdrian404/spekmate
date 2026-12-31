@@ -1359,3 +1359,107 @@
     }
   }
 }
+
+/* ------------------------------------------------------------------ *
+ * Top picks: the three laptops stand on a podium, first place in the middle and highest
+ * ------------------------------------------------------------------ */
+@layer components {
+  .podium {
+    @apply mt-10 sm:mt-14;
+  }
+  .podium-stage {
+    display: grid;
+    grid-template-columns: repeat(var(--places), minmax(0, 1fr));
+    align-items: end;
+    border-bottom: 3px solid var(--ink);
+  }
+  .podium-stage .podium-place {
+    @apply block no-underline;
+  }
+  /* photo-frame.ts leaves 4% under a laptop; this lets it touch the step. */
+  .podium-stage .podium-place > .relative {
+    margin-bottom: -2.75%;
+  }
+  /* Second place stands left of the winner, third right. */
+  .podium-place[data-place="1"] {
+    order: 2;
+  }
+  .podium-place[data-place="2"] {
+    order: 1;
+  }
+  .podium-place[data-place="3"] {
+    order: 3;
+  }
+  .podium-step {
+    @apply flex items-center justify-center;
+    height: 5.5rem;
+    background: color-mix(in srgb, var(--ink) 88%, white);
+  }
+  .podium-place[data-place="1"] .podium-step {
+    height: 9rem;
+    background: var(--ink);
+  }
+  .podium-place[data-place="3"] .podium-step {
+    height: 4.25rem;
+  }
+  .podium-trophy {
+    height: 3.25rem;
+  }
+  .podium-place[data-place="1"] .podium-trophy {
+    height: 6rem;
+  }
+  .podium-place[data-place="3"] .podium-trophy {
+    height: 2.75rem;
+  }
+  /* On a phone the words go under the podium, winner first. */
+  .podium-list {
+    @apply divide-y divide-line;
+  }
+  .podium-list .podium-place {
+    @apply py-6;
+    order: 0;
+  }
+
+  @media (width >= 64rem) {
+    .podium-stage .podium-place > :first-child {
+      @apply mx-auto max-w-[17rem];
+    }
+    .podium-stage .podium-place[data-place="1"] > :first-child {
+      @apply max-w-[21rem];
+    }
+    .podium-step {
+      height: 9rem;
+    }
+    .podium-place[data-place="1"] .podium-step {
+      height: 14rem;
+    }
+    .podium-place[data-place="3"] .podium-step {
+      height: 6.5rem;
+    }
+    .podium-trophy {
+      height: 5.5rem;
+    }
+    .podium-place[data-place="1"] .podium-trophy {
+      height: 9.5rem;
+    }
+    .podium-place[data-place="3"] .podium-trophy {
+      height: 4.25rem;
+    }
+    .podium-list {
+      display: grid;
+      grid-template-columns: repeat(var(--places), minmax(0, 1fr));
+    }
+    .podium-list .podium-place {
+      @apply border-0 px-6 pb-0 pt-7;
+    }
+    .podium-list .podium-place[data-place="1"] {
+      order: 2;
+    }
+    .podium-list .podium-place[data-place="2"] {
+      order: 1;
+    }
+    .podium-list .podium-place[data-place="3"] {
+      order: 3;
+    }
+  }
+}

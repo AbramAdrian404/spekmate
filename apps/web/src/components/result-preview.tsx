@@ -1,9 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { formatDate, formatRupiah, formatRupiahCompact } from "@/lib/format";
 import { CONDITION_LABEL, priceFitLabel } from "@/lib/labels";
 import type { ConditionFilter, Recommendation } from "@/lib/types";
 import { ModelPhoto } from "./model-photo";
+import { Trophy } from "./trophy";
 import { VerdictNotes } from "./verdict-notes";
 
 interface ResultPreviewProps {
@@ -15,6 +17,8 @@ interface ResultPreviewProps {
   /** When the newest price in the database was checked. */
   checked: string | null;
 }
+
+const linkTo = (item: Recommendation) => `/laptop/${encodeURIComponent(item.model_id)}#${encodeURIComponent(item.variant_id)}`;
 
 /**
  * A real consultation, run on the real database with a fixed question, shown in the shape the visitor will get.
@@ -33,43 +37,50 @@ export function ResultPreview({ results, needName, budget, condition, checked }:
         <p className="section-lead">
           Tiga teratas buat {needName.toLowerCase()}
           {condition && condition !== "semua" ? `, laptop ${condition}` : null}, budget {formatRupiah(budget)}
-          {checkedText ? `. Harga dicek ${checkedText}` : null}.
+          {checkedText ? `. Harga per ${checkedText}` : null}.
         </p>
 
-        <ol className="card mt-10 divide-y divide-line px-5 sm:px-8">
-          {results.map((item) => {
-            const href = `/laptop/${encodeURIComponent(item.model_id)}#${encodeURIComponent(item.variant_id)}`;
-            const headingId = `contoh-${item.rank}`;
-            return (
-              <li key={item.variant_id}>
-                <article aria-labelledby={headingId} className="grid grid-cols-[6.5rem_minmax(0,1fr)] grid-rows-[auto] gap-x-4 gap-y-3 py-6 sm:grid-rows-[auto_auto_1fr] lg:grid-rows-[auto_1fr] sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-x-8 sm:py-8 lg:grid-cols-[13rem_minmax(0,1fr)_11rem]">
-                  {item.image ? (
-                    <ModelPhoto image={item.image} fallbackAlt={item.model_name} plate={false} className="aspect-[4/3] w-full self-start sm:row-span-3 lg:row-span-2" sizes="13rem" />
-                  ) : (
-                    <span className="text-sm text-ink-3">Belum ada foto</span>
-                  )}
-                  <div className="min-w-0">
-                    <h3 id={headingId} className="text-lg font-semibold leading-snug sm:text-xl">
-                      <Link href={href} className="text-ink no-underline hover:underline">
+        <div className="podium" style={{ "--places": results.length } as CSSProperties}>
+          {/* The picture half: laptops on the steps. The list below says the same in words, so this is hidden from it. */}
+          <div aria-hidden="true" className="podium-stage">
+            {results.map((item, index) => (
+              <Link key={item.variant_id} href={linkTo(item)} tabIndex={-1} className="podium-place" data-place={index + 1}>
+                <ModelPhoto image={item.image} fallbackAlt="" plate={false} className="aspect-[4/3] w-full" sizes="(min-width: 1024px) 24rem, 40vw" />
+                <span className="podium-step">
+                  <Trophy place={index + 1} className="podium-trophy" />
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <ol className="podium-list">
+            {results.map((item, index) => {
+              const headingId = `contoh-${item.rank}`;
+              return (
+                <li key={item.variant_id} className="podium-place" data-place={index + 1}>
+                  <article aria-labelledby={headingId}>
+                    <h3 id={headingId} className="text-xl font-semibold leading-snug">
+                      <span aria-hidden="true" className="text-ink-3 lg:hidden">
+                        {index + 1}.{" "}
+                      </span>
+                      <Link href={linkTo(item)} className="text-ink no-underline hover:underline">
                         {item.model_name}
                       </Link>
                     </h3>
-                    <p className="mt-1 text-sm text-ink-2">
+                    <p className="mt-1 flex flex-wrap items-baseline gap-x-2.5">
+                      <span className="font-display text-2xl font-semibold tabular text-ink">{formatRupiahCompact(item.price.reference)}</span>
+                      <span className="text-sm text-ink-2">{priceFitLabel(item.price_fit)}</span>
+                    </p>
+                    <p className="mb-3 mt-1 text-sm text-ink-2">
                       <span>{CONDITION_LABEL[item.condition]}</span>, {item.variant_title.replaceAll(" · ", ", ")}
                     </p>
-                  </div>
-                  <div className="col-span-2 sm:col-span-1 sm:col-start-2 sm:row-start-2">
                     <VerdictNotes item={item} />
-                  </div>
-                  <div className="col-span-2 flex flex-wrap items-baseline gap-x-3 sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:row-start-1 lg:block lg:text-right">
-                    <p className="font-display text-2xl font-semibold tabular text-ink">{formatRupiahCompact(item.price.reference)}</p>
-                    <p className="text-sm text-ink-2">{priceFitLabel(item.price_fit)}</p>
-                  </div>
-                </article>
-              </li>
-            );
-          })}
-        </ol>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
 
         <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="measure text-sm text-ink-2">
