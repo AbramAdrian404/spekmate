@@ -8,16 +8,16 @@ export function salesStatusLabel(status: string | null | undefined): string | nu
     case "dijual":
       return "Masih dijual";
     case "bekas_saja":
-      return "Hanya beredar bekas";
+      return "Tinggal bekasnya";
     case "dihentikan":
-      return "Sudah dihentikan";
+      return "Discontinued";
     default:
       return status ? status.replace(/_/g, " ") : null;
   }
 }
 
 export function priceFitLabel(fit: "dalam_anggaran" | "tergantung_toko"): string {
-  return fit === "dalam_anggaran" ? "Dalam anggaran" : "Tergantung toko";
+  return fit === "dalam_anggaran" ? "Masuk budget" : "Tergantung toko";
 }
 
 export function sourceTypeLabel(type: string | null | undefined): string | null {
@@ -25,7 +25,7 @@ export function sourceTypeLabel(type: string | null | undefined): string | null 
     case "marketplace":
       return "Marketplace";
     case "toko_resmi":
-      return "Toko resmi";
+      return "Official store";
     default:
       return type ? type.replace(/_/g, " ") : null;
   }
@@ -47,7 +47,7 @@ export function storageTypeLabel(type: string | null | undefined): string | null
 }
 
 /** "ya" / "tidak" from the spreadsheet, as a plain answer. Anything else stays unknown. */
-export function yesNo(value: string | null | undefined, yes = "Ya", no = "Tidak"): string | null {
+export function yesNo(value: string | null | undefined, yes = "Ya", no = "Nggak"): string | null {
   const text = value?.trim().toLowerCase();
   if (text === "ya") return yes;
   if (text === "tidak") return no;
@@ -59,9 +59,9 @@ export type Trust = "checked" | "unchecked" | "unknown";
 /** Whether someone confirmed the RAM/SSD upgrade facts against a manufacturer source. */
 export function upgradeTrust(value: string | null | undefined): { trust: Trust; label: string } {
   const text = value?.trim().toLowerCase();
-  if (text === "terverifikasi") return { trust: "checked", label: "Terverifikasi dari sumber resmi" };
-  if (text === "belum terverifikasi") return { trust: "unchecked", label: "Belum terverifikasi" };
-  return { trust: "unknown", label: "Belum diketahui apakah sudah terverifikasi" };
+  if (text === "terverifikasi") return { trust: "checked", label: "Sudah dicek ke sumber resmi" };
+  if (text === "belum terverifikasi") return { trust: "unchecked", label: "Belum dicek ke sumber resmi" };
+  return { trust: "unknown", label: "Belum tahu sudah dicek atau belum" };
 }
 
 /** "bisa diganti" -> "Bisa diganti". Only the first letter changes, so names like "SSD" stay as written. */

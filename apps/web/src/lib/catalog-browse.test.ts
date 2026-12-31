@@ -89,7 +89,7 @@ describe("filters", () => {
 
   it("searches name and summary words", () => {
     expect(ids({ q: "GAMER" })).toEqual(["gamer"]);
-    expect(ids({ q: "tidak ada" })).toEqual([]);
+    expect(ids({ q: "nggak ada" })).toEqual([]);
   });
 });
 

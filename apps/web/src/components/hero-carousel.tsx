@@ -52,9 +52,9 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
       }}
     >
       {count > 1 ? (
-        <div role="group" aria-label="Pilih kebutuhan" className="mt-12 flex flex-wrap justify-center gap-2">
+        <div role="group" aria-label="Pilih kebutuhan" className="mt-12 flex flex-wrap justify-center gap-2 lg:-mx-16">
           {slides.map((slide, i) => {
-            const { Icon, tone } = needVisual(slide.need.id);
+            const { tone } = needVisual(slide.need.id);
             const selected = i === index;
             return (
               <button
@@ -65,7 +65,6 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
                 data-selected={selected}
                 onClick={() => go(i, i >= index ? 1 : -1)}
               >
-                <Icon aria-hidden="true" className="size-5" />
                 {slide.need.short_name}
               </button>
             );
@@ -109,7 +108,7 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
         <p aria-live="polite" className="text-sm text-ink-2">
           <span className="font-semibold text-ink">{current.item.model_name}</span>
           <span className="sr-only">
-            , untuk {current.need.name.toLowerCase()}. Laptop {index + 1} dari {count}.
+            , buat {current.need.name.toLowerCase()}. Laptop {index + 1} dari {count}.
           </span>
         </p>
         <div className="flex items-center gap-4">

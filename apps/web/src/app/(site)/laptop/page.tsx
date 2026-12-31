@@ -7,8 +7,8 @@ import { parseBrowse } from "@/lib/catalog-browse";
 import type { SearchParams } from "@/lib/consult";
 
 export const metadata: Metadata = {
-  title: "Daftar laptop",
-  description: "Semua laptop di database kami, lengkap dengan harga bertanggal dan penilaian untuk tiap kebutuhan.",
+  title: "Semua laptop",
+  description: "Semua laptop di list kami, lengkap dengan harga dan cocoknya buat apa.",
 };
 
 export default async function LaptopListPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
@@ -17,8 +17,8 @@ export default async function LaptopListPage({ searchParams }: { searchParams: P
 
   return (
     <>
-      <PageHeader title="Daftar laptop">
-        <p>Saring menurut harga, RAM, prosesor, atau kebutuhan.</p>
+      <PageHeader title="Semua laptop">
+        <p>Filter dari harga, RAM, prosesor, atau kebutuhan.</p>
       </PageHeader>
 
       <div className="catalog-backdrop">

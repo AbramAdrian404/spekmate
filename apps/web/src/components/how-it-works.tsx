@@ -1,5 +1,3 @@
-import { ChatIcon, TargetIcon, WalletIcon } from "./icons/spek-icons";
-
 /**
  * "Cara kerjanya": three steps that are a true sequence, so they are numbered. Laid out as rising steps, each a step
  * higher than the last, with its number floating above it, so the order reads at a glance and the third step, the
@@ -8,20 +6,17 @@ import { ChatIcon, TargetIcon, WalletIcon } from "./icons/spek-icons";
 const STEPS = [
   {
     title: "Pilih kebutuhan",
-    text: "Boleh lebih dari satu.",
-    Icon: TargetIcon,
+    text: "Bisa lebih dari satu.",
     tone: "blue",
   },
   {
-    title: "Isi anggaran",
-    text: "Batas paling tinggi yang mau dikeluarkan.",
-    Icon: WalletIcon,
+    title: "Isi budget",
+    text: "Maksimal mau keluar berapa.",
     tone: "violet",
   },
   {
-    title: "Baca alasannya",
-    text: "Tiap laptop ada keterangan bagian mana yang cukup dan mana yang kurang.",
-    Icon: ChatIcon,
+    title: "Lihat hasilnya",
+    text: "Tiap laptop ada plus minusnya, jadi tahu kenapa direkomendasiin.",
     tone: "mint",
   },
 ] as const;
@@ -31,11 +26,11 @@ export function HowItWorks() {
     <section id="cara-kerja" aria-labelledby="cara-kerja-judul" className="steps-section relative overflow-hidden py-20 sm:py-28">
       <div className="container-page relative">
         <h2 id="cara-kerja-judul" className="section-title">
-          Cara kerjanya
+          How it works
         </h2>
 
         <ol className="steps-podium mt-16 grid items-end gap-6 lg:grid-cols-3 lg:gap-5">
-          {STEPS.map(({ title, text, Icon, tone }, index) => (
+          {STEPS.map(({ title, text, tone }, index) => (
             <li
               key={title}
               className={`tone-${tone} step-card relative`}
@@ -45,10 +40,7 @@ export function HowItWorks() {
                 {index + 1}
               </span>
               <div className="step-body rounded-[1.75rem] p-7 pt-14 sm:p-8 sm:pt-16">
-                <span className="tone-chip grid size-14 place-items-center rounded-2xl">
-                  <Icon className="size-8" />
-                </span>
-                <h3 className="mt-5 text-2xl">{title}</h3>
+                <h3 className="text-2xl">{title}</h3>
                 <p className="mt-2 text-lg text-ink-2">{text}</p>
               </div>
             </li>

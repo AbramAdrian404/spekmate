@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
-import { Laptop } from "lucide-react";
 import { describe, expect, it } from "vitest";
 import { NEEDS } from "@/test/fixtures";
 import { NeedTiles } from "./need-tiles";
@@ -15,7 +14,7 @@ describe("NeedTiles", () => {
   it("links each use to the catalog already filtered to it", () => {
     render(<NeedTiles needs={NEEDS} coverage={coverage} />);
     expect(screen.getByRole("link", { name: /Kuliah & kantor/ })).toHaveAttribute("href", "/laptop?kebutuhan=kuliah-dan-kantor");
-    expect(screen.getByRole("link", { name: /Pemrograman/ })).toHaveAttribute("href", "/laptop?kebutuhan=pemrograman");
+    expect(screen.getByRole("link", { name: /Coding/ })).toHaveAttribute("href", "/laptop?kebutuhan=pemrograman");
   });
 
   it("says how many models suit each use, including none", () => {
@@ -33,7 +32,7 @@ describe("NeedTiles", () => {
 
 describe("StatTiles", () => {
   it("pairs each number with its label", () => {
-    render(<StatTiles stats={[{ label: "model", value: 40, Icon: Laptop }, { label: "merek", value: 12, Icon: Laptop }]} />);
+    render(<StatTiles stats={[{ label: "model", value: 40 }, { label: "merek", value: 12 }]} />);
     expect(screen.getByText("model").closest("div")).toHaveTextContent("40");
     expect(screen.getByText("merek").closest("div")).toHaveTextContent("12");
   });

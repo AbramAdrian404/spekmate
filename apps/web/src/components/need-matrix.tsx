@@ -26,13 +26,13 @@ export function NeedMatrix({ assessments, idPrefix }: { assessments: Assessment[
                 {assessed.length > 0 ? (
                   <div className="table-wrap bg-surface">
                     <table className="data-table">
-                      <caption className="sr-only">Perbandingan spesifikasi dengan batas untuk {assessment.need_name}</caption>
+                      <caption className="sr-only">Perbandingan spek dengan batas buat {assessment.need_name}</caption>
                       <thead>
                         <tr>
                           <th scope="col">Yang dinilai</th>
                           <th scope="col">Laptop ini</th>
                           <th scope="col">Batas minimal</th>
-                          <th scope="col">Nyaman mulai</th>
+                          <th scope="col">Aman mulai</th>
                           <th scope="col">Hasil</th>
                         </tr>
                       </thead>
@@ -42,7 +42,7 @@ export function NeedMatrix({ assessments, idPrefix }: { assessments: Assessment[
                             <th scope="row" className="font-semibold">
                               {criterion.label}
                             </th>
-                            <td className="tabular">{criterion.value_text ?? <span className="italic text-ink-3">belum diketahui</span>}</td>
+                            <td className="tabular">{criterion.value_text ?? <span className="italic text-ink-3">belum ada info</span>}</td>
                             <td className="tabular">{criterion.minimum_text ?? "-"}</td>
                             <td className="tabular">{criterion.comfortable_text ?? "-"}</td>
                             <td>
@@ -57,7 +57,7 @@ export function NeedMatrix({ assessments, idPrefix }: { assessments: Assessment[
 
                 {skipped.length > 0 ? (
                   <p className="text-sm text-ink-3">
-                    Tidak dinilai untuk kebutuhan ini: {skipped.map((criterion) => criterion.label.toLowerCase()).join(", ")}.
+                    Nggak ngaruh buat kebutuhan ini: {skipped.map((criterion) => criterion.label.toLowerCase()).join(", ")}.
                   </p>
                 ) : null}
               </div>

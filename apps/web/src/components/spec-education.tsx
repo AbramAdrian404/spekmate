@@ -1,6 +1,4 @@
-import { ChevronDown, Info, TriangleAlert } from "lucide-react";
-import type { IconComponent } from "@/lib/need-visuals";
-import { CpuIcon as Cpu, GpuIcon as Microchip, RamIcon as MemoryStick, StorageIcon as HardDrive, SystemIcon as AppWindow } from "./icons/spek-icons";
+import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { ComparisonScale } from "./comparison-scale";
 import type { NeedTone } from "@/lib/need-visuals";
@@ -18,7 +16,7 @@ export function SpecEducation() {
     <section aria-labelledby="edukasi-judul" className="space-y-5 rounded-3xl bg-surface-2 p-6 sm:p-10">
       <div className="space-y-1.5">
         <h2 id="edukasi-judul" className="text-xl font-semibold sm:text-2xl">
-          Belum paham istilahnya?
+          Bingung sama istilahnya?
         </h2>
         <p className="measure text-ink-2">
           Penjelasan singkat soal RAM, SSD, dan nama prosesor.
@@ -26,137 +24,122 @@ export function SpecEducation() {
       </div>
 
       <div className="space-y-3">
-        <Topic id="ram" tone="blue" Icon={MemoryStick} title="RAM" teaser="Kenapa laptop bisa lemot kalau buka banyak aplikasi">
+        <Topic id="ram" title="RAM" teaser="Kenapa laptop bisa lemot kalau buka banyak aplikasi">
           <p>
-            RAM menyimpan data dari aplikasi yang <strong className="text-ink">sedang aktif dipakai</strong>, supaya prosesor
-            dapat mengambilnya dengan cepat. Semakin banyak aplikasi dan tab yang terbuka bersamaan, semakin banyak RAM yang
-            terpakai. Bila RAM penuh, laptop mulai terasa tersendat setiap berpindah aplikasi.
+            RAM itu tempat naruh semua yang <strong className="text-ink">lagi kamu buka</strong>. Makin banyak aplikasi dan tab
+            yang kebuka, makin banyak RAM yang kepakai. Kalau penuh, laptop mulai lemot tiap pindah aplikasi.
+          </p>
+          <p>
+            <strong className="text-ink">Soldered</strong> artinya RAM nempel permanen di motherboard, jadi nggak bisa ditambah.{" "}
+            <strong className="text-ink">Replaceable</strong> artinya bisa dilepas dan diganti sendiri.
           </p>
           <ComparisonScale
             tone="blue"
             steps={[
-              { label: "8 GB", fill: 25, note: "1 aplikasi utama + beberapa tab. Mengetik tugas, browsing, nonton video kuliah." },
-              { label: "16 GB", fill: 55, note: "Banyak tab + aplikasi office + chat/meeting bersamaan. Juga cukup untuk desain ringan." },
-              { label: "32 GB", fill: 100, note: "Banyak aplikasi besar sekaligus: edit video, beberapa virtual machine/container, IDE berat." },
+              { label: "8 GB", fill: 25, note: "Beberapa tab plus satu aplikasi. Ngetik tugas, browsing, nonton video kuliah." },
+              { label: "16 GB", fill: 55, note: "Banyak tab, Office, dan meeting barengan. Cukup juga buat desain ringan." },
+              { label: "32 GB", fill: 100, note: "Banyak aplikasi berat sekaligus: edit video, virtual machine, IDE besar." },
             ]}
           />
           <Caveat>
-            Angka di atas hanya gambaran kasar. Kebutuhan RAM yang sebenarnya bergantung pada aplikasi yang dijalankan
-            bersamaan, bukan satu angka yang cocok untuk semua orang.
+            Ini gambaran kasar saja. Aslinya tergantung aplikasi apa yang kamu buka barengan.
           </Caveat>
         </Topic>
 
-        <Topic id="storage" tone="violet" Icon={HardDrive} title="Penyimpanan (storage)" teaser="SSD, HDD, dan beda 256 GB / 512 GB / 1 TB">
+        <Topic id="storage" title="Storage" teaser="SSD, HDD, dan beda 256 GB / 512 GB / 1 TB">
           <p>
-            RAM ibarat <strong className="text-ink">meja kerja</strong>: tempat meletakkan apa yang sedang dipakai, cepat
-            dijangkau, tetapi dikosongkan setiap laptop dimatikan. Penyimpanan ibarat <strong className="text-ink">lemari arsip</strong>:
-            menyimpan semua file, aplikasi, dan sistem operasi secara permanen, termasuk saat laptop mati.
+            Kalau RAM itu <strong className="text-ink">meja kerja</strong>, storage itu <strong className="text-ink">lemarinya</strong>:
+            semua file, aplikasi, dan OS disimpan di sini, dan tetap ada walau laptop dimatikan.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <MiniCompare title="SSD" tone="violet" points={["Jauh lebih cepat: laptop nyala dan buka aplikasi hitungan detik", "Tidak ada bagian berputar, lebih tahan guncangan", "Harga per GB lebih mahal, tetapi sudah menjadi standar laptop baru"]} />
-            <MiniCompare title="HDD" tone="violet" points={["Jauh lebih lambat dari SSD", "Ada piringan berputar, lebih rentan bila terguncang", "Harga per GB jauh lebih murah, kini jarang dipakai sebagai drive utama"]} />
+            <MiniCompare title="SSD" tone="violet" points={["Jauh lebih cepat, laptop nyala dalam hitungan detik", "Lebih tahan guncangan", "Sudah standar di laptop baru"]} />
+            <MiniCompare title="HDD" tone="violet" points={["Jauh lebih lambat dari SSD", "Lebih gampang rusak kalau kebentur", "Lebih murah per GB, tapi sudah jarang dipakai"]} />
           </div>
           <ComparisonScale
             tone="violet"
             steps={[
-              { label: "256 GB", fill: 25, note: "Sistem + aplikasi dasar + dokumen. Cepat penuh bila sering menyimpan video atau game." },
-              { label: "512 GB", fill: 50, note: "Pilihan paling umum: aplikasi + beberapa game/software desain + file pribadi." },
-              { label: "1 TB", fill: 100, note: "Banyak file besar tersimpan lokal: game AAA, footage video, aset desain." },
+              { label: "256 GB", fill: 25, note: "Windows, aplikasi dasar, dan dokumen. Cepat penuh kalau simpan banyak video atau game." },
+              { label: "512 GB", fill: 50, note: "Paling umum. Muat aplikasi, beberapa game, dan file pribadi." },
+              { label: "1 TB", fill: 100, note: "Buat yang filenya gede: game AAA, footage video, aset desain." },
             ]}
           />
           <Caveat>
-            Bila kapasitas bawaan lebih kecil tetapi dapat diganti, laptop tetap ditampilkan dengan catatan. Kebutuhan
-            penyimpanan yang pas bergantung pada ukuran file, aplikasi, dan game yang dipakai, serta kebiasaan menyimpan secara
-            lokal atau di cloud.
+            Kalau SSD-nya replaceable, bisa beli yang kecil dulu dan upgrade belakangan.
           </Caveat>
         </Topic>
 
-        <Topic id="os" tone="mint" Icon={AppWindow} title="Sistem operasi: Windows" teaser="Beda Windows 11 Home dan Pro, dan mengapa bukan soal performa">
+        <Topic id="os" title="OS: Windows" teaser="Beda Windows 11 Home dan Pro, dan kenapa bukan soal performa">
           <p>
-            Sistem operasi adalah penghubung antara perangkat keras laptop dan aplikasi yang dipakai. Sistem operasi mengatur
-            file, koneksi internet, dan tampilan, serta menjalankan semua perangkat lunak. Windows adalah sistem operasi yang
-            paling umum di laptop non-Apple.
+            Hampir semua laptop selain MacBook pakai Windows. Bedanya cuma edisi Home atau Pro.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <MiniCompare
               title="Windows 11 Home"
               tone="mint"
-              points={["Mencakup hampir semua kebutuhan harian: browsing, office, hiburan", "Cocok untuk pemakaian pribadi, kuliah, kerja lepas"]}
+              points={["Cukup buat semua kebutuhan harian", "Pas buat pribadi, kuliah, dan freelance"]}
             />
             <MiniCompare
               title="Windows 11 Pro"
               tone="mint"
-              points={["Menambah BitLocker (enkripsi penuh) dan Remote Desktop", "Bisa bergabung ke domain/jaringan kantor (Active Directory/Azure AD)", "Penting bila laptop dikelola tim IT perusahaan"]}
+              points={["Ada tambahan BitLocker dan Remote Desktop", "Bisa masuk ke jaringan kantor", "Perlu kalau laptopnya diatur tim IT kantor"]}
             />
           </div>
           <Caveat tone="warn">
-            Edisi Windows <strong className="text-ink">tidak menentukan performa</strong> laptop. Home dan Pro dapat dipasang pada
-            perangkat keras yang persis sama dan terasa sama cepat. Performa ditentukan oleh prosesor, RAM, dan
-            penyimpanan, bukan edisi sistem operasinya.
+            Home dan Pro <strong className="text-ink">sama cepatnya</strong>. Yang bikin laptop kencang itu prosesor, RAM, dan storage.
           </Caveat>
         </Topic>
 
-        <Topic id="intel" tone="amber" Icon={Cpu} title="Intel Core dan Core Ultra" teaser="i3, i5, i7, i9, dan apa bedanya dengan Core Ultra">
+        <Topic id="intel" title="Intel Core dan Core Ultra" teaser="i3, i5, i7, i9, dan bedanya sama Core Ultra">
           <ComparisonScale
             tone="amber"
             steps={[
-              { label: "Core i3", fill: 25, note: "Tugas ringan: dokumen, browsing, video call, kuliah online dasar." },
-              { label: "Core i5", fill: 55, note: "Paling umum dipakai: multitasking harian, kerja kantor, kuliah dengan banyak aplikasi." },
-              { label: "Core i7", fill: 80, note: "Beban lebih berat: edit foto/video, file besar, aplikasi profesional tertentu." },
-              { label: "Core i9", fill: 100, note: "Beban berat yang konsisten, di laptop yang memang dirancang untuk performa tinggi." },
+              { label: "Core i3", fill: 25, note: "Yang ringan: dokumen, browsing, video call." },
+              { label: "Core i5", fill: 55, note: "Paling umum: multitasking harian, kerja kantor, kuliah." },
+              { label: "Core i7", fill: 80, note: "Lebih berat: edit foto dan video, file besar." },
+              { label: "Core i9", fill: 100, note: "Kerja berat terus-terusan, biasanya di laptop gaming atau workstation." },
             ]}
           />
           <p>
-            <strong className="text-ink">Core Ultra</strong> adalah keluarga prosesor Intel yang lebih baru, hadir dalam varian
-            Ultra 5/7/9 yang levelnya kurang lebih sejalan dengan i5/i7/i9. Core Ultra menggabungkan performa CPU, grafis
-            terintegrasi yang lebih kuat, efisiensi daya, dan pada sebagian model dilengkapi NPU, yaitu chip khusus yang
-            mempercepat tugas AI tertentu, seperti pengolahan gambar/video otomatis di beberapa aplikasi.
+            <strong className="text-ink">Core Ultra</strong> itu seri Intel yang lebih baru. Ultra 5/7/9 kurang lebih setara i5/i7/i9, tapi GPU integrated-nya lebih kuat, lebih hemat daya, dan kebanyakan punya NPU, chip khusus buat fitur AI.
           </p>
           <Caveat tone="warn">
-            Core Ultra <strong className="text-ink">tidak otomatis lebih cepat</strong> daripada Core i. Performa sebenarnya
-            bergantung pada generasi, model spesifiknya, batas daya yang diizinkan laptopnya, sistem pendinginan, dan
-            konfigurasi laptop itu sendiri. Dua laptop berlabel Core Ultra 7 belum tentu berperforma sama. Jangan menganggap
-            semua chip Core Ultra memiliki spesifikasi yang seragam.
+            Core Ultra <strong className="text-ink">nggak otomatis lebih kencang</strong> dari Core i. Tergantung generasi, modelnya, dan pendinginan laptopnya. Dua laptop sama-sama Core Ultra 7 bisa beda performanya.
           </Caveat>
         </Topic>
 
-        <Topic id="amd" tone="coral" Icon={Microchip} title="AMD Ryzen" teaser="Ryzen 3-9, arti U/HS/HX, dan Intel vs AMD">
+        <Topic id="amd" title="AMD Ryzen" teaser="Ryzen 3-9, arti U/HS/HX, dan Intel vs AMD">
           <ComparisonScale
             tone="coral"
             steps={[
               { label: "Ryzen 3", fill: 25, note: "Setara i3: tugas ringan, dokumen, browsing." },
               { label: "Ryzen 5", fill: 55, note: "Setara i5: paling umum, multitasking harian." },
-              { label: "Ryzen 7", fill: 80, note: "Setara i7: beban kerja lebih berat." },
+              { label: "Ryzen 7", fill: 80, note: "Setara i7: kerja yang lebih berat." },
               { label: "Ryzen 9", fill: 100, note: "Setara i9: performa tinggi." },
             ]}
           />
           <div className="grid gap-3 sm:grid-cols-3">
-            <MiniCompare title="Akhiran U" tone="coral" points={["Fokus efisiensi daya, baterai tahan lama", "Laptop tipis dan ringan"]} />
-            <MiniCompare title="Akhiran HS" tone="coral" points={["Keseimbangan performa dan efisiensi", "Tetap ringkas tapi lebih bertenaga dari seri U"]} />
-            <MiniCompare title="Akhiran HX" tone="coral" points={["Performa maksimal, daya lebih besar", "Laptop gaming/workstation dengan pendinginan lebih besar"]} />
+            <MiniCompare title="Akhiran U" tone="coral" points={["Hemat daya, baterai lebih awet", "Laptop tipis dan ringan"]} />
+            <MiniCompare title="Akhiran HS" tone="coral" points={["Tengah-tengah: kencang tapi masih hemat", "Lebih kencang dari seri U"]} />
+            <MiniCompare title="Akhiran HX" tone="coral" points={["Paling kencang, paling boros daya", "Laptop gaming dan workstation"]} />
           </div>
           <p>
-            Generasi dan model spesifik sangat menentukan performa. Ryzen 5 generasi lama bisa jauh lebih lemah daripada Ryzen 5
-            generasi baru, sehingga yang dibandingkan sebaiknya model lengkapnya (misalnya Ryzen 5 7430U dengan Ryzen 5
-            5500U), bukan hanya angka 5. Hal yang sama berlaku untuk Intel dan AMD: bandingkan model dengan model (misalnya
-            Core i5-1335U dengan Ryzen 5 7430U). Pada satu generasi Intel bisa unggul, pada generasi lain AMD.
+            Jangan cuma lihat angka 5 atau 7-nya. Ryzen 5 lama bisa jauh lebih lemot dari Ryzen 5 baru, jadi bandingin nama lengkapnya, misalnya Core i5-1335U sama Ryzen 5 7430U.
           </p>
           <div className="grid gap-2.5 sm:grid-cols-2">
-            <ExampleUser name="Mahasiswa, cuma kerja dokumen" need="i3/Ryzen 3 atau i5/Ryzen 5 seri U sudah lebih dari cukup." />
-            <ExampleUser name="Mahasiswa desain" need="i5/Ryzen 5 ke atas. Prioritaskan RAM dan grafis, bukan hanya prosesor yang lebih tinggi." />
-            <ExampleUser name="Gamer" need="Seri HS/HX atau i7/i9 dengan GPU terpisah jauh lebih menentukan dibanding nama prosesornya." />
-            <ExampleUser name="Sering buka banyak aplikasi sekaligus" need="Prioritaskan RAM besar dan minimal i5/Ryzen 5. Multitasking lebih bergantung pada RAM." />
+            <ExampleUser name="Mahasiswa, cuma buat dokumen" need="i3/Ryzen 3 atau i5/Ryzen 5 seri U sudah lebih dari cukup." />
+            <ExampleUser name="Mahasiswa desain" need="i5/Ryzen 5 ke atas. Utamakan RAM dan GPU, bukan cuma prosesornya." />
+            <ExampleUser name="Gamer" need="Yang paling ngaruh GPU-nya. Cari yang ada GeForce RTX, prosesornya seri HS atau HX." />
+            <ExampleUser name="Sering buka banyak aplikasi sekaligus" need="RAM besar dulu, minimal i5/Ryzen 5." />
           </div>
           <Caveat>
-            Intel dan AMD sama-sama memiliki generasi yang kuat dan yang biasa saja. Tidak ada merek yang selalu unggul secara
-            mutlak. Semuanya bergantung pada generasi, model, dan kebutuhan.
+            Intel atau AMD sama-sama oke. Nggak ada yang selalu menang, tergantung model dan kebutuhanmu.
           </Caveat>
         </Topic>
       </div>
 
       <p className="text-sm text-ink-3">
-        Di situs ini prosesor dan grafis dikelompokkan jadi tingkat 1 sampai 5.{" "}
-        <a href="/cara-menilai#tingkat">Lihat cara kami menilai</a>.
+        Di sini prosesor dan GPU kami bagi jadi level 1 sampai 5.{" "}
+        <a href="/cara-menilai#tingkat">Lihat cara kerjanya</a>.
       </p>
     </section>
   );
@@ -164,15 +147,11 @@ export function SpecEducation() {
 
 function Topic({
   id,
-  tone,
-  Icon,
   title,
   teaser,
   children,
 }: {
   id: string;
-  tone: NeedTone;
-  Icon: IconComponent;
   title: string;
   teaser: string;
   children: ReactNode;
@@ -180,9 +159,6 @@ function Topic({
   return (
     <details id={`edukasi-${id}`} className="group scroll-mt-24 rounded-xl border border-line bg-surface">
       <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-surface-2">
-        <span className={`tone-${tone} tone-chip flex size-12 shrink-0 items-center justify-center rounded-2xl transition-transform group-open:rotate-[-6deg]`}>
-          <Icon aria-hidden="true" className="size-7" />
-        </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-ink">{title}</span>
           <span className="block truncate text-sm text-ink-2">{teaser}</span>
@@ -220,10 +196,8 @@ function ExampleUser({ name, need }: { name: string; need: string }) {
 }
 
 function Caveat({ tone = "info", children }: { tone?: "info" | "warn"; children: ReactNode }) {
-  const Icon = tone === "warn" ? TriangleAlert : Info;
   return (
     <p className="callout text-sm" data-tone={tone}>
-      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
       <span>{children}</span>
     </p>
   );

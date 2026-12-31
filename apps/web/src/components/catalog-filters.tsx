@@ -15,7 +15,7 @@ export interface CatalogValues {
 export function CatalogFilters({ needs, brands, values }: { needs: NeedInfo[]; brands: BrandEntry[]; values: CatalogValues }) {
   const active = Boolean(values.q || values.merek || values.kebutuhan || values.kondisi || values.urut);
   return (
-    <Form action="/laptop" className="grid items-end gap-4 rounded-3xl bg-surface-2 p-6 sm:grid-cols-2 lg:grid-cols-5" aria-label="Saring daftar laptop">
+    <Form action="/laptop" className="grid items-end gap-4 rounded-3xl bg-surface-2 p-6 sm:grid-cols-2 lg:grid-cols-5" aria-label="Filter laptop">
       <div className="sm:col-span-2 lg:col-span-1">
         <label htmlFor="cari" className="field-label">
           Cari nama
@@ -25,10 +25,10 @@ export function CatalogFilters({ needs, brands, values }: { needs: NeedInfo[]; b
 
       <div>
         <label htmlFor="merek" className="field-label">
-          Merek
+          Brand
         </label>
         <select id="merek" name="merek" defaultValue={values.merek} className="field-input">
-          <option value="">Semua merek</option>
+          <option value="">Semua brand</option>
           {values.merek && !brands.some((brand) => brand.name === values.merek) ? <option value={values.merek}>{values.merek}</option> : null}
           {brands.map((brand) => (
             <option key={brand.slug} value={brand.name}>
@@ -40,7 +40,7 @@ export function CatalogFilters({ needs, brands, values }: { needs: NeedInfo[]; b
 
       <div>
         <label htmlFor="cocok-untuk" className="field-label">
-          Cocok untuk
+          Cocok buat
         </label>
         <select id="cocok-untuk" name="kebutuhan" defaultValue={values.kebutuhan} className="field-input">
           <option value="">Semua kebutuhan</option>
@@ -65,11 +65,11 @@ export function CatalogFilters({ needs, brands, values }: { needs: NeedInfo[]; b
 
       <div>
         <label htmlFor="urut" className="field-label">
-          Urutkan
+          Sort by
         </label>
         <select id="urut" name="urut" defaultValue={values.urut} className="field-input">
-          <option value="">Nama (A ke Z)</option>
-          <option value="harga">Harga termurah</option>
+          <option value="">Nama (A-Z)</option>
+          <option value="harga">Termurah</option>
         </select>
       </div>
 
@@ -80,7 +80,7 @@ export function CatalogFilters({ needs, brands, values }: { needs: NeedInfo[]; b
         </button>
         {active ? (
           <Link href="/laptop" className="btn btn-quiet">
-            Atur ulang
+            Reset
           </Link>
         ) : null}
       </div>

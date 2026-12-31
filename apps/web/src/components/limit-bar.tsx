@@ -1,5 +1,3 @@
-import { CircleAlert, CircleCheck, CircleX } from "lucide-react";
-
 /**
  * One criterion's limits as three zones: lacking, enough, comfortable. The two numbers under it are the real limits
  * from the rules (minimum and comfortable); the zones are equal width on purpose, because the point is the order of
@@ -7,16 +5,15 @@ import { CircleAlert, CircleCheck, CircleX } from "lucide-react";
  */
 export function LimitBar({ label, minimum, comfortable }: { label: string; minimum?: string | null; comfortable?: string | null }) {
   const zones = [
-    { key: "kurang", name: "Kurang", Icon: CircleX, tone: "kurang" },
-    { key: "cukup", name: "Cukup", Icon: CircleAlert, tone: "bisa" },
-    { key: "nyaman", name: "Nyaman", Icon: CircleCheck, tone: "cocok" },
+    { key: "kurang", name: "Kurang", tone: "kurang" },
+    { key: "cukup", name: "Pas-pasan", tone: "bisa" },
+    { key: "nyaman", name: "Aman", tone: "cocok" },
   ] as const;
   return (
-    <div role="img" aria-label={`${label}: kurang di bawah ${minimum ?? "batas minimal"}, cukup mulai ${minimum ?? "-"}, nyaman mulai ${comfortable ?? "-"}`}>
+    <div role="img" aria-label={`${label}: kurang di bawah ${minimum ?? "batas minimal"}, pas-pasan mulai ${minimum ?? "-"}, aman mulai ${comfortable ?? "-"}`}>
       <div aria-hidden="true" className="grid grid-cols-3 gap-1">
-        {zones.map(({ key, name, Icon, tone }, index) => (
-          <div key={key} data-tone={tone} className={`badge h-9 w-full justify-center rounded-none ${index === 0 ? "rounded-l-full" : ""} ${index === 2 ? "rounded-r-full" : ""}`}>
-            <Icon className="size-4 shrink-0" />
+        {zones.map(({ key, name, tone }, index) => (
+          <div key={key} data-tone={tone} className={`limit-zone ${index === 0 ? "rounded-l-lg" : ""} ${index === 2 ? "rounded-r-lg" : ""}`}>
             {name}
           </div>
         ))}

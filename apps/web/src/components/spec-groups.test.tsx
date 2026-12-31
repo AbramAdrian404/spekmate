@@ -9,23 +9,20 @@ const groups: SpecGroup[] = [
   {
     id: "ram",
     title: "RAM",
-    icon: "ram",
     rows: [{ label: "RAM", value: "8 GB · DDR4", detail: "Bisa dinaikkan lewat slot sampai 32 GB." }],
   },
   {
     id: "layar",
     title: "Layar",
-    icon: "display",
     rows: [
-      { label: "Jenis panel", value: null },
-      { label: "Ukuran", value: "14 inci" },
+      { label: "Panel", value: null },
+      { label: "Ukuran", value: "14 inch" },
     ],
   },
   {
     id: "cpu",
     title: "Prosesor",
-    icon: "cpu",
-    rows: [{ label: "Prosesor", value: "Intel Core i5-8350U", tier: { value: 2, meaning: "Cukup untuk dokumen dan browsing." } }],
+    rows: [{ label: "Prosesor", value: "Intel Core i5-8350U", tier: { value: 2, meaning: "Pas-pasan buat dokumen dan browsing." } }],
   },
 ];
 
@@ -58,9 +55,9 @@ describe("SpecGroups", () => {
     expect(within(layarSection).getByText("Ukuran", { selector: "dt" })).not.toHaveClass("sr-only");
   });
 
-  it("says 'Belum diketahui' instead of leaving a blank", () => {
+  it("says 'Belum ada info' instead of leaving a blank", () => {
     render(<SpecGroups groups={groups} idPrefix="v1" />);
-    expect(screen.getByText("Belum diketahui")).toBeInTheDocument();
+    expect(screen.getByText("Belum ada info")).toBeInTheDocument();
   });
 
   it("shows the detail sentence under the value", () => {
@@ -70,15 +67,15 @@ describe("SpecGroups", () => {
 
   it("shows the tier with its meaning in words", () => {
     render(<SpecGroups groups={groups} idPrefix="v1" />);
-    expect(screen.getByRole("img", { name: "Tingkat 2 dari 5" })).toBeInTheDocument();
-    expect(screen.getByText("Cukup untuk dokumen dan browsing.")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Level 2 dari 5" })).toBeInTheDocument();
+    expect(screen.getByText("Pas-pasan buat dokumen dan browsing.")).toBeInTheDocument();
   });
 });
 
 describe("TierMeter", () => {
   it("fills as many bars as the tier and says it in words for screen readers", () => {
     const { container } = render(<TierMeter tier={3} />);
-    expect(screen.getByRole("img", { name: "Tingkat 3 dari 5" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Level 3 dari 5" })).toBeInTheDocument();
     const bars = container.querySelectorAll("span[aria-hidden='true'] > span");
     expect(bars).toHaveLength(5);
     expect([...bars].map((bar) => bar.classList.contains("bg-accent"))).toEqual([true, true, true, false, false]);
@@ -91,6 +88,6 @@ describe("TierMeter", () => {
 
   it("handles a different scale", () => {
     render(<TierMeter tier={1} max={3} />);
-    expect(screen.getByRole("img", { name: "Tingkat 1 dari 3" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Level 1 dari 3" })).toBeInTheDocument();
   });
 });

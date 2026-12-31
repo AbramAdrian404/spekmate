@@ -1,20 +1,6 @@
-import type { IconComponent } from "@/lib/need-visuals";
-import { BatteryIcon, CpuIcon, DisplayIcon, GpuIcon, NoteIcon, PortIcon, RamIcon, ShieldIcon, StorageIcon } from "./icons/spek-icons";
 import { cn } from "@/lib/cn";
-import type { SpecGroup, SpecIcon } from "@/lib/specs";
+import type { SpecGroup } from "@/lib/specs";
 import { TierMeter } from "./tier-meter";
-
-const ICONS: Record<SpecIcon, IconComponent> = {
-  cpu: CpuIcon,
-  gpu: GpuIcon,
-  ram: RamIcon,
-  storage: StorageIcon,
-  display: DisplayIcon,
-  battery: BatteryIcon,
-  connect: PortIcon,
-  system: NoteIcon,
-  identity: ShieldIcon,
-};
 
 /**
  * `idPrefix` keeps heading ids unique when several configurations are on one page.
@@ -27,14 +13,10 @@ export function SpecGroups({ groups, idPrefix }: { groups: SpecGroup[]; idPrefix
     <div className="@container">
       <div className="grid gap-5 @3xl:grid-cols-2">
         {groups.map((group) => {
-          const Icon = ICONS[group.icon];
           const headingId = `${idPrefix}-spec-${group.id}`;
           return (
             <section key={group.id} aria-labelledby={headingId} className="@container space-y-2.5">
-              <h4 id={headingId} className="flex items-center gap-2 font-display text-base font-semibold">
-                <span className="tone-chip grid size-8 place-items-center rounded-xl">
-                  <Icon className="size-5" />
-                </span>
+              <h4 id={headingId} className="font-display text-base font-semibold">
                 {group.title}
               </h4>
               <dl className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
@@ -45,7 +27,7 @@ export function SpecGroups({ groups, idPrefix }: { groups: SpecGroup[]; idPrefix
                     <div key={row.label} className={cn("grid gap-0.5 px-4 py-3", !repeatsHeading && "@sm:grid-cols-[8.5rem_1fr] @sm:items-baseline @sm:gap-4")}>
                       <dt className={cn("text-sm font-semibold text-ink-2", repeatsHeading && "sr-only")}>{row.label}</dt>
                       <dd className="min-w-0">
-                        {row.value !== null ? <span className="font-medium text-ink">{row.value}</span> : <span className="italic text-ink-3">Belum diketahui</span>}
+                        {row.value !== null ? <span className="font-medium text-ink">{row.value}</span> : <span className="italic text-ink-3">Belum ada info</span>}
                         {row.tier ? (
                           <span className="mt-1.5 block space-y-1">
                             <TierMeter tier={row.tier.value} />

@@ -15,7 +15,6 @@ import {
 } from "@/lib/catalog-browse";
 import { cn } from "@/lib/cn";
 import { formatRupiah } from "@/lib/format";
-import { needVisual } from "@/lib/need-visuals";
 import type { ModelSummary, NeedInfo } from "@/lib/types";
 import { ModelCard } from "./model-card";
 
@@ -76,23 +75,19 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
 
   const filters = (
     <div className="space-y-6">
-      <Group label="Cocok untuk">
-        {needs.map((need) => {
-          const { Icon } = needVisual(need.id);
-          return (
-            <Chip key={need.id} on={state.need === need.id} onClick={() => set({ need: state.need === need.id ? "" : need.id })}>
-              <Icon aria-hidden="true" className="size-4" />
-              {need.short_name}
-            </Chip>
-          );
-        })}
+      <Group label="Cocok buat">
+        {needs.map((need) => (
+          <Chip key={need.id} on={state.need === need.id} onClick={() => set({ need: state.need === need.id ? "" : need.id })}>
+            {need.short_name}
+          </Chip>
+        ))}
       </Group>
 
       {price ? (
         <div>
           <div className="mb-2 flex items-baseline justify-between gap-3">
             <label htmlFor="harga" className="text-sm font-semibold text-ink">
-              Harga maksimal
+              Max harga
             </label>
             <output htmlFor="harga" className="font-display text-base font-semibold tabular text-ink">
               {state.maxPrice === null ? "Semua harga" : formatRupiah(state.maxPrice)}
@@ -128,7 +123,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
         ))}
       </Group>
 
-      <Group label="Merek">
+      <Group label="Brand">
         {brands.map((brand) => (
           <Chip key={brand} on={state.brands.includes(brand)} onClick={() => set({ brands: toggle(state.brands, brand) })}>
             {brand}
@@ -137,7 +132,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
       </Group>
 
       {options.ramSteps.length ? (
-        <Group label="RAM minimal">
+        <Group label="Min RAM">
           {options.ramSteps.map((ram) => (
             <Chip key={ram} on={state.minRam === ram} onClick={() => set({ minRam: state.minRam === ram ? null : ram })}>
               {ram} GB
@@ -158,8 +153,8 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
 
       <Group label="Ukuran layar">
         {([
-          ["14", "Sampai 14 inci"],
-          ["15", "15 inci ke atas"],
+          ["14", "Sampai 14 inch"],
+          ["15", "15 inch ke atas"],
         ] as const).map(([value, label]) => (
           <Chip key={value} on={state.screen === value} onClick={() => set({ screen: state.screen === value ? "" : value })}>
             {label}
@@ -167,13 +162,13 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
         ))}
       </Group>
 
-      <Group label="Sering dibawa" hint="Dinilai dari bobot, baterai, dan ukuran layar.">
+      <Group label="Portable" hint="Dilihat dari berat, baterai, dan ukuran layar.">
         <Chip on={state.carry} onClick={() => set({ carry: !state.carry })}>
-          Bisa dibawa tiap hari
+          Enak dibawa tiap hari
         </Chip>
       </Group>
 
-      <Group label="Kartu grafis (GPU)" hint="GeForce RTX untuk game berat, edit video, dan 3D. Sisanya cukup untuk pemakaian harian.">
+      <Group label="GPU" hint="GeForce RTX buat game berat, edit video, dan 3D. Selain itu cukup buat harian.">
         {options.gpus.map((gpu) => (
           <Chip key={gpu} on={state.gpus.includes(gpu)} onClick={() => set({ gpus: toggle(state.gpus, gpu) })}>
             {gpu}
@@ -185,7 +180,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[18.5rem_minmax(0,1fr)] lg:items-start">
-      <aside aria-label="Saring daftar laptop" className="lg:sticky lg:top-24">
+      <aside aria-label="Filter laptop" className="lg:sticky lg:top-24">
         <button
           type="button"
           className="btn btn-secondary w-full lg:hidden"
@@ -205,7 +200,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
         <div className="search-field h-12 pl-4 pr-2">
           <Search aria-hidden="true" className="size-5 shrink-0 text-ink-3" />
           <label htmlFor="cari" className="sr-only">
-            Cari laptop
+            Search laptop
           </label>
           <input
             id="cari"
@@ -214,7 +209,7 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
             maxLength={80}
             autoComplete="off"
             onChange={(event) => set({ q: event.target.value })}
-            placeholder="Cari nama laptop, merek, atau prosesor"
+            placeholder="Cari nama laptop, brand, atau prosesor"
             className="text-base"
           />
         </div>
@@ -226,11 +221,11 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
             {active ? (
               <button type="button" className="btn btn-quiet min-h-9 px-3 py-1.5" onClick={() => setState({ ...EMPTY_STATE, sort: state.sort })}>
                 <RotateCcw aria-hidden="true" className="size-4" />
-                Atur ulang
+                Reset
               </button>
             ) : null}
             <label className="flex items-center gap-2 text-sm text-ink-2">
-              <span className="font-semibold text-ink">Urutkan</span>
+              <span className="font-semibold text-ink">Sort by</span>
               <select value={state.sort} onChange={(event) => set({ sort: event.target.value as BrowseState["sort"] })} className="field-input min-h-10 w-auto py-1.5">
                 {SORT_KEYS.map((key) => (
                   <option key={key} value={key}>
@@ -245,9 +240,9 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
         {shown.length === 0 ? (
           <div className="callout" data-tone="info" role="status">
             <p>
-              Tidak ada laptop yang cocok. Coba kata lain, longgarkan harga, atau{" "}
+              Nggak ketemu. Coba kata lain, naikin harganya, atau{" "}
               <button type="button" className="font-medium text-accent underline" onClick={() => setState({ ...EMPTY_STATE })}>
-                atur ulang semuanya
+                reset semua filter
               </button>
               .
             </p>
@@ -261,8 +256,8 @@ export function CatalogBrowser({ models, needs, initial }: Props) {
         )}
 
         <p className="text-sm text-ink-3">
-          Yang tampil hanya laptop di database, dan urutan harga memakai harga terendah yang tercatat. Mau dibantu memilih?{" "}
-          <Link href="/konsultasi">Temukan laptop</Link>.
+          Urutan harga pakai harga termurah yang kami punya. Bingung pilih yang mana?{" "}
+          <Link href="/konsultasi">Cari rekomendasi</Link>.
         </p>
       </section>
     </div>

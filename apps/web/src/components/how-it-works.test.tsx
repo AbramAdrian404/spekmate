@@ -10,7 +10,7 @@ describe("HowItWorks", () => {
     expect(list.tagName).toBe("OL");
     const steps = within(list).getAllByRole("listitem");
     expect(steps).toHaveLength(3);
-    expect(steps.map((step) => within(step).getByRole("heading").textContent)).toEqual(["Pilih kebutuhan", "Isi anggaran", "Baca alasannya"]);
+    expect(steps.map((step) => within(step).getByRole("heading").textContent)).toEqual(["Pilih kebutuhan", "Isi budget", "Lihat hasilnya"]);
   });
 
   it("hides the big numerals from screen readers, since the list already numbers the steps", () => {

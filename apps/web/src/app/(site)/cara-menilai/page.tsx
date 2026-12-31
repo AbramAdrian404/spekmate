@@ -1,11 +1,9 @@
-import { plainRule } from "@/lib/plain-rule";
 import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AssessmentFlow } from "@/components/assessment-flow";
 import { ComponentGuide } from "@/components/component-guide";
-import { CpuIcon, DisplayIcon, GpuIcon, RamIcon, StorageIcon } from "@/components/icons/spek-icons";
 import { NeedLimits } from "@/components/need-limits";
 import { PageHeader } from "@/components/page-header";
 import { StatusRadar } from "@/components/status-radar";
@@ -19,8 +17,8 @@ import { STATUS_LEVEL, STATUS_TONE_CLASS } from "@/lib/status-level";
 import type { Methodology, Recommendation, Status, Verdict } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Cara menilai",
-  description: "Semua aturan penilaian laptop kami, dibuka apa adanya: batas minimal, batas nyaman, peringatan, dan cara mengurutkan rekomendasi.",
+  title: "Cara kerja",
+  description: "Cara SpekMate nentuin laptop mana yang cocok: spek yang dicek, batasnya, dan cara ngurutinnya.",
 };
 
 const VERDICT_CODES: readonly string[] = ["cocok", "bisa_dengan_catatan", "data_belum_lengkap", "kurang_cocok", "tidak_dinilai"];
@@ -29,22 +27,12 @@ const isVerdict = (code: string): code is Verdict => VERDICT_CODES.includes(code
 const isStatus = (code: string): code is Status => STATUS_CODES.includes(code);
 
 const SECTIONS = [
-  { id: "ringkas", label: "Langkahnya" },
-  { id: "komponen", label: "Arti tiap komponen" },
+  { id: "ringkas", label: "Step by step" },
+  { id: "komponen", label: "Fungsi tiap komponen" },
   { id: "contoh", label: "Contoh" },
   { id: "arti-penilaian", label: "Arti hasilnya" },
   { id: "detail", label: "Detail teknis" },
 ] as const;
-
-/** The parts a criterion key stands for, as icons, for the first summary card. */
-const CRITERION_ICONS: Record<string, typeof CpuIcon> = {
-  cpu: CpuIcon,
-  gpu: GpuIcon,
-  ram: RamIcon,
-  storage: StorageIcon,
-  display: DisplayIcon,
-  refresh: DisplayIcon,
-};
 
 /** The whole method in three cards: what is checked, how each is marked, and what comes out. */
 function Summary({
@@ -65,20 +53,14 @@ function Summary({
           1
         </span>
         <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
-          <h3 className="text-xl font-semibold">Cek {criteria.length} hal penting</h3>
-          <p className="mt-1 text-ink-2">Spesifikasi tiap laptop dibandingkan dengan kebutuhanmu.</p>
-          <ul className="mt-5 grid grid-cols-3 gap-2">
-            {criteria.map(({ key, label }) => {
-              const Icon = CRITERION_ICONS[key] ?? CpuIcon;
-              return (
-                <li key={key} className="flex flex-col items-center gap-1.5 rounded-2xl bg-surface-2 p-2.5 text-center">
-                  <span className="tone-chip grid size-10 place-items-center rounded-xl">
-                    <Icon className="size-6" />
-                  </span>
-                  <span className="text-xs font-medium leading-tight text-ink-2">{label}</span>
-                </li>
-              );
-            })}
+          <h3 className="text-xl font-semibold">Cek {criteria.length} spek penting</h3>
+          <p className="mt-1 text-ink-2">Speknya dicocokin sama kebutuhanmu.</p>
+          <ul className="mt-5 grid grid-cols-2 gap-2">
+            {criteria.map(({ key, label }) => (
+              <li key={key} className="rounded-xl bg-surface-2 px-3 py-2 text-sm font-medium text-ink-2">
+                {label}
+              </li>
+            ))}
           </ul>
         </div>
       </li>
@@ -90,8 +72,8 @@ function Summary({
           2
         </span>
         <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
-          <h3 className="text-xl font-semibold">Beri tiap hal status</h3>
-          <p className="mt-1 text-ink-2">Kurang, cukup, atau nyaman.</p>
+          <h3 className="text-xl font-semibold">Kasih status</h3>
+          <p className="mt-1 text-ink-2">Kurang, pas-pasan, atau aman.</p>
           <ul className="mt-5 space-y-2.5">
             {[...marks].reverse().map((status) => (
               <li key={status.code} className="flex items-center gap-3 rounded-2xl bg-surface-2 px-3 py-2.5">
@@ -110,16 +92,16 @@ function Summary({
           3
         </span>
         <div className="step-body h-full rounded-[1.75rem] p-7 pt-14">
-          <h3 className="text-xl font-semibold">Simpulkan hasilnya</h3>
-          <p className="mt-1 text-ink-2">Satu hasil untuk tiap kebutuhan.</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
+          <h3 className="text-xl font-semibold">Keluar hasilnya</h3>
+          <p className="mt-1 text-ink-2">Satu hasil buat tiap kebutuhan.</p>
+          <ul className="mt-5 flex flex-col gap-1.5">
             {[...results].reverse().map((verdict) => (
               <li key={verdict.code}>
                 {isVerdict(verdict.code) ? <VerdictBadge verdict={verdict.code} label={verdict.label} /> : <span className="tag">{verdict.label}</span>}
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-ink-3">Tidak ada skor angka.</p>
+          <p className="mt-4 text-sm text-ink-3">Nggak pakai skor angka.</p>
         </div>
       </li>
     </ol>
@@ -178,7 +160,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
   const radarItems = second ? [first, second] : [first];
   const labels = rows.map((row) => row.label);
   const series = radarItems.map((item, index) => ({
-    name: `Peringkat ${item.rank}: ${item.model_name}`,
+    name: `Ranking ${item.rank}: ${item.model_name}`,
     color: palette[index],
     dashed: index === 1,
     values: rows.map((row) => STATUS_LEVEL[item.criteria.find((candidate) => candidate.key === row.key)?.status ?? "belum_ada_data"]),
@@ -188,7 +170,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       <article className="rounded-3xl border border-line bg-surface p-5 sm:p-7">
         <p className="text-sm text-ink-3">
-          Kebutuhan {needName.toLowerCase()}, anggaran {formatRupiah(budget)}, baru
+          Kebutuhan {needName.toLowerCase()}, budget {formatRupiah(budget)}, baru
         </p>
         <h3 className="mt-1 text-xl font-semibold">{first.model_name}</h3>
         <p className="text-sm text-ink-2">{first.variant_title}</p>
@@ -199,7 +181,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
             return (
               <li key={row.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-3 sm:grid-cols-[7rem_minmax(0,1fr)_auto_auto]">
                 <span className="font-medium text-ink">{criterion.label}</span>
-                <span className="order-3 col-span-2 text-sm text-ink-2 sm:order-none sm:col-span-1">{criterion.value_text ?? "belum diketahui"}</span>
+                <span className="order-3 col-span-2 text-sm text-ink-2 sm:order-none sm:col-span-1">{criterion.value_text ?? "belum ada info"}</span>
                 <Meter status={criterion.status} />
                 <StatusBadge status={criterion.status} label={criterion.status_label} size="sm" />
               </li>
@@ -208,7 +190,7 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
         </ul>
 
         <div className="mt-5 rounded-2xl bg-surface-2 p-4">
-          <p className="text-sm font-semibold text-ink">Penilaian akhir</p>
+          <p className="text-sm font-semibold text-ink">Hasil akhir</p>
           <div className="mt-2">
             <VerdictBadge verdict={first.verdict} label={first.verdict_label} />
           </div>
@@ -217,21 +199,21 @@ function WorkedExample({ items, needName, budget }: { items: Recommendation[]; n
       </article>
 
       <div className="rounded-3xl border border-line bg-surface p-5 sm:p-7">
-        <h3 className="text-xl font-semibold">Dua laptop berdampingan</h3>
+        <h3 className="text-xl font-semibold">Dua laptop bersebelahan</h3>
         {second ? (
           <>
             <p className="mt-1 text-sm text-ink-2">
-              Peringkat pertama dan laptop yang statusnya paling berbeda darinya. Makin jauh ke tepi, makin nyaman untuk kriteria itu.
+              Nomor satu dan laptop yang paling beda darinya. Makin ke pinggir, makin aman di spek itu.
             </p>
             <div className="mt-4">
               <StatusRadar labels={labels} series={series} />
             </div>
             <p className="mt-4 text-xs text-ink-3">
-              Garis luar berarti Nyaman, tengah berarti Cukup, dekat pusat berarti Kurang.
+              Garis luar artinya Aman, tengah Pas-pasan, dekat pusat Kurang.
             </p>
           </>
         ) : (
-          <p className="mt-2 text-ink-2">Semua hasil teratas punya status yang sama untuk kebutuhan ini, jadi tidak ada perbedaan yang bisa digambar.</p>
+          <p className="mt-2 text-ink-2">Semua hasil teratas statusnya sama buat kebutuhan ini, jadi nggak ada bedanya yang bisa digambar.</p>
         )}
       </div>
     </div>
@@ -257,10 +239,10 @@ export default async function MethodologyPage() {
 
   return (
     <>
-      <PageHeader title="Cara kami menilai laptop">
+      <PageHeader title="Cara kami milih laptop">
         <p>
-          Ada {criteriaCount} hal yang kami cek di tiap laptop, lalu dibandingkan dengan kebutuhannya.
-          {checked ? <> Data terakhir dicek {checked}.</> : null}
+          Ada {criteriaCount} spek yang kami cek di tiap laptop, lalu dicocokin sama kebutuhannya.
+          {checked ? <> Data per {checked}.</> : null}
         </p>
       </PageHeader>
 
@@ -279,7 +261,7 @@ export default async function MethodologyPage() {
 
         <Section
           id="ringkas"
-          title="Langkahnya"
+          title="Step by step"
           lead="Semua laptop dicek dengan cara yang sama."
         >
           <Summary criteria={summaryCriteria} statuses={rules.statuses} verdicts={rules.verdicts} />
@@ -287,8 +269,8 @@ export default async function MethodologyPage() {
 
         <Section
           id="komponen"
-          title="Arti tiap komponen"
-          lead="Fungsinya, dan batas yang kami pakai."
+          title="Fungsi tiap komponen"
+          lead="Gunanya apa, dan batas yang kami pakai."
         >
           <ComponentGuide needs={rules.needs} />
         </Section>
@@ -303,7 +285,7 @@ export default async function MethodologyPage() {
           </Section>
         ) : null}
 
-        <Section id="arti-penilaian" title="Arti hasil akhirnya" lead="Dicek berurutan. Yang pertama terpenuhi, itu hasilnya.">
+        <Section id="arti-penilaian" title="Arti hasilnya" lead="Dicek dari atas ke bawah. Yang pertama kena, itu hasilnya.">
           <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {rules.verdicts.map((verdict, index) => (
               <li key={verdict.code} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
@@ -313,17 +295,17 @@ export default async function MethodologyPage() {
                   </span>
                   {isVerdict(verdict.code) ? <VerdictBadge verdict={verdict.code} label={verdict.label} /> : <span className="tag">{verdict.label}</span>}
                 </span>
-                <span className="text-sm text-ink-2">{plainRule(verdict.meaning)}</span>
+                <span className="text-sm text-ink-2">{verdict.meaning}</span>
               </li>
             ))}
           </ol>
         </Section>
 
-        <Section id="detail" title="Detail teknis" lead="Klik untuk membuka.">
+        <Section id="detail" title="Detail teknis" lead="Klik buat buka.">
           <div className="space-y-3">
-            <Fold id="alur" title="Alur lengkap, dari data sampai urutan" hint="Lima tahap dan arti tiap status.">
+            <Fold id="alur" title="Alur lengkapnya" hint="Lima tahap dan arti tiap status.">
               <AssessmentFlow criteria={criteriaCount} statuses={rules.statuses.length} verdicts={rules.verdicts.length} />
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Arti status kriteria">
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Arti status spek">
                 {rules.statuses.map((status) => (
                   <li key={status.code} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
                     {isStatus(status.code) ? (
@@ -331,16 +313,16 @@ export default async function MethodologyPage() {
                     ) : (
                       <span className="tag self-start">{status.label}</span>
                     )}
-                    <span className="text-sm text-ink-2">{plainRule(status.meaning)}</span>
+                    <span className="text-sm text-ink-2">{status.meaning}</span>
                   </li>
                 ))}
               </ul>
             </Fold>
-            <Fold id="batas" title="Batas tiap kebutuhan, lengkap dengan alasannya" hint="Di mana sebuah kriteria terasa kurang, cukup, dan nyaman.">
+            <Fold id="batas" title="Batas tiap kebutuhan dan alasannya" hint="Mulai dari mana sebuah spek dianggap kurang, pas-pasan, dan aman.">
               <NeedLimits needs={rules.needs} />
               <p className="measure text-sm text-ink-3">{rules.multi_need_note}</p>
             </Fold>
-            <Fold id="tingkat" title="Tingkat prosesor dan grafis" hint="Lima tingkat, penilaian kami sendiri dari data pabrikan.">
+            <Fold id="tingkat" title="Level prosesor dan GPU" hint="Lima level, kami susun sendiri dari data pabrikan.">
               <ol className="grid gap-3 md:grid-cols-5">
                 {rules.tiers.map((tier) => (
                   <li key={tier.tier} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
@@ -350,17 +332,17 @@ export default async function MethodologyPage() {
                       {tier.cpu ?? "-"}
                     </p>
                     <p className="text-sm text-ink-2">
-                      <span className="font-semibold text-ink">Grafis. </span>
+                      <span className="font-semibold text-ink">GPU. </span>
                       {tier.gpu ?? "-"}
                     </p>
                   </li>
                 ))}
               </ol>
             </Fold>
-            <Fold id="layar" title="Peringkat jenis layar" hint="Dari panel dasar ke yang terbaik.">
+            <Fold id="layar" title="Ranking panel layar" hint="Dari panel dasar ke yang terbaik.">
               <div>
-                <h3 className="mb-3 text-lg font-semibold">Peringkat jenis layar</h3>
-                <ol className="flex flex-wrap items-stretch gap-2" aria-label="Peringkat jenis layar, dari dasar ke terbaik">
+                <h3 className="mb-3 text-lg font-semibold">Ranking jenis layar</h3>
+                <ol className="flex flex-wrap items-stretch gap-2" aria-label="Ranking jenis layar, dari dasar ke terbaik">
                   {[...rules.panels]
                     .sort((a, b) => a.rank - b.rank)
                     .map((panel) => (
@@ -380,15 +362,15 @@ export default async function MethodologyPage() {
                 </ol>
               </div>
             </Fold>
-            <Fold id="dibawa" title="Bobot, baterai, dan ukuran layar" hint="Untuk laptop yang sering dibawa.">
+            <Fold id="dibawa" title="Berat, baterai, dan ukuran layar" hint="Buat laptop yang sering dibawa.">
               <div className="table-wrap">
                 <table className="data-table">
-                  <caption className="sr-only">Batas bobot, baterai, dan ukuran layar untuk dibawa tiap hari</caption>
+                  <caption className="sr-only">Batas berat, baterai, dan ukuran layar buat dibawa tiap hari</caption>
                   <thead>
                     <tr>
                       <th scope="col">Yang dinilai</th>
-                      <th scope="col">Nyaman</th>
-                      <th scope="col">Cukup</th>
+                      <th scope="col">Aman</th>
+                      <th scope="col">Pas-pasan</th>
                       <th scope="col">Alasannya</th>
                     </tr>
                   </thead>
@@ -409,7 +391,7 @@ export default async function MethodologyPage() {
               <p className="text-sm text-ink-3">{rules.portability.note}</p>
             </Fold>
             <Fold id="urutan" title="Cara mengurutkan rekomendasi" hint="Langkah pengurutan, dari yang paling menentukan.">
-              <p>Setelah yang kurang cocok, di atas anggaran, atau tidak memenuhi syarat penyimpanan disisihkan, sisanya diurutkan dengan langkah ini.</p>
+              <p>Yang kurang cocok, lewat budget, atau storage-nya kurang dibuang dulu. Sisanya diurutin begini.</p>
               <ol className="space-y-2.5">
                 {rules.ranking_steps.map((step, index) => (
                   <li key={step} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
@@ -424,7 +406,7 @@ export default async function MethodologyPage() {
                 ))}
               </ol>
             </Fold>
-            <Fold id="peringatan" title="Peringatan umum" hint="Tampil sebagai catatan, tidak pernah mengubah penilaian.">
+            <Fold id="peringatan" title="Good to know" hint="Cuma catatan, nggak ngubah hasilnya.">
               <ul className="space-y-3">
                 {rules.warnings.map((warning) => (
                   <li key={warning.code} className="flex gap-3">
@@ -432,33 +414,32 @@ export default async function MethodologyPage() {
                       {warning.code}
                     </span>
                     <span>
-                      {warning.when ? <span className="block text-sm font-semibold text-ink">Muncul kalau: {plainRule(warning.when)}</span> : null}
+                      {warning.when ? <span className="block text-sm font-semibold text-ink">Muncul kalau: {warning.when}</span> : null}
                       {warning.text}
                     </span>
                   </li>
                 ))}
               </ul>
             </Fold>
-            <Fold id="belum-dinilai" title="Yang belum kami nilai" hint="Penting, tetapi belum ikut dihitung. Cek sendiri sebelum membeli.">
+            <Fold id="belum-dinilai" title="Yang belum kami hitung" hint="Penting juga, tapi belum ikut dihitung. Cek sendiri sebelum beli.">
               <ul className="space-y-3">
                 {rules.not_scored.map((entry) => (
                   <li key={entry.item}>
                     <span className="block font-semibold text-ink">{entry.item}</span>
-                    {entry.reason ? <span>{plainRule(entry.reason)}</span> : null}
+                    {entry.reason ? <span>{entry.reason}</span> : null}
                   </li>
                 ))}
               </ul>
             </Fold>
-            <Fold id="gabungan" title="Memilih lebih dari satu kebutuhan">
+            <Fold id="gabungan" title="Kalau pilih lebih dari satu kebutuhan">
               <p>{rules.multi_need_note}</p>
               <p className="text-sm text-ink-3">
-                Contoh: bila Kuliah dan kantor serta Desain grafis dipilih sekaligus, RAM memakai batas yang lebih tinggi di antara keduanya, bukan dirata-rata
-                dan bukan salah satunya saja.
+                Contoh: kalau pilih Kuliah dan kantor plus Desain grafis, RAM-nya pakai batas yang lebih tinggi, bukan dirata-rata.
               </p>
             </Fold>
           </div>
           <p className="text-sm text-ink-3">
-            Mau mencobanya? <Link href="/konsultasi">Temukan laptop</Link>. Setiap hasil juga menjelaskan kenapa ia ada di urutannya.
+            Mau coba? <Link href="/konsultasi">Cari rekomendasi</Link>. Tiap hasil ada alasannya.
           </p>
         </Section>
       </div>

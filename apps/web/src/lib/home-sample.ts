@@ -6,10 +6,11 @@ import type { NeedInfo, RecommendationRequest } from "./types";
  * consultation: the answer is whatever the database returns today, never copy written by hand.
  */
 /**
- * New laptops only: most visitors are buying new, and with used units in the catalog the unfiltered answer is
- * a row of used Latitudes, which says little about what a first-time buyer would see.
+ * New laptops only: most visitors are buying new. Design graphics up to Rp15 juta, because its answer teaches
+ * something: laptops at different prices, and one that comes with a caveat. The cheaper questions all return three
+ * near-identical laptops where every part is "Nyaman".
  */
-export const HOME_SAMPLE = { needId: "kuliah-dan-kantor", budget: 9_000_000, condition: "baru", limit: 3 } as const;
+export const HOME_SAMPLE = { needId: "desain-grafis", budget: 15_000_000, condition: "baru", limit: 3 } as const;
 
 /** The sample question, or null when the catalog no longer has that need (then the home page skips the sample). */
 export function homeSampleRequest(needs: readonly NeedInfo[]): RecommendationRequest | null {
@@ -60,15 +61,19 @@ export function heroSampleRequests(needs: readonly NeedInfo[]): { need: NeedInfo
   }));
 }
 
+/** Photos that do not work this large: an advertisement on the laptop's screen, or a file of only 300 pixels. */
+const NOT_FOR_LARGE = new Set(["axioo-hype-5-amd-x3-1", "infinix-xbook-15", "infinix-xbook-b14", "infinix-xbook-14-neo"]);
+
 /**
  * One slide per need, each a different laptop: the best result for that need that an earlier slide has not shown
- * already. A need whose results are all taken (or that returned nothing) is left out, so no laptop repeats.
+ * already, and whose photo can be shown large when there is one. A need whose results are all taken (or that returned nothing) is left out, so no laptop repeats.
  */
 export function pickHeroSlides<R extends { model_id: string }>(perNeed: ReadonlyArray<{ need: NeedInfo; results: readonly R[] }>): { need: NeedInfo; item: R }[] {
   const used = new Set<string>();
   const slides: { need: NeedInfo; item: R }[] = [];
   for (const { need, results } of perNeed) {
-    const item = results.find((result) => !used.has(result.model_id));
+    const left = results.filter((result) => !used.has(result.model_id));
+    const item = left.find((result) => !NOT_FOR_LARGE.has(result.model_id)) ?? left[0];
     if (!item) continue;
     used.add(item.model_id);
     slides.push({ need, item });

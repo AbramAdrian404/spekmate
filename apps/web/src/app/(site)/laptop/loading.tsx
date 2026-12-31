@@ -1,7 +1,7 @@
 export default function Loading() {
   return (
     <div className="container-page py-10" role="status" aria-live="polite">
-      <span className="sr-only">Memuat daftar laptop...</span>
+      <span className="sr-only">Memuat semua laptop...</span>
       <div className="skeleton mb-8 h-10 w-72" aria-hidden="true" />
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
         {[0, 1, 2].map((i) => (

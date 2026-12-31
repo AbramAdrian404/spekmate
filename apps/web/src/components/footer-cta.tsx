@@ -30,7 +30,7 @@ export function FooterCta() {
 
   return (
     <Link href={onFinder ? `/konsultasi#${FORM_ID}` : "/konsultasi"} onClick={onFinder ? backToForm : undefined} className="btn btn-primary shrink-0">
-      Temukan laptop
+      Cari rekomendasi
       <ArrowRight aria-hidden="true" className="size-4" />
     </Link>
   );

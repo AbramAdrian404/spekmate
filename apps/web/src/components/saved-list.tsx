@@ -17,15 +17,15 @@ export function SavedList({ models }: { models: ModelSummary[] }) {
     <div className="space-y-6">
       {shown.length === 0 ? (
         <div className="max-w-xl space-y-4">
-          <p className="text-lg text-ink-2">Belum ada laptop yang disimpan. Tekan ikon penanda di foto laptop, nanti laptopnya muncul di sini.</p>
+          <p className="text-lg text-ink-2">Belum ada yang di-save. Tap ikon bookmark di foto laptopnya, nanti muncul di sini.</p>
           <Link href="/laptop" className="btn btn-primary">
-            Lihat daftar laptop
+            Lihat semua laptop
           </Link>
         </div>
       ) : (
         <>
           <p role="status" className="text-ink-2">
-            {shown.length} laptop disimpan.
+            {shown.length} laptop di-save.
           </p>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((model) => (
@@ -34,7 +34,7 @@ export function SavedList({ models }: { models: ModelSummary[] }) {
           </ul>
         </>
       )}
-      {gone > 0 ? <p className="text-sm text-ink-3">{gone} laptop yang kamu simpan sudah tidak ada di daftar kami.</p> : null}
+      {gone > 0 ? <p className="text-sm text-ink-3">{gone} laptop yang kamu save sudah nggak ada di list kami.</p> : null}
     </div>
   );
 }

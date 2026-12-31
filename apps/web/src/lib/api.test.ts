@@ -100,7 +100,7 @@ describe("failures become ApiError with a visitor-safe message", () => {
     const error = await getMeta().catch((e: unknown) => e);
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({ kind: "unreachable", status: null });
-    expect((error as ApiError).visitorMessage).toMatch(/tidak terjangkau/);
+    expect((error as ApiError).visitorMessage).toMatch(/nggak bisa dihubungi/);
     expect((error as ApiError).visitorMessage).not.toContain("example.test"); // never leak the internal address
   });
 
@@ -110,7 +110,7 @@ describe("failures become ApiError with a visitor-safe message", () => {
   });
 
   it("404 from the API", async () => {
-    fetchMock.mockResolvedValue(json({ detail: "Model 'x' tidak ditemukan." }, { status: 404 }));
+    fetchMock.mockResolvedValue(json({ detail: "Model 'x' nggak ditemukan." }, { status: 404 }));
     await expect(getModel("x")).rejects.toMatchObject({ kind: "not_found", status: 404 });
   });
 

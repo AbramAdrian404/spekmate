@@ -33,18 +33,18 @@ describe("NeedMatrix", () => {
 
   it("shows the numbers behind the verdict: yours, the minimum, the comfortable level and the result", () => {
     render(<NeedMatrix idPrefix="v1" assessments={[assessment()]} />);
-    const table = screen.getByRole("table", { name: "Perbandingan spesifikasi dengan batas untuk Kuliah dan kantor" });
+    const table = screen.getByRole("table", { name: "Perbandingan spek dengan batas buat Kuliah dan kantor" });
     const headers = within(table).getAllByRole("columnheader").map((cell) => cell.textContent);
-    expect(headers).toEqual(["Yang dinilai", "Laptop ini", "Batas minimal", "Nyaman mulai", "Hasil"]);
+    expect(headers).toEqual(["Yang dinilai", "Laptop ini", "Batas minimal", "Aman mulai", "Hasil"]);
     const ram = within(table).getByRole("row", { name: /RAM/ });
     expect(ram).toHaveTextContent("8 GB");
     expect(ram).toHaveTextContent("16 GB");
-    expect(ram).toHaveTextContent("Cukup");
+    expect(ram).toHaveTextContent("Pas-pasan");
   });
 
   it("lists criteria that were not judged for this need, instead of silently dropping them", () => {
     render(<NeedMatrix idPrefix="v1" assessments={[assessment()]} />);
-    expect(screen.getByText("Tidak dinilai untuk kebutuhan ini: grafis.")).toBeInTheDocument();
+    expect(screen.getByText("Nggak ngaruh buat kebutuhan ini: grafis.")).toBeInTheDocument();
     const table = screen.getByRole("table");
     expect(within(table).queryByText("Grafis")).toBeNull();
   });
@@ -61,7 +61,7 @@ describe("NeedMatrix", () => {
       />,
     );
     const row = screen.getByRole("row", { name: /Layar/ });
-    expect(row).toHaveTextContent("belum diketahui");
+    expect(row).toHaveTextContent("belum ada info");
     expect(row).toHaveTextContent("Belum ada data");
   });
 
@@ -72,8 +72,8 @@ describe("NeedMatrix", () => {
         assessments={[
           assessment({
             verdict: "tidak_dinilai",
-            verdict_label: "Tidak dinilai",
-            criteria: [{ key: "gpu", label: "Grafis", status: "tidak_dinilai", status_label: "Tidak dinilai", value_text: null, minimum_text: null, comfortable_text: null }],
+            verdict_label: "Nggak dinilai",
+            criteria: [{ key: "gpu", label: "Grafis", status: "tidak_dinilai", status_label: "Nggak dinilai", value_text: null, minimum_text: null, comfortable_text: null }],
           }),
         ]}
       />,

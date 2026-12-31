@@ -1,3 +1,4 @@
+import { sayAll } from "./say";
 import "server-only";
 
 import { resolveApiUrl } from "./api-url";
@@ -26,12 +27,12 @@ export type ApiErrorKind = "unreachable" | "timeout" | "not_found" | "invalid_re
 
 /** Safe to show to visitors. Technical detail goes to the server log, never to the page. */
 const VISITOR_MESSAGE: Record<ApiErrorKind, string> = {
-  unreachable: "Data laptop belum bisa diambil karena layanan datanya tidak terjangkau. Coba lagi sebentar lagi.",
-  timeout: "Layanan data terlalu lama menjawab. Coba muat ulang halaman ini.",
-  not_found: "Data yang kamu cari tidak ditemukan.",
-  invalid_request: "Isian belum bisa diproses. Periksa lagi anggaran dan pilihanmu.",
-  server: "Layanan data sedang bermasalah. Coba lagi sebentar lagi.",
-  unexpected_response: "Layanan data menjawab dengan format yang tidak dikenal. Coba lagi sebentar lagi.",
+  unreachable: "Server datanya lagi nggak bisa dihubungi. Coba lagi sebentar lagi, ya.",
+  timeout: "Server-nya kelamaan jawab. Coba refresh halamannya.",
+  not_found: "Datanya nggak ketemu.",
+  invalid_request: "Ada isian yang belum pas. Cek lagi budget dan pilihanmu.",
+  server: "Server-nya lagi bermasalah. Coba lagi sebentar lagi, ya.",
+  unexpected_response: "Server-nya lagi bermasalah. Coba lagi sebentar lagi, ya.",
 };
 
 export class ApiError extends Error {
@@ -119,7 +120,7 @@ async function request<T>(path: string, init: Init = {}): Promise<T> {
   }
 
   try {
-    return (await response.json()) as T;
+    return sayAll((await response.json()) as T);
   } catch {
     console.error(`[api] ${method} ${url} -> body is not valid JSON`);
     throw new ApiError("unexpected_response", response.status);

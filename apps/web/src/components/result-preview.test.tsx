@@ -12,7 +12,7 @@ const RESULTS = [
     model_id: "asus-m1405ya",
     model_name: "ASUS Vivobook 14 M1405YA",
     verdict: "bisa_dengan_catatan",
-    verdict_label: "Bisa, dengan catatan",
+    verdict_label: "Bisa, tapi ada minusnya",
     price_fit: "tergantung_toko",
   }),
 ];
@@ -20,13 +20,13 @@ const RESULTS = [
 describe("ResultPreview", () => {
   it("says plainly that this is a real sample question run on the database, with its budget and date", () => {
     render(<ResultPreview results={RESULTS} needName="Kuliah dan kantor" budget={9_000_000} checked="2026-10-08" />);
-    expect(screen.getByRole("heading", { name: "Contoh hasil" })).toBeInTheDocument();
-    expect(screen.getByText(/Pencarian:/).closest("p")).toHaveTextContent("Pencarian: kuliah dan kantor, anggaran Rp9.000.000, harga dicek 8 Okt 2026");
+    expect(screen.getByRole("heading", { name: "Top picks" })).toBeInTheDocument();
+    expect(screen.getByText(/Tiga teratas/)).toHaveTextContent("Tiga teratas buat kuliah dan kantor, budget Rp9.000.000. Harga dicek 8 Okt 2026.");
   });
 
   it("says when the sample was asked for new laptops only", () => {
     render(<ResultPreview results={RESULTS} needName="Kuliah dan kantor" budget={9_000_000} condition="baru" checked={null} />);
-    expect(screen.getByText(/Pencarian:/).closest("p")).toHaveTextContent("Pencarian: kuliah dan kantor, laptop baru, anggaran Rp9.000.000");
+    expect(screen.getByText(/Tiga teratas/)).toHaveTextContent("Tiga teratas buat kuliah dan kantor, laptop baru, budget Rp9.000.000.");
   });
 
   it("shows one card per result, each linking to that laptop's own page", () => {
@@ -42,21 +42,20 @@ describe("ResultPreview", () => {
     const card = screen.getByRole("article", { name: "Dell Latitude 5400" });
     expect(within(card).getByText("Rp8,6 jt")).toBeInTheDocument();
     expect(within(card).getByText("Cocok")).toBeInTheDocument();
-    expect(within(card).getByText("Tingkat 3 dari 5")).toBeInTheDocument();
-    expect(within(card).getByText("16 GB")).toBeInTheDocument();
-    expect(within(card).getByText(/Sebagian menempel, sebagian lewat slot/)).toBeInTheDocument();
-    expect(within(card).getByText("Dalam anggaran")).toBeInTheDocument();
+    expect(within(card).getByText(/^Yang sudah aman:/)).toHaveTextContent("RAM 16 GB");
+    expect(within(card).getByText(/sebagian menempel, sebagian lewat slot/)).toBeInTheDocument();
+    expect(within(card).getByText("Masuk budget")).toBeInTheDocument();
   });
 
   it("marks a price that depends on the shop, and keeps a cautious verdict cautious", () => {
     render(<ResultPreview results={RESULTS} needName="Kuliah dan kantor" budget={9_000_000} checked={null} />);
     const card = screen.getByRole("article", { name: "ASUS Vivobook 14 M1405YA" });
-    expect(within(card).getByText("Bisa, dengan catatan")).toBeInTheDocument();
+    expect(within(card).getByText("Bisa, tapi ada minusnya")).toBeInTheDocument();
     expect(within(card).getByText("Tergantung toko")).toBeInTheDocument();
   });
 
   it("offers to try the form with the visitor's own needs", () => {
     render(<ResultPreview results={RESULTS} needName="Kuliah dan kantor" budget={9_000_000} checked={null} />);
-    expect(screen.getByRole("link", { name: /Cari dengan kebutuhan lain/ })).toHaveAttribute("href", "#mulai");
+    expect(screen.getByRole("link", { name: /Cari buat kebutuhanmu/ })).toHaveAttribute("href", "#mulai");
   });
 });

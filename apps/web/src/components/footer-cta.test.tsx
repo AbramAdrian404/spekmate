@@ -16,7 +16,7 @@ describe("FooterCta", () => {
   it("is a plain link to the finder from other pages", () => {
     path = "/laptop";
     render(<FooterCta />);
-    expect(screen.getByRole("link", { name: /Temukan laptop/ })).toHaveAttribute("href", "/konsultasi");
+    expect(screen.getByRole("link", { name: /Cari rekomendasi/ })).toHaveAttribute("href", "/konsultasi");
   });
 
   it("on the finder itself, scrolls up to the form and focuses its first field (it used to do nothing)", async () => {
@@ -29,7 +29,7 @@ describe("FooterCta", () => {
         <FooterCta />
       </>,
     );
-    await userEvent.click(screen.getByRole("link", { name: /Temukan laptop/ }));
+    await userEvent.click(screen.getByRole("link", { name: /Cari rekomendasi/ }));
     expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
     expect(screen.getByLabelText("pertama")).toHaveFocus();
   });
@@ -37,7 +37,7 @@ describe("FooterCta", () => {
   it("falls back to the link when the form is not on screen", async () => {
     path = "/konsultasi";
     render(<FooterCta />);
-    const link = screen.getByRole("link", { name: /Temukan laptop/ });
+    const link = screen.getByRole("link", { name: /Cari rekomendasi/ });
     expect(link).toHaveAttribute("href", "/konsultasi#konsultasi-form");
     const event = new MouseEvent("click", { bubbles: true, cancelable: true });
     link.dispatchEvent(event);

@@ -8,8 +8,8 @@ import type { SearchParams } from "@/lib/consult";
 import { searchEntries } from "@/lib/laptop-search";
 
 export const metadata: Metadata = {
-  title: "Bandingkan laptop",
-  description: "Pilih dua atau tiga laptop, lalu lihat harga, spesifikasi, bobot, dan kecocokannya berdampingan.",
+  title: "Compare laptop",
+  description: "Pilih dua atau tiga laptop, lalu lihat harga, spek, dan beratnya bersebelahan.",
 };
 
 export default async function BandingkanPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
@@ -22,7 +22,7 @@ export default async function BandingkanPage({ searchParams }: { searchParams: P
 
   return (
     <>
-      <PageHeader title="Bandingkan laptop">
+      <PageHeader title="Compare laptop">
         <p>Pilih dua atau tiga laptop.</p>
       </PageHeader>
       <div className="container-page space-y-6 py-8 sm:py-10">
@@ -32,7 +32,7 @@ export default async function BandingkanPage({ searchParams }: { searchParams: P
           <>
             {missing ? (
               <p className="callout" data-tone="info" role="status">
-                Ada laptop di tautan ini yang tidak ada di daftar kami.
+                Ada laptop di link ini yang nggak ada di list kami.
               </p>
             ) : null}
             <CompareTable models={models} entries={searchEntries(list.data.items)} />

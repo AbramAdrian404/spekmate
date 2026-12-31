@@ -17,10 +17,10 @@ export function StatusRadar({ labels, series }: { labels: string[]; series: Rada
   if (labels.length < 3) return null;
   const geometry = radarGeometry(series.map((entry) => entry.values), labels.length);
   const c = geometry.size / 2;
-  const levelName = ["belum ada data", "kurang", "cukup", "nyaman"];
+  const levelName = ["belum ada data", "kurang", "pas-pasan", "aman"];
   return (
     <figure>
-      <svg viewBox={`-50 0 ${geometry.size + 100} ${geometry.size}`} role="img" aria-label="Radar perbandingan status tiap kriteria" className="mx-auto w-full max-w-[26rem]">
+      <svg viewBox={`-50 0 ${geometry.size + 100} ${geometry.size}`} role="img" aria-label="Radar perbandingan status tiap spek" className="mx-auto w-full max-w-[26rem]">
         {geometry.rings.map((r, index) => (
           <circle key={r} cx={c} cy={c} r={r} fill="none" stroke="var(--line-strong)" strokeWidth={index === geometry.rings.length - 1 ? 1.5 : 1} strokeDasharray={index === geometry.rings.length - 1 ? undefined : "3 4"} />
         ))}
@@ -49,10 +49,10 @@ export function StatusRadar({ labels, series }: { labels: string[]; series: Rada
       {/* Wrapped: a table ignores the 1px width of .sr-only and would widen the page. */}
       <div className="sr-only">
         <table>
-          <caption>Status tiap kriteria</caption>
+          <caption>Status tiap spek</caption>
           <thead>
             <tr>
-              <th scope="col">Kriteria</th>
+              <th scope="col">Spek</th>
               {series.map((entry) => (
                 <th key={entry.name} scope="col">
                   {entry.name}

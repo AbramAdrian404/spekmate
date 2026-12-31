@@ -1,4 +1,3 @@
-import { BrandsIcon as Store, CpuIcon as Cpu, LaptopIcon as Laptop, TagIcon as Tags } from "@/components/icons/spek-icons";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BrandGrid } from "@/components/brand-grid";
@@ -45,22 +44,22 @@ export default async function HomePage() {
             Mau beli laptop buat apa?
           </h1>
           <p className="rise-in mx-auto mt-6 max-w-2xl text-xl text-ink-3 sm:text-2xl" style={{ ...rise(100), lineHeight: 1.4 }}>
-            Pilih kebutuhan dan isi anggaran. Nanti muncul laptop yang cocok, harganya, dan bagian mana yang kurang.
+            Kasih tahu buat apa dan budget-nya berapa. Nanti kelihatan laptop mana yang cocok, harganya, dan minusnya di mana.
           </p>
 
           <div className="rise-in relative z-10 mt-9" style={rise(200)}>
             <HeroSearch entries={searchEntries(models.items)} />
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/konsultasi" className="btn btn-primary btn-lg">
-                Temukan laptop
+                Cari rekomendasi
               </Link>
               <Link href="/laptop" className="btn btn-secondary btn-lg">
-                Lihat daftar laptop
+                Lihat semua laptop
               </Link>
             </div>
             <p className="mt-5 text-sm text-ink-3">
-              Ada {meta.counts.models} model dan {meta.counts.variants} konfigurasi
-              {checkedShort ? `. Harga terakhir dicek ${checkedShort}` : null}.
+              Ada {meta.counts.models} model dan {meta.counts.variants} varian
+              {checkedShort ? `. Harga per ${checkedShort}` : null}.
             </p>
           </div>
 
@@ -71,7 +70,7 @@ export default async function HomePage() {
       <section id="kebutuhan" aria-labelledby="kebutuhan-judul" className="py-16 sm:py-24">
         <div className="container-page">
           <h2 id="kebutuhan-judul" className="section-title">
-            Pilih menurut kebutuhan
+            Cari per kebutuhan
           </h2>
           <p className="section-lead">
             Angkanya jumlah laptop yang cocok.
@@ -86,10 +85,10 @@ export default async function HomePage() {
         <section id="merek" aria-labelledby="merek-judul" className="bg-surface-2 py-16 sm:py-24">
           <div className="container-page">
             <h2 id="merek-judul" className="section-title">
-              Pilih menurut merek
+              Cari per brand
             </h2>
             <p className="section-lead">
-              Klik merek untuk melihat semua modelnya.
+              Klik brand-nya buat lihat semua model.
             </p>
             <div className="mt-12">
               <BrandGrid brands={brands} />
@@ -101,10 +100,10 @@ export default async function HomePage() {
       <section id="mulai" aria-labelledby="mulai-judul" className="scroll-mt-16 py-20 sm:py-28">
         <div className="container-page">
           <h2 id="mulai-judul" className="section-title">
-            Cari yang cocok
+            Cari yang cocok buat kamu
           </h2>
           <p className="section-lead">
-            Isi dua hal ini, hasilnya muncul di halaman berikutnya.
+            Cuma dua pertanyaan, langsung keluar hasilnya.
           </p>
           <div className="mt-12">
             <QuickConsult needs={needs} />
@@ -134,20 +133,20 @@ export default async function HomePage() {
       <section aria-labelledby="isi-database" className="py-20 sm:py-28">
         <div className="container-page text-center">
           <h2 id="isi-database" className="section-title mx-auto max-w-3xl">
-            Data yang dipakai
+            Datanya dari mana?
           </h2>
           <p className="section-lead mx-auto">
-            Laptop di luar daftar ini tidak ikut dibandingkan. Harganya dari toko dan marketplace
-            {checked ? <>, terakhir dicek {checked}</> : null}. Panduan memeriksa laptop bekas belum ada.
+            Yang dibandingin cuma laptop yang ada di list ini. Harganya dari toko dan marketplace
+            {checked ? <>, per {checked}</> : null}. Panduan cek laptop bekas belum ada.
           </p>
 
           <div className="mx-auto mt-12 max-w-4xl text-left">
             <StatTiles
               stats={[
-                { label: "model", value: meta.counts.models, Icon: Laptop },
-                { label: "konfigurasi", value: meta.counts.variants, Icon: Cpu },
-                { label: "catatan harga", value: meta.counts.prices, Icon: Tags },
-                { label: "merek", value: brands.length, Icon: Store },
+                { label: "model", value: meta.counts.models },
+                { label: "varian", value: meta.counts.variants },
+                { label: "data harga", value: meta.counts.prices },
+                { label: "brand", value: brands.length },
               ]}
             />
           </div>
@@ -157,7 +156,7 @@ export default async function HomePage() {
               Lihat semua laptop
             </Link>
             <Link href="/cara-menilai" className="btn btn-secondary btn-lg">
-              Cara menilai
+              Cara kerja
             </Link>
           </div>
         </div>

@@ -11,8 +11,8 @@ import { getNeeds, load } from "@/lib/api";
 import { formToSearchParams, parseConsultParams, type SearchParams } from "@/lib/consult";
 
 export const metadata: Metadata = {
-  title: "Temukan laptop",
-  description: "Pilih kebutuhan dan anggaran, lalu dapatkan sampai 5 rekomendasi laptop beserta alasannya.",
+  title: "Cari rekomendasi",
+  description: "Isi kebutuhan dan budget, nanti keluar sampai 5 rekomendasi laptop plus alasannya.",
 };
 
 export default async function KonsultasiPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
@@ -22,7 +22,7 @@ export default async function KonsultasiPage({ searchParams }: { searchParams: P
   if (!needs.ok) {
     return (
       <>
-        <PageHeader title="Temukan laptop" />
+        <PageHeader title="Cari rekomendasi" />
         <div className="container-page py-10">
           <ApiProblem error={needs.error} retryHref="/konsultasi" />
         </div>
@@ -35,8 +35,8 @@ export default async function KonsultasiPage({ searchParams }: { searchParams: P
 
   return (
     <>
-      <PageHeader title="Temukan laptop">
-        <p>Isi kebutuhan dan anggaran. Pertanyaan lainnya boleh dilewati.</p>
+      <PageHeader title="Cari rekomendasi">
+        <p>Isi kebutuhan dan budget. Sisanya boleh di-skip.</p>
       </PageHeader>
 
       <div className="container-page py-8 sm:py-10">
